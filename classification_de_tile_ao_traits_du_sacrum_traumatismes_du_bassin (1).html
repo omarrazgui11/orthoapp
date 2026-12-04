@@ -770,7 +770,7 @@
                   <text x="200" y="73" text-anchor="middle" class="svg-txt" font-size="9" font-weight="700" fill="#64748b">Sacrum</text>
                   <!-- Fracture isolée sacrum (A3) -->
                   <path id="fx-ap-a3" d="M 176 132 L 224 132" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0" />
-                  <!-- Fracture verticale aileron sacré droit (Malgaigne / C1 / C2 / C3) -->
+                  <!-- Fracture verticale aileron sacré droit (Voillemier / C1 / C2 / C3) -->
                   <path id="fx-ap-sac-r" d="M 224 56 L 220 105 L 225 142" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" opacity="0" />
                   <!-- Fracture verticale aileron sacré gauche (C3 / Anse) -->
                   <path id="fx-ap-sac-l" d="M 176 56 L 180 105 L 175 142" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" opacity="0" />
@@ -809,7 +809,7 @@
                     <line x1="252" y1="254" x2="258" y2="271" stroke="#dc2626" stroke-width="3" />
                   </g>
 
-                  <!-- Fracture aile iliaque postérieure droite (Voillemier) -->
+                  <!-- Fracture aile iliaque postérieure droite (Malgaigne) -->
                   <path id="fx-ap-ilium-r" d="M 260 60 L 256 114 L 262 156" fill="none" stroke="#dc2626" stroke-width="3.2" opacity="0" />
                 </g>
 
@@ -1107,8 +1107,8 @@
       B: [
         { id: 'B1_inf', label: 'B1 (< 25 mm) · Open Book' },
         { id: 'B1_sup', label: 'B1 (≥ 25 mm) · Open Book + post.' },
-        { id: 'B2_voillemier', label: 'B2 Homolat. · Voillemier' },
-        { id: 'B2_malgaigne', label: 'B2 Homolat. · Malgaigne' },
+        { id: 'B2_voillemier', label: 'B2 Homolat. · Malgaigne' },
+        { id: 'B2_malgaigne', label: 'B2 Homolat. · Voillemier' },
         { id: 'B2_anse', label: 'B2 Controlat. · Anse de seau' },
         { id: 'B3', label: 'B3 · Atteinte des 2 hémi-bassins' }
       ],
@@ -1187,28 +1187,28 @@
       },
       B2_voillemier: {
         type: 'B',
-        title: 'B2 Homolatérale — Fracture de Voillemier',
+        title: 'B2 Homolatérale — Fracture de Malgaigne',
         instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
         ant: { text: 'Rupture complète (même côté)', cls: 'badge-red' },
         post: { text: 'Aile iliaque post. (incomplète)', cls: 'badge-amber' },
         meca: 'Compression latérale sur l’EIAS ou la crête iliaque → B2 (close book).',
         desc: 'Fermeture (endorotation) d’un hémi-bassin avec lésions antérieure (cadre obturateur / chevauchement symphysaire) et postérieure homolatérales passant par la partie postérieure de l’aile iliaque.',
         keys: [
-          'Voillemier = B2 homolatérale sur l’aile iliaque postérieure.',
-          'À opposer à Malgaigne (aileron sacré) et à l’Anse de seau (controlatérale).'
+          'Malgaigne = B2 homolatérale sur l’aile iliaque postérieure.',
+          'À opposer à Voillemier (aileron sacré) et à l’Anse de seau (controlatérale).'
         ]
       },
       B2_malgaigne: {
         type: 'B',
-        title: 'B2 Homolatérale — Fracture de Malgaigne',
+        title: 'B2 Homolatérale — Fracture de Voillemier',
         instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
         ant: { text: 'Rupture complète (même côté)', cls: 'badge-red' },
         post: { text: 'Aileron sacré (incomplète)', cls: 'badge-amber' },
         meca: 'Compression latérale → B2 (close book).',
         desc: 'Fermeture (endorotation) d’un hémi-bassin associant une fracture antérieure et une atteinte postérieure homolatérale passant par l’aileron sacré.',
         keys: [
-          'Malgaigne = B2 homolatérale passant par l’aileron sacré.',
-          'Moyen mnémotechnique : « S » de Sacré / Malgaigne vs « I » d’Iliaque / Voillemier.'
+          'Voillemier = B2 homolatérale passant par l’aileron sacré.',
+          'Moyen mnémotechnique : « S » de Sacré / Voillemier vs « I » d’Iliaque / Malgaigne.'
         ]
       },
       B2_anse: {
@@ -1544,7 +1544,7 @@
           axPostInd.setAttribute('stroke', '#d97706');
           axSiRA.setAttribute('stroke', '#d97706');
         }
-        apCap.textContent = 'Voillemier : Ant. + Aile iliaque post. (même côté)';
+        apCap.textContent = 'Malgaigne : Ant. + Aile iliaque post. (même côté)';
         axCap.textContent = active ? 'Fermeture (Close Book)' : 'Intact';
         liveNote.textContent = 'Homolatérale sur l’aile iliaque postérieure';
       } else if (currentSub === 'B2_malgaigne') {
@@ -1558,7 +1558,7 @@
           axPostInd.setAttribute('stroke', '#d97706');
           axSiRA.setAttribute('stroke', '#d97706');
         }
-        apCap.textContent = 'Malgaigne : Ant. + Aileron sacré (même côté)';
+        apCap.textContent = 'Voillemier : Ant. + Aileron sacré (même côté)';
         axCap.textContent = active ? 'Fermeture (Close Book)' : 'Intact';
         liveNote.textContent = 'Homolatérale sur l’aileron sacré';
       } else if (currentSub === 'B2_anse') {
