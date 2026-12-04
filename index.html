@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Interactif d'Orthopédie — DCEM1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THÈMES (SOMBRE PAR DÉFAUT / CLAIR)
+       ========================================================================== */
+    :root {
+      --bg-app: #090e1a;
+      --bg-surface: #101726;
+      --bg-card: #151e32;
+      --bg-elevated: #1c2841;
+      --bg-disabled: #111827;
+
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.34);
+      --border-dashed: rgba(148, 163, 184, 0.22);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-indigo: #818cf8;
+      --accent-indigo-soft: rgba(129, 140, 248, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+
+      --bone-stroke: #38bdf8;
+      --bone-fill: rgba(56, 189, 248, 0.14);
+      --bone-disabled-stroke: #475569;
+      --bone-disabled-fill: rgba(71, 85, 105, 0.12);
+
+      --shadow-card: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-disabled: #f1f5f9;
+
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.24);
+      --border-dashed: rgba(100, 116, 139, 0.35);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #0284c7;
+      --accent-blue-soft: rgba(2, 132, 199, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-indigo: #4f46e5;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+
+      --bone-stroke: #0284c7;
+      --bone-fill: rgba(2, 132, 199, 0.1);
+      --bone-disabled-stroke: #94a3b8;
+      --bone-disabled-fill: rgba(148, 163, 184, 0.12);
+
+      --shadow-card: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    /* ==========================================================================
+       BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ==========================================================================
+       HEADER
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.46rem 0.9rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       CONTROLS (RECHERCHE & FILTRES)
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 420px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 1rem 0.65rem 2.6rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input::placeholder { color: var(--text-muted); }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--accent-blue-soft);
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .toggle-ready {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-ready input {
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       SECTIONS ANATOMIQUES (CLASSES)
+       ========================================================================== */
+    .region-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .region-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .region-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .region-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .region-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .region-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ==========================================================================
+       GRILLE DES OS (SOUS-CLASSES)
+       ========================================================================== */
+    .bones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .bone-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .bone-card.ready:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+    }
+
+    /* État grisé (À venir) */
+    .bone-card.coming-soon {
+      background: var(--bg-disabled);
+      border: 1px dashed var(--border-dashed);
+      box-shadow: none;
+      opacity: 0.58;
+      filter: grayscale(0.85);
+    }
+
+    .bone-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+    }
+
+    .bone-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--bone-fill);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--bone-stroke);
+    }
+
+    .bone-card.coming-soon .bone-icon-wrap {
+      background: var(--bone-disabled-fill);
+      color: var(--bone-disabled-stroke);
+    }
+
+    .bone-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bone-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .bone-name {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .status-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-ready {
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .status-soon {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .bone-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Liste des schémas / sous-modules */
+    .modules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .module-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--transition);
+    }
+
+    .module-link:hover {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      transform: translateX(2px);
+    }
+
+    .module-info {
+      min-width: 0;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .module-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-meca { background: var(--accent-blue-soft); color: var(--accent-blue); }
+    .tag-classif { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
+    .tag-schema { background: var(--accent-amber-soft); color: var(--accent-amber); }
+
+    .module-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.22rem;
+    }
+
+    .module-desc {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 0.1rem;
+    }
+
+    .module-arrow {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform var(--transition), color var(--transition);
+    }
+
+    .module-link:hover .module-arrow {
+      color: var(--accent-blue);
+      transform: translateX(3px);
+    }
+
+    /* Placeholder pour les os non encore réalisés */
+    .soon-placeholder {
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-dashed);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: not-allowed;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .app-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.25rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .bones-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Icône Os stylisé -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Atlas de Traumatologie &amp; Orthopédie</h1>
+          <p class="brand-sub">Schémas interactifs, mécanismes lésionnels &amp; classifications — DCEM1</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="stats-pill" class="progress-pill">Chargement...</span>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Changer de thème">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label">Mode clair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="main-container">
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="search-input" class="search-input" type="search" placeholder="Rechercher un os, une classification (Tile, Magerl, Garden, FEIR...)" />
+      </div>
+
+      <div class="filter-group" id="region-filters">
+        <button class="filter-btn active" data-region="all">Tout</button>
+        <button class="filter-btn" data-region="rachis">Rachis</button>
+        <button class="filter-btn" data-region="bassin-mi">Bassin &amp; Membre Inf.</button>
+        <button class="filter-btn" data-region="membre-sup">Membre Sup.</button>
+        <label class="toggle-ready">
+          <input type="checkbox" id="only-ready" />
+          <span>Disponibles uniquement</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="atlas-root"></div>
+  </main>
+
+  <footer class="app-footer">
+    <span>Application de visualisation orthopédique — Navigation locale</span>
+    <span>Les régions grisées sont prêtes à être activées dès l'ajout de leurs fichiers HTML.</span>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       ICÔNES SVG ANATOMIQUES (1 ICÔNE PAR OS / ARTICULATION)
+       ========================================================================== */
+    const BONE_ICONS = {
+      cervical: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- C1-C2 + Rachis cervical profil -->
+          <path d="M12 6h10a2 2 0 0 1 2 2v2H10V8a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M16 4v4"/>
+          <rect x="11" y="12" width="11" height="4.5" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M22 14l5 1.5"/>
+          <rect x="10.5" y="18.5" width="11.5" height="4.5" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M22 20.5l5.5 2"/>
+          <rect x="10" y="25" width="12" height="5" rx="1.5" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M22 27.5l5.5 2"/>
+        </svg>`,
+
+      dorsoLombaire: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Vertèbres dorso-lombaires (corps + apophyses épineuses) -->
+          <rect x="8" y="5" width="12" height="6" rx="2" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M20 8h4l4 3"/>
+          <rect x="7.5" y="14" width="13" height="7" rx="2" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M20.5 17.5h4.5l4 3"/>
+          <rect x="7" y="24" width="14" height="7" rx="2" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M21 27.5h4.5l3.5 2.5"/>
+          <path d="M10 12.5h8M9.5 22.5h9" stroke-dasharray="2 2" opacity="0.7"/>
+        </svg>`,
+
+      bassin: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Anneau pelvien : ailes iliaques, sacrum, trous obturateurs -->
+          <path d="M14 9l4 10 4-10h-8Z" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M14 10C9 7 4 9.5 4.5 15.5c.4 4.2 3.2 6.5 4.5 9.5 1.2 2.8 4.2 4.5 6.8 3.2l2.2-1.2 2.2 1.2c2.6 1.3 5.6-.4 6.8-3.2 1.3-3 4.1-5.3 4.5-9.5C32 9.5 27 7 22 10" fill="currentColor" fill-opacity="0.12"/>
+          <ellipse cx="12.5" cy="23.5" rx="2.6" ry="2.1"/>
+          <ellipse cx="23.5" cy="23.5" rx="2.6" ry="2.1"/>
+        </svg>`,
+
+      femurProximal: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Tête fémorale, col, grand & petit trochanter, diaphyse -->
+          <circle cx="11" cy="10" r="4.5" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M14.5 12.5l4.5 2.5c1-2.5 3.5-3.5 5.2-2.2 1.5 1.1 1.6 3.5.8 5.7-.8 2.2-1 6-1 12.5h-6c0-5.5-.2-8.2-1.2-10-1-1.6-2.5-1.5-2.5-3.2 0-1.1 1-1.8 1.5-2.3l-3.8-2.2" fill="currentColor" fill-opacity="0.12"/>
+        </svg>`,
+
+      genou: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Condyles fémoraux, rotule, plateaux tibiaux -->
+          <path d="M13 4v6c-2.5 1-3.5 3.5-2 5.5 1.2 1.5 3.5 1.5 5 .5 1.5 1 3.8 1 5-.5 1.5-2 .5-4.5-2-5.5V4" fill="currentColor" fill-opacity="0.14"/>
+          <ellipse cx="25.5" cy="15.5" rx="2.4" ry="3.6" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M10.5 20.5c0-1.4 2.5-2 5.5-2s5.5.6 5.5 2c0 1.8-1.5 3-2.5 4.5v7h-6v-7c-1-1.5-2.5-2.7-2.5-4.5Z" fill="currentColor" fill-opacity="0.14"/>
+        </svg>`,
+
+      tibia: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Diaphyse tibiale + fibula -->
+          <path d="M12 6c0-1.2 2-2 4.5-2s4.5.8 4.5 2c0 1.6-1.5 2.6-2 4.5v15c.5 1.8 1.8 2.8 1.8 4.2 0 1.2-1.8 2-4.3 2s-4.3-.8-4.3-2c0-1.4 1.3-2.4 1.8-4.2v-15c-.5-1.9-2-2.9-2-4.5Z" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M24 9v19" stroke-width="1.6"/>
+          <circle cx="24" cy="8.5" r="1.4"/>
+          <circle cx="24" cy="29" r="1.4"/>
+        </svg>`,
+
+      cheville: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Pince bimalléolaire + talus + calcanéus -->
+          <path d="M13 4v12c0 1.2-1.5 2.5-1.5 4h3.5v-2.5h5V21h3c0-1.8-1-3-1-4.5V4" fill="currentColor" fill-opacity="0.14"/>
+          <path d="M14 21.5h7.5c2 0 3.5 1.5 3.5 3.2 0 1.8-1.5 3.3-3.8 3.3h-9c-2 0-3.2-1.3-3.2-3 0-2 2.2-3.5 5-3.5Z" fill="currentColor" fill-opacity="0.2"/>
+          <path d="M9.5 29.5h18"/>
+        </svg>`,
+
+      epaule: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Clavicule, acromion, glène et tête humérale -->
+          <path d="M5 9c5-2.5 11-1.5 16 1.5"/>
+          <path d="M14 13l-6 10 9 3 2-8" fill="currentColor" fill-opacity="0.12"/>
+          <circle cx="24.5" cy="17" r="4.5" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M22.5 21.2V32M27.5 20.5V32"/>
+        </svg>`,
+
+      radiusDistal: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Radius distal élargi + ulna + 1ère rangée du carpe -->
+          <path d="M11 32V18c0-2.5-2-4.5-2-7h10c0 2.5-1.5 4.5-1.5 7v14" fill="currentColor" fill-opacity="0.16"/>
+          <path d="M22.5 32V16c0-1.5-1-2.5-1-4h4c0 1.5-1 2.5-1 4v16" fill="currentColor" fill-opacity="0.12"/>
+          <circle cx="12" cy="7.5" r="2.2"/>
+          <circle cx="17.5" cy="7" r="2.2"/>
+          <circle cx="23" cy="8" r="2"/>
+        </svg>`,
+
+      main: `
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Carpe, métacarpiens et phalanges -->
+          <rect x="11" y="24" width="13" height="6" rx="2.5" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M11 26l-4.5-4.5M13.5 24V11M17.5 24V8.5M21.5 24V10M24 24.5l2.5-9.5"/>
+          <circle cx="6" cy="21" r="1.1"/>
+          <circle cx="13.5" cy="9.5" r="1.1"/>
+          <circle cx="17.5" cy="7" r="1.1"/>
+          <circle cx="21.5" cy="8.5" r="1.1"/>
+          <circle cx="26.8" cy="13.5" r="1.1"/>
+        </svg>`
+    };
+
+    /* ==========================================================================
+       CONFIGURATION DES CLASSES, SOUS-CLASSES & FICHIERS HTML
+       Pour activer un os grisé plus tard :
+       1. Passer status: "ready"
+       2. Remplir le tableau modules: [{ title, desc, tag, tagType, file }]
+       ========================================================================== */
+    const ORTHO_DATA = [
+      {
+        id: "rachis",
+        name: "Rachis — Squelette Axial",
+        color: "#38bdf8",
+        bones: [
+          {
+            id: "rachis-dorso-lombaire",
+            name: "Rachis Dorso-Lombaire",
+            subtitle: "Charpente thoraco-lombaire & canal médullaire",
+            icon: "dorsoLombaire",
+            status: "ready",
+            modules: [
+              {
+                title: "Mécanismes lésionnels",
+                desc: "Compression pure, compression-distraction, distraction pure & translation (coupe sagittale)",
+                tag: "Mécanismes",
+                tagType: "tag-meca",
+                file: "m_canismes_l_sionnels_du_rachis_dorso_lombaire (1).html"
+              },
+              {
+                title: "Classification de Magerl (SOFCOT 1995)",
+                desc: "Types A, B, C & algorithme diagnostique par gravité décroissante (C → B → A)",
+                tag: "Classification",
+                tagType: "tag-classif",
+                file: "classification_de_magerl_sofcot_1995_rachis_dorso_lombaire (2).html"
+              }
+            ]
+          },
+          {
+            id: "rachis-cervical",
+            name: "Rachis Cervical",
+            subtitle: "Rachis cervical supérieur (C1-C2) & inférieur (C3-C7)",
+            icon: "cervical",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (Jefferson, odontoïde, Hangman, entorses graves...)",
+            modules: []
+          }
+        ]
+      },
+      {
+        id: "bassin-mi",
+        name: "Bassin & Membre Inférieur",
+        color: "#10b981",
+        bones: [
+          {
+            id: "bassin",
+            name: "Bassin & Anneau Pelvien",
+            subtitle: "Ceinture pelvienne, symphyse pubienne & sacrum",
+            icon: "bassin",
+            status: "ready",
+            modules: [
+              {
+                title: "Mécanismes des traumatismes du bassin",
+                desc: "Arrachement, Open Book, Close Book & cisaillement vertical (double vue synchronisée)",
+                tag: "Mécanismes",
+                tagType: "tag-meca",
+                file: "m_canismes_des_traumatismes_du_bassin.html"
+              },
+              {
+                title: "Classification de Tile (AO) & Traits du Sacrum",
+                desc: "Stabilité rotatoire et verticale (Types A, B, C) & fractures du sacrum",
+                tag: "Classification",
+                tagType: "tag-classif",
+                file: "classification_de_tile_ao_traits_du_sacrum_traumatismes_du_bassin (1).html"
+              }
+            ]
+          },
+          {
+            id: "hanche-femur",
+            name: "Hanche & Fémur Proximal",
+            subtitle: "Col fémoral & massif trochantérien (ESF)",
+            icon: "femurProximal",
+            status: "ready",
+            modules: [
+              {
+                title: "Fractures du Col du Fémur — Pauwels & Garden",
+                desc: "Obliquité du trait, travées osseuses, charnière & risque d'ostéonécrose",
+                tag: "Classification",
+                tagType: "tag-classif",
+                file: "classifications_de_pauwels_garden_fractures_du_col_du_f_mur.html"
+              },
+              {
+                title: "Massif Trochantérien — Ramadier & Decoulx",
+                desc: "Fractures cervico-trochantériennes, pertrochantériennes & sous-trochantériennes",
+                tag: "Classification",
+                tagType: "tag-classif",
+                file: "classification_de_ramadier_decoulx_massif_trochant_rien.html"
+              }
+            ]
+          },
+          {
+            id: "genou",
+            name: "Genou",
+            subtitle: "Extrémité inférieure du fémur, rotule & plateaux tibiaux",
+            icon: "genou",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (plateaux tibiaux, rotule, lésions ligamentaires...)",
+            modules: []
+          },
+          {
+            id: "tibia",
+            name: "Tibia",
+            subtitle: "Diaphyse tibiale & fractures de jambe",
+            icon: "tibia",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (fractures diaphysaires, Gustilo, syndrome de loges...)",
+            modules: []
+          },
+          {
+            id: "jambe-cheville",
+            name: "Jambe & Cheville",
+            subtitle: "Pince bimalléolaire, pilon tibial & arrière-pied",
+            icon: "cheville",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (Duparc & Alnot, Weber, pilon tibial...)",
+            modules: []
+          }
+        ]
+      },
+      {
+        id: "membre-sup",
+        name: "Membre Supérieur",
+        color: "#a78bfa",
+        bones: [
+          {
+            id: "radius-poignet",
+            name: "Poignet & Radius Distal",
+            subtitle: "Extrémité inférieure du radius (FEIR) & articulation radio-carpienne",
+            icon: "radiusDistal",
+            status: "ready",
+            modules: [
+              {
+                title: "Fracture de l'Extrémité Inférieure du Radius (FEIR)",
+                desc: "Pouteau-Colles, Goyrand-Smith, bascules & schémas interactifs",
+                tag: "Schémas",
+                tagType: "tag-schema",
+                file: "fracture_de_l_extr_mit_inf_rieure_du_radius_feir.html"
+              }
+            ]
+          },
+          {
+            id: "epaule",
+            name: "Épaule",
+            subtitle: "Ceinture scapulaire, ESH & articulation gléno-humérale",
+            icon: "epaule",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (luxations d'épaule, Neer, clavicule...)",
+            modules: []
+          },
+          {
+            id: "main",
+            name: "Main",
+            subtitle: "Carpe, métacarpiens & phalanges",
+            icon: "main",
+            status: "coming-soon",
+            plannedText: "Schémas à venir (scaphoïde, Bennett, Rolando, plaies de main...)",
+            modules: []
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       ÉTAT & RENDU
+       ========================================================================== */
+    let activeRegion = "all";
+    let searchQuery = "";
+    let onlyReady = false;
+
+    const rootEl = document.getElementById("atlas-root");
+    const statsPill = document.getElementById("stats-pill");
+    const searchInput = document.getElementById("search-input");
+    const onlyReadyCheckbox = document.getElementById("only-ready");
+
+    function updateStats() {
+      let totalBones = 0;
+      let readyBones = 0;
+      let totalModules = 0;
+
+      ORTHO_DATA.forEach(region => {
+        region.bones.forEach(bone => {
+          totalBones++;
+          if (bone.status === "ready") {
+            readyBones++;
+            totalModules += bone.modules.length;
+          }
+        });
+      });
+
+      statsPill.textContent = `${totalModules} schémas actifs · ${readyBones}/${totalBones} os prêts`;
+    }
+
+    function normalize(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderAtlas() {
+      const q = normalize(searchQuery.trim());
+      let html = "";
+      let visibleSections = 0;
+
+      ORTHO_DATA.forEach(region => {
+        if (activeRegion !== "all" && region.id !== activeRegion) return;
+
+        const filteredBones = region.bones.filter(bone => {
+          if (onlyReady && bone.status !== "ready") return false;
+          if (!q) return true;
+
+          const haystack = normalize(
+            [
+              region.name,
+              bone.name,
+              bone.subtitle,
+              bone.plannedText || "",
+              ...bone.modules.map(m => `${m.title} ${m.desc} ${m.tag}`)
+            ].join(" ")
+          );
+          return haystack.includes(q);
+        });
+
+        if (filteredBones.length === 0) return;
+        visibleSections++;
+
+        const readyCount = filteredBones.filter(b => b.status === "ready").length;
+
+        html += `
+          <section class="region-section">
+            <div class="region-header">
+              <div class="region-title-wrap">
+                <span class="region-dot" style="background:${region.color}"></span>
+                <h2 class="region-title">${region.name}</h2>
+              </div>
+              <span class="region-count">${readyCount} / ${filteredBones.length} disponible${readyCount > 1 ? "s" : ""}</span>
+            </div>
+            <div class="bones-grid">
+              ${filteredBones.map(renderBoneCard).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (visibleSections === 0) {
+        html = `<div class="empty-state">Aucun os ou schéma ne correspond à « ${searchQuery} ».</div>`;
+      }
+
+      rootEl.innerHTML = html;
+    }
+
+    function renderBoneCard(bone) {
+      const isReady = bone.status === "ready";
+      const iconSvg = BONE_ICONS[bone.icon] || "";
+
+      const modulesHtml = isReady
+        ? bone.modules.map(mod => `
+            <a class="module-link" href="${encodeURI(mod.file)}">
+              <div class="module-info">
+                <div class="module-top">
+                  <span class="module-tag ${mod.tagType}">${mod.tag}</span>
+                </div>
+                <div class="module-title">${mod.title}</div>
+                <div class="module-desc">${mod.desc}</div>
+              </div>
+              <svg class="module-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          `).join("")
+        : `
+            <div class="soon-placeholder" aria-disabled="true">
+              <span>${bone.plannedText || "Schémas à ajouter prochainement"}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+          `;
+
+      return `
+        <article class="bone-card ${isReady ? "ready" : "coming-soon"}">
+          <div class="bone-card-top">
+            <div class="bone-icon-wrap" aria-hidden="true">${iconSvg}</div>
+            <div class="bone-meta">
+              <div class="bone-title-row">
+                <h3 class="bone-name">${bone.name}</h3>
+                <span class="status-badge ${isReady ? "status-ready" : "status-soon"}">
+                  ${isReady ? `${bone.modules.length} schéma${bone.modules.length > 1 ? "s" : ""}` : "À venir"}
+                </span>
+              </div>
+              <p class="bone-subtitle">${bone.subtitle}</p>
+            </div>
+          </div>
+          <div class="modules-list">
+            ${modulesHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==========================================================================
+       INTERACTIONS & THÈME
+       ========================================================================== */
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderAtlas();
+      });
+    });
+
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderAtlas();
+    });
+
+    onlyReadyCheckbox.addEventListener("change", e => {
+      onlyReady = e.target.checked;
+      renderAtlas();
+    });
+
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeLabel = document.getElementById("theme-label");
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("ortho-atlas-theme", theme);
+      if (theme === "light") {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Mode sombre";
+      } else {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Mode clair";
+      }
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Initialisation
+    applyTheme(localStorage.getItem("ortho-atlas-theme") || "dark");
+    updateStats();
+    renderAtlas();
+  </script>
+</body>
+</html>
