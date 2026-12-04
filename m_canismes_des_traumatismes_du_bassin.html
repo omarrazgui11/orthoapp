@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mécanismes des Traumatismes du Bassin — DCEM1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 9999px;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.45);
+      margin-top: -7px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .svg-label {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+            Orthopédie — DCEM1
+          </span>
+          <span class="text-xs font-medium text-slate-500">Anneau pelvien · Double vue synchronisée</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          Mécanismes des Traumatismes du Bassin
+        </h1>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+        Sélectionnez un mécanisme et faites varier l'intensité du choc pour observer les déformations de l'anneau pelvien en vue de face et en coupe axiale.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- Barre des 4 mécanismes -->
+    <nav aria-label="Mécanismes des traumatismes du bassin" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <button id="tab-arrachement" onclick="selectMechanism('arrachement')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Lésion stable</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">1. Fracture-arrachement</div>
+        <div class="text-xs opacity-80 mt-0.5">Avulsion EIAS / EIAI · Anneau continu</div>
+      </button>
+
+      <button id="tab-openbook" onclick="selectMechanism('openbook')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Compression AP</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">2. « Open Book »</div>
+        <div class="text-xs opacity-80 mt-0.5">Exorotation · Seuil 2,5 cm</div>
+      </button>
+
+      <button id="tab-closebook" onclick="selectMechanism('closebook')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Compression latérale</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">3. « Close Book »</div>
+        <div class="text-xs opacity-80 mt-0.5">Endorotation · Chevauchement</div>
+      </button>
+
+      <button id="tab-cisaillement" onclick="selectMechanism('cisaillement')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-75">Haute énergie</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">4. Cisaillement vertical</div>
+        <div class="text-xs opacity-80 mt-0.5">Ascension · 3 signes d'alerte</div>
+      </button>
+    </nav>
+
+    <!-- Grille principale : Schémas (7 cols) + Tableau de bord (5 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Colonne Gauche : Double Vue SVG + Contrôles -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- En-tête du bloc schémas -->
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="header-dot" class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            <h2 id="diagram-title" class="text-sm sm:text-base font-bold text-slate-900">
+              Compression antéro-postérieure (« Open Book »)
+            </h2>
+          </div>
+          <div id="alert-pill" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+            Seuil &gt; 2,5 cm : atteinte arc postérieur
+          </div>
+        </div>
+
+        <!-- Double SVG synchronisé -->
+        <div class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3.5 bg-white">
+
+          <!-- VUE 1 : VUE DE FACE (AP) - 7/12 -->
+          <div class="md:col-span-7 rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <div class="flex items-center justify-between px-1.5 pb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Vue de face (AP)</span>
+              <span class="text-[10px] font-semibold text-slate-400">Bassin &amp; L5</span>
+            </div>
+
+            <svg id="svg-ap" viewBox="0 0 420 370" class="w-full h-auto" role="img" aria-label="Vue de face anatomique du bassin">
+              <defs>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                </marker>
+                <marker id="arr-orange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c" />
+                </marker>
+                <marker id="arr-blue" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 8 4 L 0 7 z" fill="#0284c7" />
+                </marker>
+                <linearGradient id="bone-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Ligne horizontale de référence des têtes fémorales (pour montrer le raccourcissement) -->
+              <line id="ap-leg-ref" x1="50" y1="275" x2="370" y2="275" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5" />
+
+              <!-- VERTÈBRE L5 & APOPHYSES TRANSVERSES -->
+              <g id="ap-l5">
+                <!-- Apophyse transverse gauche (vue) -->
+                <rect x="150" y="34" width="32" height="11" rx="4" fill="url(#bone-grad)" stroke="#64748b" stroke-width="1.8" />
+                <!-- Corps L5 -->
+                <rect x="182" y="24" width="56" height="32" rx="6" fill="url(#bone-grad)" stroke="#64748b" stroke-width="2" />
+                <text x="210" y="44" text-anchor="middle" class="svg-label fill-slate-500 text-[10px] font-bold">L5</text>
+                <!-- Apophyse transverse droite (arrachée en cisaillement) -->
+                <g id="ap-l5-trans-r">
+                  <rect x="238" y="34" width="32" height="11" rx="4" fill="url(#bone-grad)" stroke="#64748b" stroke-width="1.8" />
+                </g>
+                <!-- Trait fracture transverse L5 -->
+                <line id="ap-fx-l5" x1="242" y1="30" x2="246" y2="49" stroke="#e11d48" stroke-width="2.8" opacity="0" />
+              </g>
+
+              <!-- SACRUM -->
+              <g id="ap-sacrum">
+                <path d="M 164 62 L 256 62 L 246 125 L 224 176 L 210 186 L 196 176 L 174 125 Z"
+                  fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Trous sacrés -->
+                <circle cx="192" cy="92" r="3.5" fill="#cbd5e1" />
+                <circle cx="228" cy="92" r="3.5" fill="#cbd5e1" />
+                <circle cx="196" cy="118" r="3" fill="#cbd5e1" />
+                <circle cx="224" cy="118" r="3" fill="#cbd5e1" />
+                <circle cx="201" cy="144" r="2.5" fill="#cbd5e1" />
+                <circle cx="219" cy="144" r="2.5" fill="#cbd5e1" />
+                <text x="210" y="80" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-bold">Sacrum</text>
+                <!-- Trait fracture verticale du sacrum (cisaillement / close book) -->
+                <path id="ap-fx-sacrum" d="M 234 62 L 230 110 L 236 148" fill="none" stroke="#e11d48" stroke-width="3" opacity="0" />
+              </g>
+
+              <!-- HÉMI-BASSIN GAUCHE (Référence, légère exorotation en Open Book) -->
+              <g id="ap-hemi-l">
+                <!-- Aile iliaque + cadre obturateur gauche -->
+                <path d="M 162 66 C 122 52, 72 78, 62 126 C 58 144, 72 154, 84 168 C 78 182, 84 198, 96 208 C 102 222, 108 242, 114 264 C 122 284, 152 284, 174 268 L 204 264 L 204 240 L 166 232 C 154 228, 148 218, 144 206 L 154 196 L 146 184 C 152 150, 160 112, 162 66 Z"
+                  fill="url(#bone-grad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Trou obturateur gauche -->
+                <ellipse cx="152" cy="252" rx="22" ry="13" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+                <!-- Épine sciatique gauche -->
+                <path d="M 144 206 L 155 212 L 142 218" fill="url(#bone-grad)" stroke="#475569" stroke-width="1.6" />
+                <!-- Tête et col fémoral gauche -->
+                <g id="ap-femur-l">
+                  <circle cx="96" cy="222" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+                  <path d="M 82 232 L 62 254 L 62 325 L 84 325 L 84 264 L 100 240" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <!-- HÉMI-BASSIN DROIT (Principal hémi-bassin mobile / lésé) -->
+              <g id="ap-hemi-r">
+                <!-- Aile iliaque + cadre obturateur droit -->
+                <path d="M 258 66 C 298 52, 348 78, 358 126 C 362 144, 348 154, 336 168 C 342 182, 336 198, 324 208 C 318 222, 312 242, 306 264 C 298 284, 268 284, 246 268 L 216 264 L 216 240 L 254 232 C 266 228, 272 218, 276 206 L 266 196 L 274 184 C 268 150, 260 112, 258 66 Z"
+                  fill="url(#bone-grad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Trou obturateur droit -->
+                <ellipse cx="268" cy="252" rx="22" ry="13" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+
+                <!-- Épine sciatique droite (avec fragment avulsé en cisaillement) -->
+                <g id="ap-ischial-spine-r">
+                  <path d="M 276 206 L 265 212 L 278 218" fill="url(#bone-grad)" stroke="#475569" stroke-width="1.6" />
+                </g>
+                <line id="ap-fx-spine" x1="274" y1="204" x2="276" y2="220" stroke="#e11d48" stroke-width="2.6" opacity="0" />
+
+                <!-- Fragments d'arrachement EIAS / EIAI -->
+                <path id="ap-avulsion-eias" d="M 351 114 L 363 125 L 354 139 L 345 129 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2" opacity="0" />
+                <path id="ap-avulsion-eiai" d="M 334 159 L 346 168 L 338 180 L 328 171 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2" opacity="0" />
+
+                <!-- Traits de fracture sur branches ilio- et ischio-pubiennes (cadre obturateur) -->
+                <g id="ap-fx-obturator" opacity="0">
+                  <line x1="256" y1="227" x2="262" y2="244" stroke="#e11d48" stroke-width="2.8" />
+                  <line x1="254" y1="262" x2="260" y2="280" stroke="#e11d48" stroke-width="2.8" />
+                </g>
+
+                <!-- Trait de fracture partie postérieure de l'aile iliaque -->
+                <path id="ap-fx-ilium-post" d="M 272 64 L 268 118 L 274 162" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-dasharray="4 2" opacity="0" />
+
+                <!-- Tête et col fémoral droit -->
+                <g id="ap-femur-r">
+                  <circle cx="324" cy="222" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2" />
+                  <path d="M 338 232 L 358 254 L 358 325 L 336 325 L 336 264 L 320 240" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <!-- SYMPHYSE PUBIENNE (Ligament/cartilage) -->
+              <rect id="ap-symphysis" x="204" y="241" width="12" height="22" rx="2" fill="#0d9488" opacity="0.85" />
+              <!-- Mesure du diastasis symphysaire (Open Book) -->
+              <g id="ap-diastasis-measure" opacity="0">
+                <line id="ap-diast-line" x1="204" y1="292" x2="216" y2="292" stroke="#0284c7" stroke-width="2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)" />
+                <rect x="174" y="298" width="72" height="19" rx="4" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1" />
+                <text id="ap-diast-text" x="210" y="311" text-anchor="middle" class="svg-label fill-sky-900 text-[10px] font-bold">0 mm</text>
+              </g>
+
+              <!-- LIGAMENTS SACRO-ILIAQUES (AP) -->
+              <line id="ap-si-l" x1="158" y1="92" x2="170" y2="92" stroke="#0d9488" stroke-width="5" stroke-linecap="round" />
+              <line id="ap-si-r" x1="250" y1="92" x2="262" y2="92" stroke="#0d9488" stroke-width="5" stroke-linecap="round" />
+
+              <!-- FLÈCHES DE FORCE (AP) -->
+              <!-- 1. Arrachement -->
+              <g id="ap-force-arr" opacity="0">
+                <line x1="364" y1="138" x2="386" y2="164" stroke="#ea580c" stroke-width="3" marker-end="url(#arr-orange)" />
+                <text x="366" y="106" text-anchor="middle" class="svg-label fill-orange-700 text-[9px] font-bold">EIAS</text>
+                <text x="365" y="182" text-anchor="middle" class="svg-label fill-orange-700 text-[9px] font-bold">Traction</text>
+              </g>
+
+              <!-- 2. Open Book -->
+              <g id="ap-force-open" opacity="0">
+                <line x1="210" y1="336" x2="210" y2="276" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+                <text x="210" y="352" text-anchor="middle" class="svg-label fill-rose-600 text-[10px] font-bold">Choc antéro-postérieur (symphyse)</text>
+              </g>
+
+              <!-- 3. Close Book -->
+              <g id="ap-force-close" opacity="0">
+                <line x1="406" y1="126" x2="366" y2="126" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+                <text x="368" y="114" text-anchor="middle" class="svg-label fill-rose-600 text-[9px] font-bold">Choc latéral</text>
+              </g>
+
+              <!-- 4. Cisaillement vertical -->
+              <g id="ap-force-shear" opacity="0">
+                <line x1="347" y1="358" x2="347" y2="330" stroke="#e11d48" stroke-width="4" marker-end="url(#arr-red)" />
+                <text x="330" y="366" text-anchor="middle" class="svg-label fill-rose-600 text-[9px] font-bold">Choc longitudinal (pieds)</text>
+              </g>
+
+              <!-- 3 CALLOUTS D'ALERTE CISAILLEMENT VERTICAL -->
+              <g id="ap-shear-alerts" opacity="0">
+                <!-- 1. Transverse L5 -->
+                <rect x="275" y="18" width="136" height="22" rx="5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1" />
+                <text x="343" y="32" text-anchor="middle" class="svg-label fill-rose-800 text-[9px] font-bold">1. Arrachement transv. L5</text>
+                <!-- 2. Épine sciatique -->
+                <rect x="132" y="190" width="128" height="20" rx="5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1" />
+                <text x="196" y="203" text-anchor="middle" class="svg-label fill-rose-800 text-[9px] font-bold">2. Arrachement ép. sciatique</text>
+                <!-- 3. Raccourcissement MI -->
+                <rect x="218" y="308" width="112" height="22" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+                <text x="274" y="322" text-anchor="middle" class="svg-label fill-amber-900 text-[9px] font-bold">3. Raccourcissement MI</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- VUE 2 : VUE AXIALE (ANNEAU PELVIEN VU DU DESSUS) - 5/12 -->
+          <div class="md:col-span-5 rounded-xl bg-slate-50/80 border border-slate-200/80 p-2 flex flex-col justify-between">
+            <div class="flex items-center justify-between px-1.5 pb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Vue axiale (dessus)</span>
+              <span class="text-[10px] font-semibold text-slate-400">Anneau pelvien</span>
+            </div>
+
+            <svg id="svg-axial" viewBox="0 0 320 320" class="w-full h-auto" role="img" aria-label="Vue axiale de l'anneau pelvien">
+              <text x="160" y="18" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-bold tracking-wider">AVANT (ARC ANTÉRIEUR)</text>
+              <text x="160" y="310" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-bold tracking-wider">ARRIÈRE (ARC POSTÉRIEUR)</text>
+
+              <!-- Sacrum (fixe en bas) -->
+              <path d="M 124 236 L 196 236 L 186 276 L 134 276 Z" fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" />
+              <text x="160" y="260" text-anchor="middle" class="svg-label fill-slate-500 text-[9px] font-bold">Sacrum</text>
+              <!-- Fracture verticale sacrum (vue axiale) -->
+              <line id="ax-fx-sacrum" x1="184" y1="236" x2="180" y2="276" stroke="#e11d48" stroke-width="3" opacity="0" />
+
+              <!-- HÉMI-ANNEAU GAUCHE -->
+              <g id="ax-hemi-l">
+                <path d="M 124 242 C 74 230, 50 184, 58 138 C 66 94, 108 68, 152 68 L 152 88 C 118 88, 86 108, 78 142 C 72 178, 92 212, 126 222 Z"
+                  fill="url(#bone-grad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+              </g>
+
+              <!-- HÉMI-ANNEAU DROIT -->
+              <g id="ax-hemi-r">
+                <path d="M 196 242 C 246 230, 270 184, 262 138 C 254 94, 212 68, 168 68 L 168 88 C 202 88, 234 108, 242 142 C 248 178, 228 212, 194 222 Z"
+                  fill="url(#bone-grad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Avulsion EIAS vue axiale -->
+                <path id="ax-avulsion" d="M 260 120 L 273 128 L 266 142 L 256 134 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2" opacity="0" />
+                <!-- Fracture branche antérieure vue axiale -->
+                <line id="ax-fx-ant" x1="205" y1="70" x2="196" y2="92" stroke="#e11d48" stroke-width="3" opacity="0" />
+                <!-- Fracture aile postérieure vue axiale -->
+                <line id="ax-fx-post" x1="224" y1="210" x2="236" y2="230" stroke="#e11d48" stroke-width="3" opacity="0" />
+              </g>
+
+              <!-- Symphyse pubienne (vue axiale) -->
+              <rect id="ax-symphysis" x="152" y="69" width="16" height="18" rx="2" fill="#0d9488" opacity="0.85" />
+
+              <!-- Ligaments sacro-iliaques (antérieurs et postérieurs) -->
+              <line id="ax-si-ant-l" x1="118" y1="224" x2="132" y2="236" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" />
+              <line id="ax-si-ant-r" x1="202" y1="224" x2="188" y2="236" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" />
+              <line id="ax-si-post-r" x1="204" y1="244" x2="190" y2="254" stroke="#6366f1" stroke-width="4.5" stroke-linecap="round" />
+
+              <!-- Indicateur rupture sacro-iliaque -->
+              <g id="ax-si-alert" opacity="0">
+                <circle cx="198" cy="234" r="12" fill="#ef4444" fill-opacity="0.25" stroke="#e11d48" stroke-width="1.8" />
+                <text x="242" y="264" text-anchor="middle" class="svg-label fill-rose-700 text-[9px] font-bold">Bâillement SI</text>
+              </g>
+
+              <!-- Flèches de force (vue axiale) -->
+              <g id="ax-force-open" opacity="0">
+                <line x1="160" y1="28" x2="160" y2="62" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+                <!-- Flèches courbes exorotation -->
+                <path d="M 225 60 A 70 70 0 0 1 278 115" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arr-orange)" />
+              </g>
+
+              <g id="ax-force-close" opacity="0">
+                <line x1="308" y1="138" x2="270" y2="138" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+                <!-- Flèche courbe endorotation -->
+                <path d="M 262 96 A 70 70 0 0 0 212 58" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arr-orange)" />
+              </g>
+
+              <g id="ax-force-shear" opacity="0">
+                <rect x="86" y="138" width="148" height="24" rx="6" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.2" />
+                <text x="160" y="153" text-anchor="middle" class="svg-label fill-rose-800 text-[9.5px] font-bold">Rupture complète 2 arcs</text>
+              </g>
+            </svg>
+
+            <!-- Mini-légende couleurs -->
+            <div class="px-1.5 pt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-medium text-slate-500 border-t border-slate-200/70">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-200 border border-slate-500"></span> Os</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1 rounded bg-teal-600"></span> Symphyse / SI</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1 rounded bg-rose-600"></span> Fracture / Choc</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrôles interactifs -->
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <label for="shock-slider" class="text-sm font-semibold text-slate-700">
+              Intensité du choc
+            </label>
+            <div class="flex items-center gap-2">
+              <span id="diastasis-pill" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                Diastasis : 0 mm
+              </span>
+              <span id="shock-value" class="text-sm font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">
+                70 %
+              </span>
+            </div>
+          </div>
+
+          <input id="shock-slider" type="range" min="0" max="100" value="70" class="w-full" />
+
+          <!-- Repère seuil 2,5 cm visible en mode Open Book -->
+          <div id="threshold-bar" class="hidden flex items-center justify-between text-[11px] font-semibold text-slate-500 -mt-1">
+            <span>0 mm</span>
+            <span class="text-rose-600 font-bold">▲ Seuil 2,5 cm (25 mm) : atteinte arc postérieur</span>
+            <span>45 mm</span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button onclick="toggleAnimation()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                <span id="btn-anim-label">▶ Animer le choc</span>
+              </button>
+              <button onclick="resetShock()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-semibold transition-colors">
+                ↺ Réinitialiser
+              </button>
+            </div>
+            <span id="stage-status" class="text-xs font-semibold text-slate-600"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colonne Droite : Tableau de bord clinique dynamique -->
+      <aside class="lg:col-span-5 space-y-4">
+
+        <!-- Indicateurs clés en temps réel -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
+            Tableau de bord lésionnel
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">Mouvement hémi-bassin</div>
+              <div id="dash-mouvement" class="text-xs sm:text-sm font-bold text-slate-900 mt-1">Exorotation (ouverture)</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">Stabilité de l'anneau</div>
+              <div id="dash-stabilite" class="mt-1 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold"></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">Arc antérieur</div>
+              <div id="dash-ant" class="text-xs font-bold text-slate-800 mt-1"></div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">Arc postérieur</div>
+              <div id="dash-post" class="text-xs font-bold text-slate-800 mt-1"></div>
+            </div>
+          </div>
+
+          <!-- Barre dédiée au diastasis symphysaire -->
+          <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-100 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-semibold text-sky-800">Diastasis symphysaire</div>
+              <div id="dash-diastasis-note" class="text-xs text-sky-900 font-medium mt-0.5">Seuil critique : 2,5 cm (25 mm)</div>
+            </div>
+            <div id="dash-diastasis-val" class="text-sm font-extrabold px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-sky-900">
+              —
+            </div>
+          </div>
+        </div>
+
+        <!-- Fiche détaillée & Signes d'alerte -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Type de choc &amp; contexte</div>
+            <p id="card-choc" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+          </div>
+
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Lésions typiques</div>
+            <p id="card-lesions" class="text-sm text-slate-700 mt-1 leading-relaxed"></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-200">
+            <div class="text-xs font-bold uppercase tracking-wide text-amber-900 flex items-center gap-1.5">
+              <span>⚠️ Signes d'alerte / Points clés examen</span>
+            </div>
+            <ul id="card-alerts" class="mt-2 space-y-1.5 text-xs sm:text-sm text-amber-950 list-disc list-inside"></ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // ==================== DONNÉES MÉDICALES EXACTES (DCEM1) ====================
+    const MECHANISMS = {
+      arrachement: {
+        title: "1. Fracture-arrachement (Avulsion osseuse)",
+        dotColor: "bg-emerald-500",
+        mouvement: "Aucun (anneau continu)",
+        choc: "Accident sportif (contraction musculaire brutale), accident domestique (chute d'escaliers) ou accident de circulation (chute de moto).",
+        lesions: "Avulsion osseuse parcellaire de l'épine iliaque antéro-supérieure (EIAS) ou antéro-inférieure (EIAI). L'anneau pelvien n'est pas interrompu.",
+        alerts: [
+          "L'anneau pelvien reste continu : fracture stable.",
+          "Évolution favorable sous traitement fonctionnel (repos puis reprise progressive).",
+          "Point douloureux exquis localisé sur l'EIAS ou l'EIAI à la palpation."
+        ]
+      },
+      openbook: {
+        title: "2. Compression antéro-postérieure (« Open Book »)",
+        dotColor: "bg-amber-500",
+        mouvement: "Ouverture (exorotation)",
+        choc: "Choc direct sur l'arc antérieur (généralement la symphyse pubienne). Si le choc est très important, l'énergie se transmet de l'arc antérieur vers l'arc postérieur.",
+        lesions: "Ouverture d'un ou des 2 hémi-bassins : fracture d'un ou des 2 cadres obturateurs et/ou disjonction de la symphyse pubienne. Au-delà de 2,5 cm, atteinte associée de l'arc postérieur (bâillement sacro-iliaque).",
+        alerts: [
+          "Seuil clé examen : diastasis symphysaire > 2,5 cm (25 mm) = lésion de l'arc postérieur.",
+          "Risque d'instabilité horizontale (Type B1 de Tile/AO).",
+          "L'ouverture pelvienne augmente le volume intra-pelvien et favorise l'hématome rétropéritonéal."
+        ]
+      },
+      closebook: {
+        title: "3. Compression latérale (« Close Book »)",
+        dotColor: "bg-orange-500",
+        mouvement: "Fermeture (endorotation)",
+        choc: "Choc latéral appliqué directement sur l'épine iliaque antéro-supérieure (EIAS) ou la crête iliaque.",
+        lesions: "Atteinte des 2 arcs. Antérieur : fracture des branches ilio- et ischio-pubiennes et/ou disjonction symphysaire avec chevauchement. Postérieur : fracture de la partie postérieure de l'aile iliaque, de l'aileron sacré ou disjonction sacro-iliaque.",
+        alerts: [
+          "Atteinte simultanée des 2 arcs (antérieur et postérieur).",
+          "Chevauchement caractéristique au niveau de la symphyse pubienne.",
+          "Correspond au type B2 de Tile/AO (homolatéral : Voillemier / Malgaigne ; controlatéral : « anse de seau »)."
+        ]
+      },
+      cisaillement: {
+        title: "4. Cisaillement vertical (Haute énergie)",
+        dotColor: "bg-rose-600",
+        mouvement: "Ascension verticale",
+        choc: "Choc transmis dans l'axe longitudinal du corps à haute énergie : accident de la voie publique (AVP), chute d'un lieu élevé avec réception sur les pieds.",
+        lesions: "Atteinte complète des 2 arcs avec déplacement vertical d'un (ou des 2) hémi-bassin(s). Antérieur : disjonction symphysaire et/ou cadres obturateurs. Postérieur : fracture verticale du sacrum, de l'aile iliaque postérieure ou disjonction sacro-iliaque.",
+        alerts: [
+          "Signe clinique : raccourcissement d'un membre inférieur.",
+          "Signe radiologique 1 : arrachement de l'apophyse transverse de L5.",
+          "Signe radiologique 2 : arrachement de l'épine sciatique.",
+          "Instabilité verticale majeure (Type C de Tile/AO) avec risque vital hémorragique."
+        ]
+      }
+    };
+
+    // ==================== ÉTAT ====================
+    let currentMech = 'openbook';
+    let intensity = 70; // 0 à 100
+    let isAnimating = false;
+    let rafId = null;
+
+    const slider = document.getElementById('shock-slider');
+    const shockValEl = document.getElementById('shock-value');
+    const diastasisPill = document.getElementById('diastasis-pill');
+    const thresholdBar = document.getElementById('threshold-bar');
+    const alertPill = document.getElementById('alert-pill');
+    const stageStatus = document.getElementById('stage-status');
+    const btnAnimLabel = document.getElementById('btn-anim-label');
+
+    // ==================== SÉLECTION DU MÉCANISME ====================
+    function selectMechanism(mech) {
+      stopAnimation();
+      currentMech = mech;
+
+      // Mise à jour des onglets
+      document.querySelectorAll('.mech-tab').forEach(btn => {
+        btn.className = 'mech-tab text-left p-3.5 rounded-xl border-2 bg-white text-slate-700 border-slate-200 hover:border-sky-300 transition-all duration-150 focus:outline-none';
+      });
+      const activeBtn = document.getElementById(`tab-${mech}`);
+      const activeStyles = {
+        arrachement: 'bg-emerald-600 text-white border-emerald-600 shadow-md',
+        openbook: 'bg-amber-600 text-white border-amber-600 shadow-md',
+        closebook: 'bg-orange-600 text-white border-orange-600 shadow-md',
+        cisaillement: 'bg-rose-600 text-white border-rose-600 shadow-md'
+      };
+      activeBtn.className = `mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none ${activeStyles[mech]}`;
+
+      // Mise à jour des textes statiques de la fiche
+      const data = MECHANISMS[mech];
+      document.getElementById('diagram-title').textContent = data.title;
+      document.getElementById('header-dot').className = `w-2.5 h-2.5 rounded-full ${data.dotColor}`;
+      document.getElementById('dash-mouvement').textContent = data.mouvement;
+      document.getElementById('card-choc').textContent = data.choc;
+      document.getElementById('card-lesions').textContent = data.lesions;
+
+      const alertsList = document.getElementById('card-alerts');
+      alertsList.innerHTML = '';
+      data.alerts.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        alertsList.appendChild(li);
+      });
+
+      // Affichage du repère seuil 2,5 cm uniquement en Open Book
+      if (mech === 'openbook') {
+        diastasisPill.classList.remove('hidden');
+        thresholdBar.classList.remove('hidden');
+      } else {
+        diastasisPill.classList.add('hidden');
+        thresholdBar.classList.add('hidden');
+      }
+
+      // Intensité par défaut démonstrative
+      intensity = 70;
+      slider.value = intensity;
+      updateAll();
+    }
+
+    // ==================== MISE À JOUR SVG + TABLEAU DE BORD ====================
+    function updateAll() {
+      const t = intensity / 100;
+      shockValEl.textContent = `${Math.round(intensity)} %`;
+
+      // --- RESET AP ---
+      const apHemiL = document.getElementById('ap-hemi-l');
+      const apHemiR = document.getElementById('ap-hemi-r');
+      const apSymph = document.getElementById('ap-symphysis');
+      const apSiR = document.getElementById('ap-si-r');
+      const apSiL = document.getElementById('ap-si-l');
+      const apAvEias = document.getElementById('ap-avulsion-eias');
+      const apAvEiai = document.getElementById('ap-avulsion-eiai');
+      const apFxObt = document.getElementById('ap-fx-obturator');
+      const apFxIlium = document.getElementById('ap-fx-ilium-post');
+      const apFxSacrum = document.getElementById('ap-fx-sacrum');
+      const apL5TransR = document.getElementById('ap-l5-trans-r');
+      const apFxL5 = document.getElementById('ap-fx-l5');
+      const apSpineR = document.getElementById('ap-ischial-spine-r');
+      const apFxSpine = document.getElementById('ap-fx-spine');
+      const apDiastGroup = document.getElementById('ap-diastasis-measure');
+      const apDiastLine = document.getElementById('ap-diast-line');
+      const apDiastText = document.getElementById('ap-diast-text');
+      const apShearAlerts = document.getElementById('ap-shear-alerts');
+
+      apHemiL.setAttribute('transform', '');
+      apHemiR.setAttribute('transform', '');
+      apSymph.setAttribute('opacity', '0.85');
+      apSymph.setAttribute('fill', '#0d9488');
+      apSymph.setAttribute('x', '204');
+      apSymph.setAttribute('width', '12');
+      apSiR.setAttribute('stroke', '#0d9488');
+      apSiL.setAttribute('stroke', '#0d9488');
+      apAvEias.setAttribute('opacity', '0');
+      apAvEias.setAttribute('transform', '');
+      apAvEiai.setAttribute('opacity', '0');
+      apAvEiai.setAttribute('transform', '');
+      apFxObt.setAttribute('opacity', '0');
+      apFxIlium.setAttribute('opacity', '0');
+      apFxSacrum.setAttribute('opacity', '0');
+      apL5TransR.setAttribute('transform', '');
+      apFxL5.setAttribute('opacity', '0');
+      apSpineR.setAttribute('transform', '');
+      apFxSpine.setAttribute('opacity', '0');
+      apDiastGroup.setAttribute('opacity', '0');
+      apShearAlerts.setAttribute('opacity', '0');
+
+      ['ap-force-arr', 'ap-force-open', 'ap-force-close', 'ap-force-shear'].forEach(id => {
+        document.getElementById(id).setAttribute('opacity', '0');
+      });
+
+      // --- RESET AXIAL ---
+      const axHemiL = document.getElementById('ax-hemi-l');
+      const axHemiR = document.getElementById('ax-hemi-r');
+      const axSymph = document.getElementById('ax-symphysis');
+      const axSiAntR = document.getElementById('ax-si-ant-r');
+      const axSiPostR = document.getElementById('ax-si-post-r');
+      const axSiAlert = document.getElementById('ax-si-alert');
+      const axAvulsion = document.getElementById('ax-avulsion');
+      const axFxAnt = document.getElementById('ax-fx-ant');
+      const axFxPost = document.getElementById('ax-fx-post');
+      const axFxSacrum = document.getElementById('ax-fx-sacrum');
+
+      axHemiL.setAttribute('transform', '');
+      axHemiR.setAttribute('transform', '');
+      axSymph.setAttribute('opacity', '0.85');
+      axSymph.setAttribute('fill', '#0d9488');
+      axSiAntR.setAttribute('stroke', '#0d9488');
+      axSiPostR.setAttribute('stroke', '#6366f1');
+      axSiAlert.setAttribute('opacity', '0');
+      axAvulsion.setAttribute('opacity', '0');
+      axAvulsion.setAttribute('transform', '');
+      axFxAnt.setAttribute('opacity', '0');
+      axFxPost.setAttribute('opacity', '0');
+      axFxSacrum.setAttribute('opacity', '0');
+
+      ['ax-force-open', 'ax-force-close', 'ax-force-shear'].forEach(id => {
+        document.getElementById(id).setAttribute('opacity', '0');
+      });
+
+      alertPill.classList.add('hidden');
+
+      // ==================== LOGIQUE PAR MÉCANISME ====================
+
+      // 1. FRACTURE-ARRACHEMENT
+      if (currentMech === 'arrachement') {
+        document.getElementById('ap-force-arr').setAttribute('opacity', '1');
+        if (t > 0.1) {
+          apAvEias.setAttribute('opacity', '1');
+          apAvEias.setAttribute('transform', `translate(${t * 14}, ${t * 14})`);
+          apAvEiai.setAttribute('opacity', `${Math.min(1, t * 1.2)}`);
+          apAvEiai.setAttribute('transform', `translate(${t * 10}, ${t * 10})`);
+          axAvulsion.setAttribute('opacity', '1');
+          axAvulsion.setAttribute('transform', `translate(${t * 12}, ${t * 4})`);
+          stageStatus.textContent = "Avulsion osseuse EIAS / EIAI — Anneau pelvien intact";
+        } else {
+          stageStatus.textContent = "État initial (bassin intact)";
+        }
+
+        setDashboard({
+          stab: { text: "Stable (anneau continu)", color: "emerald" },
+          ant: t > 0.1 ? "Avulsion EIAS / EIAI" : "Intact",
+          post: "Intact",
+          diastVal: "0 mm",
+          diastNote: "Aucune disjonction symphysaire"
+        });
+      }
+
+      // 2. COMPRESSION ANTÉRO-POSTÉRIEURE (« OPEN BOOK »)
+      else if (currentMech === 'openbook') {
+        const diastMm = Math.round(t * 45); // 0 à 45 mm
+        const overThreshold = diastMm >= 25;
+
+        document.getElementById('ap-force-open').setAttribute('opacity', '1');
+        document.getElementById('ax-force-open').setAttribute('opacity', '1');
+        apDiastGroup.setAttribute('opacity', '1');
+
+        // Ouverture (exorotation) en vue de face et axiale
+        const openPx = t * 22;
+        apHemiR.setAttribute('transform', `translate(${openPx}, 0) rotate(${-t * 7}, 258, 92)`);
+        apHemiL.setAttribute('transform', `translate(${-openPx * 0.45}, 0) rotate(${t * 3}, 162, 92)`);
+
+        axHemiR.setAttribute('transform', `rotate(${t * 22}, 196, 236)`);
+        axHemiL.setAttribute('transform', `rotate(${-t * 8}, 124, 236)`);
+
+        // Mesure diastasis sur AP
+        apDiastLine.setAttribute('x1', `${204 - openPx * 0.45}`);
+        apDiastLine.setAttribute('x2', `${216 + openPx}`);
+        apDiastText.textContent = `${diastMm} mm (${(diastMm / 10).toFixed(1)} cm)`;
+        diastasisPill.textContent = `Diastasis : ${diastMm} mm`;
+
+        if (t > 0.08) {
+          apSymph.setAttribute('opacity', '0.25');
+          apSymph.setAttribute('fill', '#e11d48');
+          axSymph.setAttribute('opacity', '0.2');
+          axSymph.setAttribute('fill', '#e11d48');
+          if (t > 0.35) {
+            apFxObt.setAttribute('opacity', '0.85');
+            axFxAnt.setAttribute('opacity', '0.85');
+          }
+        }
+
+        if (overThreshold) {
+          // Transmission à l'arc postérieur (> 2,5 cm)
+          apSiR.setAttribute('stroke', '#e11d48');
+          axSiAntR.setAttribute('stroke', '#e11d48');
+          axSiAlert.setAttribute('opacity', '1');
+          alertPill.textContent = "Seuil ≥ 2,5 cm : atteinte de l'arc postérieur !";
+          alertPill.classList.remove('hidden');
+          diastasisPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200";
+          stageStatus.textContent = "Diastasis ≥ 2,5 cm : énergie transmise à la sacro-iliaque";
+        } else {
+          diastasisPill.className = "text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800";
+          stageStatus.textContent = t > 0.08 ? "Diastasis < 2,5 cm : atteinte antérieure isolée" : "État initial (bassin intact)";
+        }
+
+        setDashboard({
+          stab: overThreshold
+            ? { text: "Instable (horizontale)", color: "rose" }
+            : (t > 0.08 ? { text: "Relativement stable", color: "amber" } : { text: "Stable (0 %)", color: "emerald" }),
+          ant: t > 0.08 ? "Disjonction symphyse ± cadres obturateurs" : "Intact",
+          post: overThreshold ? "Lésé (bâillement sacro-iliaque)" : "Intact (< 2,5 cm)",
+          diastVal: `${diastMm} mm`,
+          diastNote: overThreshold ? "⚠️ Seuil 2,5 cm dépassé → arc postérieur atteint" : "Sous le seuil critique de 2,5 cm"
+        });
+      }
+
+      // 3. COMPRESSION LATÉRALE (« CLOSE BOOK »)
+      else if (currentMech === 'closebook') {
+        document.getElementById('ap-force-close').setAttribute('opacity', '1');
+        document.getElementById('ax-force-close').setAttribute('opacity', '1');
+
+        // Fermeture (endorotation) + chevauchement symphysaire
+        apHemiR.setAttribute('transform', `translate(${-t * 18}, ${t * 4}) rotate(${t * 8}, 258, 92)`);
+        axHemiR.setAttribute('transform', `rotate(${-t * 18}, 196, 236)`);
+
+        if (t > 0.15) {
+          apSymph.setAttribute('fill', '#e11d48');
+          axSymph.setAttribute('fill', '#e11d48');
+          apFxObt.setAttribute('opacity', '1');
+          apFxIlium.setAttribute('opacity', '1');
+          apFxSacrum.setAttribute('opacity', '0.85');
+          axFxAnt.setAttribute('opacity', '1');
+          axFxPost.setAttribute('opacity', '1');
+          axSiAntR.setAttribute('stroke', '#e11d48');
+          stageStatus.textContent = "Endorotation : chevauchement symphysaire + atteinte des 2 arcs";
+        } else {
+          stageStatus.textContent = "État initial (bassin intact)";
+        }
+
+        setDashboard({
+          stab: t > 0.15 ? { text: "Instable (horizontale)", color: "amber" } : { text: "Stable (0 %)", color: "emerald" },
+          ant: t > 0.15 ? "Branches ilio/ischio-pubiennes + chevauchement" : "Intact",
+          post: t > 0.15 ? "Aile iliaque post. / aileron sacré / SI" : "Intact",
+          diastVal: t > 0.15 ? "Chevauchement" : "0 mm",
+          diastNote: "Fermeture de l'anneau (pas d'ouverture)"
+        });
+      }
+
+      // 4. CISAILLEMENT VERTICAL
+      else if (currentMech === 'cisaillement') {
+        document.getElementById('ap-force-shear').setAttribute('opacity', '1');
+        document.getElementById('ax-force-shear').setAttribute('opacity', t > 0.2 ? '1' : '0');
+
+        // Ascension verticale de l'hémi-bassin droit (+ tête fémorale = raccourcissement MI)
+        const liftY = -t * 32;
+        apHemiR.setAttribute('transform', `translate(${t * 6}, ${liftY})`);
+
+        // Déplacement en vue axiale (rupture complète des 2 arcs)
+        axHemiR.setAttribute('transform', `translate(${t * 10}, ${t * 12})`);
+
+        if (t > 0.18) {
+          apSymph.setAttribute('opacity', '0.15');
+          axSymph.setAttribute('opacity', '0.15');
+          apFxObt.setAttribute('opacity', '1');
+          apFxSacrum.setAttribute('opacity', '1');
+          apSiR.setAttribute('stroke', '#e11d48');
+          axFxAnt.setAttribute('opacity', '1');
+          axFxSacrum.setAttribute('opacity', '1');
+          axSiAntR.setAttribute('stroke', '#e11d48');
+          axSiPostR.setAttribute('stroke', '#e11d48');
+
+          // 3 signes d'alerte visuels
+          apFxL5.setAttribute('opacity', '1');
+          apL5TransR.setAttribute('transform', `translate(${t * 8}, ${-t * 7}) rotate(${-t * 14}, 254, 40)`);
+          apFxSpine.setAttribute('opacity', '1');
+          apSpineR.setAttribute('transform', `translate(${-t * 10}, ${t * 8})`);
+          apShearAlerts.setAttribute('opacity', '1');
+
+          alertPill.textContent = "Instabilité verticale majeure (3 signes d'alerte)";
+          alertPill.classList.remove('hidden');
+          stageStatus.textContent = "Ascension hémi-bassin + L5 + épine sciatique + raccourcissement MI";
+        } else {
+          stageStatus.textContent = "État initial (bassin intact)";
+        }
+
+        setDashboard({
+          stab: t > 0.18 ? { text: "Instabilité verticale majeure", color: "rose" } : { text: "Stable (0 %)", color: "emerald" },
+          ant: t > 0.18 ? "Symphyse / cadres obturateurs (dépl. vertical)" : "Intact",
+          post: t > 0.18 ? "Fracture verticale sacrum / aile iliaque / SI" : "Intact",
+          diastVal: t > 0.18 ? "Décalage vertical" : "0 mm",
+          diastNote: "Rupture complète des 2 arcs (ant. + post.)"
+        });
+      }
+    }
+
+    // Utilitaire mise à jour tableau de bord
+    function setDashboard({ stab, ant, post, diastVal, diastNote }) {
+      const stabEl = document.getElementById('dash-stabilite');
+      const colors = {
+        emerald: "bg-emerald-100 text-emerald-800",
+        amber: "bg-amber-100 text-amber-800",
+        rose: "bg-rose-100 text-rose-800"
+      };
+      stabEl.className = `mt-1 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold ${colors[stab.color]}`;
+      stabEl.textContent = stab.text;
+
+      document.getElementById('dash-ant').textContent = ant;
+      document.getElementById('dash-post').textContent = post;
+      document.getElementById('dash-diastasis-val').textContent = diastVal;
+      document.getElementById('dash-diastasis-note').textContent = diastNote;
+    }
+
+    // ==================== CONTRÔLES & ANIMATION ====================
+    slider.addEventListener('input', (e) => {
+      stopAnimation();
+      intensity = Number(e.target.value);
+      updateAll();
+    });
+
+    function toggleAnimation() {
+      if (isAnimating) {
+        stopAnimation();
+      } else {
+        if (intensity >= 100) intensity = 0;
+        isAnimating = true;
+        btnAnimLabel.textContent = "⏸ Pause";
+        tickAnimation();
+      }
+    }
+
+    function tickAnimation() {
+      if (!isAnimating) return;
+      intensity += 0.85;
+      if (intensity >= 100) {
+        intensity = 100;
+        slider.value = 100;
+        updateAll();
+        stopAnimation();
+        return;
+      }
+      slider.value = intensity;
+      updateAll();
+      rafId = requestAnimationFrame(tickAnimation);
+    }
+
+    function stopAnimation() {
+      isAnimating = false;
+      btnAnimLabel.textContent = "▶ Animer le choc";
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function resetShock() {
+      stopAnimation();
+      intensity = 0;
+      slider.value = 0;
+      updateAll();
+    }
+
+    // Initialisation sur Open Book pour montrer le seuil 2,5 cm dès l'ouverture
+    selectMechanism('openbook');
+  </script>
+</body>
+</html>

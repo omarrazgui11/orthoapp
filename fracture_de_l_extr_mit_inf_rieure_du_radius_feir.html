@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fracture de l'Extrémité Inférieure du Radius (FEIR) — Schémas Interactifs</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THÈMES (SOMBRE PAR DÉFAUT / CLAIR)
+       ========================================================================== */
+    :root {
+      --bg-app: #090e1a;
+      --bg-surface: #101726;
+      --bg-card: #151e32;
+      --bg-elevated: #1c2841;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-violet: #a78bfa;
+      --accent-violet-soft: rgba(167, 139, 250, 0.15);
+
+      /* Couleurs anatomiques SVG */
+      --bone-fill: #e6dcc8;
+      --bone-inner: #d7c9ae;
+      --bone-stroke: #8c7a62;
+      --carpus-fill: #d8ccb4;
+      --skin-stroke: rgba(148, 163, 184, 0.5);
+      --svg-bg: #0c1322;
+      --svg-grid: rgba(148, 163, 184, 0.07);
+      --callout-bg: rgba(15, 23, 42, 0.92);
+      --callout-text: #f1f5f9;
+
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-med: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #0284c7;
+      --accent-blue-soft: rgba(2, 132, 199, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-violet: #7c3aed;
+      --accent-violet-soft: rgba(124, 58, 237, 0.12);
+
+      --bone-fill: #f4ebd9;
+      --bone-inner: #e7d8bc;
+      --bone-stroke: #857056;
+      --carpus-fill: #ede0c8;
+      --skin-stroke: rgba(71, 85, 105, 0.45);
+      --svg-bg: #f8fafc;
+      --svg-grid: rgba(15, 23, 42, 0.05);
+      --callout-bg: rgba(255, 255, 255, 0.94);
+      --callout-text: #0f172a;
+
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+    }
+
+    .brand-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-secondary); }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+    .theme-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+    .tabs-wrapper {
+      max-width: 1280px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      padding: 0.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      gap: 0.35rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 0.62rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+    .tab-btn:hover { color: var(--text-primary); background: var(--bg-elevated); }
+    .tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* ==========================================================================
+       LAYOUT & CARDS
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 1.15rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1rem; font-weight: 700; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+      align-items: start;
+    }
+
+    .split-main {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .split-main, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       TOOLBAR & TOGGLE CHIPS
+       ========================================================================== */
+    .toggles-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+    .toggle-chip:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .toggle-chip.active {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+    .toggle-chip.active-amber {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+    .toggle-chip.active-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .toggle-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--text-muted);
+      transition: background var(--transition-fast);
+    }
+    .toggle-chip.active .toggle-dot { background: var(--accent-blue); }
+    .toggle-chip.active-amber .toggle-dot { background: var(--accent-amber); }
+    .toggle-chip.active-emerald .toggle-dot { background: var(--accent-emerald); }
+
+    /* ==========================================================================
+       SVG STAGES & MODE RADIO (NÉGATOSCOPE)
+       ========================================================================== */
+    .dual-svg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 640px) {
+      .dual-svg-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-box-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .svg-view-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .svg-stage {
+      position: relative;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      width: 100%;
+      aspect-ratio: 320 / 340;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-med), border-color var(--transition-med);
+    }
+
+    .svg-stage.wide { aspect-ratio: 480 / 270; }
+    .svg-stage svg { width: 100%; height: 100%; display: block; }
+
+    /* Mode Radio (Négatoscope) */
+    .radio-mode .svg-stage,
+    .svg-stage.radio-mode {
+      background: radial-gradient(circle at 50% 48%, #1e2533 0%, #05070c 88%);
+      border-color: #334155;
+    }
+    .radio-mode .bone-outer,
+    .svg-stage.radio-mode .bone-outer {
+      fill: rgba(226, 232, 240, 0.22) !important;
+      stroke: rgba(248, 250, 252, 0.9) !important;
+      stroke-width: 2.8px !important;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.2));
+    }
+    .radio-mode .carpus-bone,
+    .svg-stage.radio-mode .carpus-bone {
+      fill: rgba(203, 213, 225, 0.16) !important;
+      stroke: rgba(241, 245, 249, 0.72) !important;
+    }
+    .radio-mode .fracture-line,
+    .svg-stage.radio-mode .fracture-line {
+      stroke: #040609 !important;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.45));
+    }
+    .radio-mode .skin-contour,
+    .svg-stage.radio-mode .skin-contour {
+      stroke: rgba(148, 163, 184, 0.25) !important;
+    }
+
+    .anim-frag {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* ==========================================================================
+       BADGES, BOUTONS DE SÉLECTION & FICHES CLINIQUES
+       ========================================================================== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-blue    { background: var(--accent-blue-soft);    color: var(--accent-blue);    border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-amber   { background: var(--accent-amber-soft);   color: var(--accent-amber);   border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-rose    { background: var(--accent-rose-soft);    color: var(--accent-rose);    border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-violet  { background: var(--accent-violet-soft);  color: var(--accent-violet);  border: 1px solid rgba(167, 139, 250, 0.35); }
+
+    .selector-groups {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .sel-group-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .sel-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      padding: 0.48rem 0.78rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    .pill-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .pill-btn.active {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+    .pill-btn.active-rose {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+    .pill-btn.active-amber {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .sub-selector {
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .sub-selector.show { display: flex; }
+
+    .detail-block {
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.7rem;
+    }
+    .detail-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+    .detail-text { font-size: 0.86rem; color: var(--text-primary); }
+
+    .trap-box {
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+    .trap-box strong { color: var(--accent-amber); }
+
+    .info-list {
+      margin-top: 0.35rem;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .info-list strong { color: var(--text-primary); }
+
+    /* ==========================================================================
+       QUIZ STYLES
+       ========================================================================== */
+    .quiz-container { max-width: 960px; margin: 0 auto; }
+    .quiz-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; margin-bottom: 0.85rem; flex-wrap: wrap;
+    }
+    .quiz-progress-track {
+      width: 100%; height: 8px; background: var(--bg-elevated);
+      border-radius: 999px; overflow: hidden;
+      border: 1px solid var(--border-subtle); margin-bottom: 1.15rem;
+    }
+    .quiz-progress-fill { height: 100%; background: var(--accent-blue); transition: width 0.3s ease; }
+    .quiz-options {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 0.9rem;
+    }
+    @media (max-width: 600px) { .quiz-options { grid-template-columns: 1fr; } }
+
+    .quiz-opt-btn {
+      padding: 0.82rem 0.95rem; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      text-align: left; font-size: 0.86rem; font-weight: 600;
+      color: var(--text-primary); transition: all var(--transition-fast);
+    }
+    .quiz-opt-btn:hover:not(:disabled) { border-color: var(--accent-blue); background: var(--accent-blue-soft); }
+    .quiz-opt-btn.correct { background: var(--accent-emerald-soft); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .quiz-opt-btn.wrong { background: var(--accent-rose-soft); border-color: var(--accent-rose); color: var(--accent-rose); }
+
+    .quiz-feedback {
+      margin-top: 0.95rem; padding: 0.95rem; border-radius: var(--radius-md);
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      display: none; animation: fadeIn 0.25s ease;
+    }
+    .quiz-feedback.show { display: block; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.62rem 1.15rem; border-radius: 10px;
+      background: var(--accent-blue); color: #ffffff;
+      font-size: 0.86rem; font-weight: 600; transition: all var(--transition-fast);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       EN-TÊTE
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Fracture de l'Extrémité Inférieure du Radius (FEIR)</div>
+          <div class="brand-sub">Définition, Repères radiologiques, Mécanisme, Classification (adulte) &amp; Lésions associées</div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Basculer le thème">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Mode clair</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation 4 onglets -->
+  <div class="tabs-wrapper">
+    <nav class="tabs-nav" role="tablist" aria-label="Sections principales">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="def">1. Définition, Repères &amp; Mécanisme</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="classif">2. Classification (Adulte)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assoc">3. Lésions Associées</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">4. Mini-Quiz Visuel &amp; QCM</button>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       CONTENU PRINCIPAL
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         ONGLET 1 : DÉFINITION, REPÈRES & MÉCANISME
+         ====================================================================== -->
+    <section id="tab-def" class="tab-panel active" role="tabpanel">
+      <div class="grid-2">
+
+        <!-- Carte 1 : Définition & Repères radiologiques normaux (Face + Profil) -->
+        <div class="card" id="defCard">
+          <div class="card-header">
+            <h2 class="card-title">Définition &amp; Repères Radiologiques Normaux</h2>
+            <span class="status-badge badge-blue">Poignet normal (Face &amp; Profil)</span>
+          </div>
+
+          <div class="toggles-toolbar">
+            <button type="button" id="defBtnZone" class="toggle-chip active-emerald" aria-pressed="true">
+              <span class="toggle-dot"></span> Zone FEIR (3 cm / 4 cm)
+            </button>
+            <button type="button" id="defBtnAngles" class="toggle-chip active" aria-pressed="true">
+              <span class="toggle-dot"></span> Repères normaux (25° / 10° / 2 mm)
+            </button>
+            <button type="button" id="defBtnRadio" class="toggle-chip" aria-pressed="false">
+              <span class="toggle-dot"></span> Mode Radio
+            </button>
+          </div>
+
+          <div class="dual-svg-grid">
+            <!-- VUE DE FACE NORMALE -->
+            <div class="svg-box-wrap">
+              <div class="svg-view-label"><span>Vue de Face</span><span>Radial ← → Ulnaire</span></div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 320 340" role="img" aria-label="Poignet normal vue de face">
+                  <defs>
+                    <pattern id="gridDef" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="320" height="340" fill="url(#gridDef)"/>
+
+                  <!-- Zone FEIR surlignée -->
+                  <g id="defZoneFace" style="transition: opacity 0.25s;">
+                    <rect x="64" y="102" width="112" height="106" rx="8" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 3"/>
+                    <!-- Cote 3 cm au-dessus de l'interligne -->
+                    <line x1="20" y1="102" x2="20" y2="195" stroke="#10b981" stroke-width="2"/>
+                    <line x1="14" y1="102" x2="26" y2="102" stroke="#10b981" stroke-width="2"/>
+                    <line x1="14" y1="195" x2="26" y2="195" stroke="#10b981" stroke-width="2"/>
+                    <text x="26" y="142" font-size="10.5" font-weight="800" fill="#10b981">3 cm</text>
+                    <text x="26" y="155" font-size="9" font-weight="600" fill="#10b981">(2 travers</text>
+                    <text x="26" y="166" font-size="9" font-weight="600" fill="#10b981">de doigt)</text>
+                    <!-- Cote 4 cm au-dessus de la styloïde radiale -->
+                    <line x1="56" y1="102" x2="56" y2="215" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2"/>
+                    <line x1="50" y1="215" x2="78" y2="215" stroke="#f59e0b" stroke-width="1.5"/>
+                    <text x="12" y="218" font-size="10" font-weight="800" fill="#f59e0b">4 cm</text>
+                  </g>
+
+                  <!-- RADIUS (à gauche) -->
+                  <path class="bone-outer"
+                    d="M 102 18 L 146 18 L 152 118 C 156 146, 168 166, 170 186 L 168 192 C 142 195, 114 202, 82 214 C 74 217, 70 206, 74 192 C 80 168, 94 146, 98 118 Z"
+                    fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+
+                  <!-- ULNA (à droite) -->
+                  <path class="bone-outer"
+                    d="M 196 18 L 234 18 L 228 148 C 228 164, 236 176, 236 188 L 236 198 C 236 203, 230 204, 227 196 L 224 191 C 212 193, 198 192, 190 185 C 186 172, 192 158, 194 142 Z"
+                    fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+
+                  <!-- CARPE (schématique) -->
+                  <g class="carpus-bone" fill="var(--carpus-fill)" stroke="var(--bone-stroke)" stroke-width="1.8">
+                    <ellipse cx="106" cy="232" rx="22" ry="14" transform="rotate(-14 106 232)"/>
+                    <ellipse cx="152" cy="224" rx="18" ry="13"/>
+                    <ellipse cx="195" cy="222" rx="17" ry="12" transform="rotate(10 195 222)"/>
+                    <rect x="86" y="254" width="128" height="28" rx="10"/>
+                  </g>
+
+                  <!-- Repères radiologiques normaux (Face) -->
+                  <g id="defAnglesFace" style="transition: opacity 0.25s;">
+                    <!-- Horizontale passant par le bord interne de la glène -->
+                    <line x1="65" y1="191" x2="265" y2="191" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Ligne bistyloïdienne / inclinaison frontale 25° -->
+                    <line x1="74" y1="215" x2="174" y2="191" stroke="#38bdf8" stroke-width="2.2"/>
+                    <path d="M 122 191 A 48 48 0 0 0 124 203" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                    <text x="108" y="182" font-size="11.5" font-weight="800" fill="#38bdf8">25°</text>
+                    <text x="195" y="170" font-size="9.5" font-weight="700" fill="#38bdf8">Incl. frontale</text>
+
+                    <!-- Index radio-cubital inférieur = 2 mm -->
+                    <line x1="170" y1="191" x2="256" y2="191" stroke="#f59e0b" stroke-width="1.4"/>
+                    <line x1="194" y1="185" x2="256" y2="185" stroke="#f59e0b" stroke-width="1.4"/>
+                    <text x="242" y="191" font-size="10.5" font-weight="800" fill="#f59e0b">2 mm</text>
+                    <text x="220" y="212" font-size="9" font-weight="700" fill="#f59e0b">Index RCI</text>
+                  </g>
+
+                  <text x="106" y="38" font-size="10" font-weight="700" fill="var(--text-muted)">Radius</text>
+                  <text x="202" y="38" font-size="10" font-weight="700" fill="var(--text-muted)">Ulna</text>
+                  <text x="132" y="272" font-size="10" font-weight="700" fill="var(--text-muted)">Carpe</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- VUE DE PROFIL NORMALE -->
+            <div class="svg-box-wrap">
+              <div class="svg-view-label"><span>Vue de Profil</span><span>Ant. (Palmaire) ← → Post.</span></div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 320 340" role="img" aria-label="Poignet normal vue de profil">
+                  <rect width="320" height="340" fill="url(#gridDef)"/>
+
+                  <!-- Zone FEIR Profil -->
+                  <g id="defZoneProf" style="transition: opacity 0.25s;">
+                    <rect x="112" y="102" width="96" height="96" rx="8" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.6" stroke-dasharray="5 3"/>
+                    <text x="215" y="148" font-size="10" font-weight="800" fill="#10b981">Zone FEIR</text>
+                    <text x="215" y="161" font-size="9" font-weight="600" fill="#10b981">(3 cm)</text>
+                  </g>
+
+                  <!-- RADIUS PROFIL (Antérieur à gauche, Postérieur à droite) -->
+                  <path class="bone-outer"
+                    d="M 136 18 L 182 18 L 184 128 C 185 152, 194 170, 194 184 L 192 188 C 170 191, 146 196, 124 202 C 122 184, 132 158, 135 128 Z"
+                    fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4" stroke-linejoin="round"/>
+
+                  <!-- CARPE PROFIL (Lunatum + Capitatum) -->
+                  <g class="carpus-bone" fill="var(--carpus-fill)" stroke="var(--bone-stroke)" stroke-width="1.8">
+                    <path d="M 132 212 C 148 202, 174 202, 186 214 C 182 228, 168 234, 152 232 C 138 230, 130 222, 132 212 Z"/>
+                    <rect x="136" y="238" width="46" height="42" rx="14"/>
+                  </g>
+
+                  <!-- Repères radiologiques normaux (Profil : 10° antéversion) -->
+                  <g id="defAnglesProf" style="transition: opacity 0.25s;">
+                    <!-- Axe diaphysaire vertical -->
+                    <line x1="159" y1="40" x2="159" y2="230" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+                    <!-- Horizontale perpendiculaire à l'axe -->
+                    <line x1="90" y1="188" x2="230" y2="188" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <!-- Tangente à la glène (inclinée de 10° en avant / vers le bas à gauche) -->
+                    <line x1="106" y1="206" x2="206" y2="186" stroke="#38bdf8" stroke-width="2.4"/>
+                    <text x="34" y="200" font-size="11.5" font-weight="800" fill="#38bdf8">10°</text>
+                    <text x="16" y="214" font-size="9.2" font-weight="700" fill="#38bdf8">Incl. sagittale</text>
+                    <text x="16" y="226" font-size="8.8" font-weight="600" fill="var(--text-secondary)">(en avant)</text>
+                  </g>
+
+                  <text x="20" y="36" font-size="10" font-weight="700" fill="var(--text-muted)">← Antérieur</text>
+                  <text x="234" y="36" font-size="10" font-weight="700" fill="var(--text-muted)">Postérieur →</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-block" style="margin-top: 0.9rem; margin-bottom: 0;">
+            <div class="detail-label">Définition exacte du cours</div>
+            <div class="detail-text">
+              Fractures situées entre l'<strong>interligne radio-carpien</strong> et la <strong>jonction métaphyso-diaphysaire inférieure</strong>, soit <strong>3 cm (2 travers de doigt)</strong> au-dessus de l'interligne articulaire, ou <strong>4 cm</strong> au-dessus de la pointe de la styloïde radiale.
+            </div>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Simulateur de Mécanisme Lésionnel -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Simulateur de Mécanisme Lésionnel</h2>
+            <span class="status-badge badge-amber">Chute sur la paume (indirect)</span>
+          </div>
+
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.85rem;">
+            Mécanisme le plus souvent <strong>indirect</strong> (choc direct rare) : chute avec réception sur la paume, poignet en flexion dorsale. Le type de trait dépend de l'obliquité de l'avant-bras.
+          </p>
+
+          <!-- SVG Simulateur Sagittal -->
+          <div class="svg-stage wide">
+            <svg id="mechSvg" viewBox="0 0 480 270" role="img" aria-label="Simulateur du mécanisme de chute">
+              <defs>
+                <marker id="mArrRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+                </marker>
+                <marker id="mArrAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+                </marker>
+              </defs>
+              <rect width="480" height="270" fill="url(#gridDef)"/>
+
+              <!-- Sol -->
+              <line x1="30" y1="224" x2="450" y2="224" stroke="var(--border-strong)" stroke-width="3"/>
+              <rect x="30" y="224" width="420" height="16" fill="rgba(148, 163, 184, 0.08)"/>
+              <text x="385" y="254" font-size="10.5" font-weight="700" fill="var(--text-muted)">SOL (Réception)</text>
+
+              <!-- Main posée au sol (pivot au poignet x=230, y=206) -->
+              <g id="mechHand">
+                <path d="M 220 206 L 315 206 C 325 206, 328 220, 315 222 L 220 222 C 210 222, 208 206, 220 206 Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.2"/>
+                <text x="255" y="218" font-size="10" font-weight="800" fill="#475569">Paume</text>
+              </g>
+
+              <!-- Avant-bras animé (pivote autour de 230, 206) -->
+              <g id="mechForearm" class="anim-frag" style="transform-origin: 230px 206px;">
+                <rect x="216" y="66" width="28" height="140" rx="12" fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+                <text x="230" y="138" font-size="10" font-weight="800" fill="#475569" text-anchor="middle" transform="rotate(-90 230 138)">Avant-bras</text>
+                <!-- Vecteur force descendante -->
+                <line x1="230" y1="24" x2="230" y2="62" stroke="#f43f5e" stroke-width="3.5" marker-end="url(#mArrRose)"/>
+              </g>
+
+              <!-- Articulation du poignet -->
+              <circle cx="230" cy="206" r="7" fill="#38bdf8" stroke="var(--bg-surface)" stroke-width="2"/>
+
+              <!-- Badge angle dynamique -->
+              <rect x="20" y="18" width="200" height="58" rx="10" fill="var(--callout-bg)" stroke="var(--border-subtle)"/>
+              <text id="mechTitleSvg" x="32" y="38" font-size="11.5" font-weight="800" fill="#38bdf8">Flexion dorsale &gt; 90°</text>
+              <text id="mechResultSvg" x="32" y="58" font-size="12.5" font-weight="800" fill="#f43f5e">→ Pouteau-Colles</text>
+            </svg>
+          </div>
+
+          <!-- 4 Boutons Plan Sagittal -->
+          <div style="margin-top: 0.85rem;">
+            <div class="sel-group-title">Plan sagittal (Obliquité de l'avant-bras)</div>
+            <div class="sel-row" id="mechSagittalBtns">
+              <button type="button" class="pill-btn active" data-mech="gt90">Flexion dorsale &gt; 90°</button>
+              <button type="button" class="pill-btn" data-mech="eq90">Flexion dorsale ≈ 90°</button>
+              <button type="button" class="pill-btn" data-mech="lt90">Flexion dorsale &lt; 90°</button>
+              <button type="button" class="pill-btn" data-mech="palmaire">Flexion palmaire forcée</button>
+            </div>
+          </div>
+
+          <div class="detail-block" style="margin-top: 0.75rem;">
+            <div class="detail-label">Conséquence lésionnelle (Plan sagittal)</div>
+            <div id="mechExplain" class="detail-text">
+              <strong>Pouteau-Colles</strong> (mécanisme le plus fréquent) : chute sur la paume, poignet en hyperextension (&gt; 90°), entraînant une bascule postérieure de l'épiphyse.
+            </div>
+          </div>
+
+          <!-- Plan frontal -->
+          <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+            <div class="sel-group-title">Plan frontal (Inclinaison latérale à l'impact)</div>
+            <div class="sel-row" id="mechFrontalBtns">
+              <button type="button" class="pill-btn active" data-frontal="radial">Réception côté radial</button>
+              <button type="button" class="pill-btn" data-frontal="ulnaire">Réception côté ulnaire</button>
+            </div>
+            <div id="mechFrontalText" style="margin-top: 0.5rem; font-size: 0.84rem; color: var(--text-secondary);">
+              Impact prédominant <strong>côté radial</strong> → les lésions prédominent du <strong>côté radial</strong> (ex. fracture cunéenne externe / styloïde radiale).
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 2 : CLASSIFICATION INTERACTIVE (ADULTE)
+         ====================================================================== -->
+    <section id="tab-classif" class="tab-panel" role="tabpanel">
+      <div class="split-main">
+
+        <!-- Colonne gauche : Double vue synchronisée Face + Profil + Contrôles -->
+        <div class="card" id="classifCard">
+          <div class="toggles-toolbar">
+            <button type="button" id="clBtnLabels" class="toggle-chip active" aria-pressed="true">
+              <span class="toggle-dot"></span> Repères &amp; notations
+            </button>
+            <button type="button" id="clBtnTraits" class="toggle-chip active" aria-pressed="true">
+              <span class="toggle-dot"></span> Indications des traits
+            </button>
+            <button type="button" id="clBtnDisplace" class="toggle-chip active-amber" aria-pressed="true">
+              <span class="toggle-dot"></span> Simuler le déplacement
+            </button>
+            <button type="button" id="clBtnRadio" class="toggle-chip" aria-pressed="false">
+              <span class="toggle-dot"></span> Mode Radio (Négatoscope)
+            </button>
+          </div>
+
+          <!-- Double vue SVG synchronisée -->
+          <div class="dual-svg-grid">
+            <!-- FACE -->
+            <div class="svg-box-wrap">
+              <div class="svg-view-label"><span>Vue de Face</span><span>Radial ← → Ulnaire</span></div>
+              <div class="svg-stage">
+                <svg id="clFaceSvg" viewBox="0 0 320 340" role="img" aria-label="Classification FEIR vue de face"></svg>
+              </div>
+            </div>
+            <!-- PROFIL -->
+            <div class="svg-box-wrap">
+              <div class="svg-view-label"><span>Vue de Profil</span><span>Ant. ← → Post.</span></div>
+              <div class="svg-stage">
+                <svg id="clProfSvg" viewBox="0 0 320 340" role="img" aria-label="Classification FEIR vue de profil"></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sélecteur organisé par groupes -->
+          <div class="selector-groups">
+            <div>
+              <div class="sel-group-title" style="color: var(--accent-blue);">1. Sus-articulaires</div>
+              <div class="sel-row">
+                <button type="button" class="pill-btn active" data-cl="pouteau">Pouteau-Colles (Postérieur)</button>
+                <button type="button" class="pill-btn" data-cl="goyrand">Goyrand-Smith (Antérieur)</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sel-group-title" style="color: var(--accent-emerald);">2. Articulaires simples (Fractures-séparations)</div>
+              <div class="sel-row">
+                <button type="button" class="pill-btn" data-cl="cuneenne">Cunéenne externe</button>
+                <button type="button" class="pill-btn" data-cl="rhea">Marginale postérieure (Rhea Barton)</button>
+                <button type="button" class="pill-btn" data-cl="margAnt">Marginale antérieure</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sel-group-title" style="color: var(--accent-amber);">3. Sus-articulaires avec refends &amp; 4. Comminutives</div>
+              <div class="sel-row">
+                <button type="button" class="pill-btn" data-cl="refends">Sus-articulaire avec refends (T / Croix)</button>
+                <button type="button" class="pill-btn" data-cl="comminutive">Comminutive (Éclatement)</button>
+              </div>
+              <!-- Sous-sélecteur pour T frontal / T sagittal / En croix -->
+              <div id="refendsSub" class="sub-selector">
+                <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted);">Forme du refend :</span>
+                <button type="button" class="pill-btn active-amber" data-sub="tFrontal">En T frontal (vu sur le profil)</button>
+                <button type="button" class="pill-btn" data-sub="tSagittal">En T sagittal (vu sur la face)</button>
+                <button type="button" class="pill-btn" data-sub="croix">En croix (2 plans)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Fiche clinique détaillée -->
+        <div class="card">
+          <div class="card-header">
+            <h2 id="clTitle" class="card-title">Fracture de Pouteau-Colles</h2>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem;">
+            <span id="clGroupBadge" class="status-badge badge-blue">Sus-articulaire</span>
+            <span id="clSignBadge" class="status-badge badge-amber">Dos de fourchette</span>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Siège du trait</div>
+            <div id="clSiege" class="detail-text"></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Déplacement &amp; Signe clinique</div>
+            <div id="clDepl" class="detail-text"></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Terrain &amp; Pronostic</div>
+            <div id="clTerrain" class="detail-text"></div>
+          </div>
+
+          <div class="trap-box">
+            <strong>⚠️ Piège / Attention clinique :</strong>
+            <div id="clTrap" style="margin-top: 0.25rem;"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 3 : LÉSIONS ASSOCIÉES
+         ====================================================================== -->
+    <section id="tab-assoc" class="tab-panel" role="tabpanel">
+      <div class="split-main">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Schéma Interactif des Lésions Associées</h2>
+            <span class="status-badge badge-rose">Fréquentes — à rechercher systématiquement</span>
+          </div>
+
+          <div class="svg-stage wide" style="aspect-ratio: 520 / 340;">
+            <svg id="assocSvg" viewBox="0 0 520 340" role="img" aria-label="Lésions associées aux FEIR">
+              <rect width="520" height="340" fill="url(#gridDef)"/>
+
+              <!-- RADIUS avec trait FEIR -->
+              <path class="bone-outer"
+                d="M 102 18 L 146 18 L 152 118 C 156 146, 168 166, 170 186 L 168 192 C 142 195, 114 202, 82 214 C 74 217, 70 206, 74 192 C 80 168, 94 146, 98 118 Z"
+                fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+              <path d="M 88 158 L 164 152" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="5 3"/>
+              <text x="16" y="160" font-size="10" font-weight="800" fill="#38bdf8">FEIR</text>
+
+              <!-- ULNA (animable pour diastasis RUI) -->
+              <g id="assocUlna" class="anim-frag">
+                <path class="bone-outer"
+                  d="M 196 18 L 234 18 L 228 148 C 228 164, 236 176, 236 188 L 236 198 C 236 203, 230 204, 227 196 L 224 191 C 212 193, 198 192, 190 185 C 186 172, 192 158, 194 142 Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+                <!-- Trait styloïde cubitale (Gérard-Marchant) -->
+                <line id="assocStyloidLine" x1="224" y1="186" x2="238" y2="191" stroke="#f43f5e" stroke-width="3.5" opacity="0"/>
+                <!-- Autres traits ulna (col/tête/diaphyse) -->
+                <line id="assocUlnaOther" x1="194" y1="120" x2="230" y2="120" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3" opacity="0"/>
+              </g>
+
+              <!-- Diastasis RUI -->
+              <g id="assocRuiMark" opacity="0" style="transition: opacity 0.3s;">
+                <rect x="171" y="156" width="22" height="34" rx="4" fill="rgba(244, 63, 94, 0.25)" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3 2"/>
+                <text x="150" y="146" font-size="10" font-weight="800" fill="#f43f5e">Diastasis RUI</text>
+              </g>
+
+              <!-- CARPE -->
+              <g id="assocCarpus" class="carpus-bone" fill="var(--carpus-fill)" stroke="var(--bone-stroke)" stroke-width="1.8">
+                <ellipse cx="106" cy="232" rx="22" ry="14" transform="rotate(-14 106 232)"/>
+                <ellipse cx="152" cy="224" rx="18" ry="13"/>
+                <ellipse cx="195" cy="222" rx="17" ry="12" transform="rotate(10 195 222)"/>
+                <rect x="86" y="254" width="128" height="28" rx="10"/>
+              </g>
+
+              <!-- ENCART CANAUX NERVEUX (Canal carpien & Canal de Guyon) -->
+              <g id="assocNervesBox">
+                <rect x="290" y="28" width="212" height="280" rx="12" fill="var(--bg-elevated)" stroke="var(--border-subtle)"/>
+                <text x="304" y="52" font-size="11" font-weight="800" fill="var(--text-primary)">Parties molles &amp; Canaux</text>
+
+                <!-- Canal carpien / Nerf médian -->
+                <rect id="boxMedian" x="304" y="72" width="184" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <circle cx="324" cy="103" r="9" fill="#f59e0b" opacity="0.9"/>
+                <text x="342" y="98" font-size="10.5" font-weight="800" fill="#f59e0b">Nerf Médian</text>
+                <text x="342" y="114" font-size="9.5" fill="var(--text-secondary)">Dans le canal carpien</text>
+
+                <!-- Canal de Guyon / Nerf ulnaire -->
+                <rect id="boxUlnaire" x="304" y="148" width="184" height="62" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <circle cx="324" cy="179" r="9" fill="#a78bfa" opacity="0.9"/>
+                <text x="342" y="174" font-size="10.5" font-weight="800" fill="#a78bfa">Nerf Ulnaire</text>
+                <text x="342" y="190" font-size="9.5" fill="var(--text-secondary)">Dans le canal de Guyon</text>
+
+                <!-- Peau / Tendons / Ligaments -->
+                <rect id="boxSoft" x="304" y="224" width="184" height="68" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)"/>
+                <text x="316" y="245" font-size="10" font-weight="700" fill="var(--text-primary)">Peau, Tendons &amp; Ligaments</text>
+                <text x="316" y="262" font-size="9.2" fill="var(--text-secondary)">• Ouverture cutanée (rare)</text>
+                <text x="316" y="276" font-size="9.2" fill="var(--text-secondary)">• Capsulo-ligamentaires (+++)</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Boutons de sélection des lésions associées -->
+          <div class="sel-row" style="margin-top: 1rem;" id="assocBtns">
+            <button type="button" class="pill-btn active-rose" data-assoc="ulna">Fracture de l'ulna (30–60 %) / Gérard-Marchant</button>
+            <button type="button" class="pill-btn" data-assoc="rui">Dislocation radio-ulnaire inférieure</button>
+            <button type="button" class="pill-btn" data-assoc="carpe">Lésions du carpe</button>
+            <button type="button" class="pill-btn" data-assoc="molles">Parties molles (Peau, Nerfs, Tendons)</button>
+          </div>
+        </div>
+
+        <!-- Fiche Lésion associée -->
+        <div class="card">
+          <div class="card-header">
+            <h2 id="assocTitle" class="card-title">Fracture de l'ulna (30 à 60 % des cas)</h2>
+          </div>
+          <span id="assocBadge" class="status-badge badge-rose" style="margin-bottom: 0.85rem;">Gérard-Marchant = la plus fréquente</span>
+          <div class="detail-block">
+            <div class="detail-label">Description &amp; Radio</div>
+            <div id="assocDesc" class="detail-text"></div>
+          </div>
+          <div class="trap-box">
+            <strong>📌 À retenir pour l'examen :</strong>
+            <div id="assocKey" style="margin-top: 0.25rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 4 : MINI-QUIZ VISUEL & QCM
+         ====================================================================== -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel">
+      <div class="quiz-container">
+        <div class="card">
+          <div class="quiz-topbar">
+            <div>
+              <h2 class="card-title">Mini-Quiz Visuel &amp; QCM (FEIR)</h2>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">10 questions aléatoires mêlant schémas sans étiquettes et points clés du cours</div>
+            </div>
+            <div style="display: flex; gap: 0.55rem; align-items: center;">
+              <span id="qCounter" class="status-badge badge-blue">Question 1 / 10</span>
+              <span id="qScore" class="status-badge badge-emerald">Score : 0</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div id="qProgress" class="quiz-progress-fill" style="width: 10%;"></div>
+          </div>
+
+          <div id="quizActive" class="grid-2">
+            <div id="qVisual" class="svg-stage" style="aspect-ratio: 320 / 320;"></div>
+
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span id="qCat" class="status-badge badge-blue" style="margin-bottom: 0.65rem;">Question visuelle</span>
+                <h3 id="qText" style="font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;"></h3>
+                <p id="qHint" style="font-size: 0.82rem; color: var(--text-secondary);"></p>
+                <div id="qOptions" class="quiz-options"></div>
+              </div>
+
+              <div id="qFeedback" class="quiz-feedback">
+                <div id="qFbTitle" style="font-weight: 700; margin-bottom: 0.3rem;"></div>
+                <p id="qFbText" style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 0.8rem;"></p>
+                <button id="qNextBtn" type="button" class="btn-primary">Question suivante →</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quizEnd" style="display: none; text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.45rem;">Quiz terminé !</h3>
+            <p id="qFinalText" style="font-size: 0.96rem; color: var(--text-secondary); margin-bottom: 1.35rem;"></p>
+            <button id="qRestartBtn" type="button" class="btn-primary">Recommencer (ordre aléatoire)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT : LOGIQUE INTERACTIVE, RENDU SVG & QUIZ
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. THÈME & NAVIGATION
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeIcon.textContent = isDark ? '🌙' : '☀️';
+        themeLabel.textContent = isDark ? 'Mode sombre' : 'Mode clair';
+      });
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabBtns.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', String(b === btn));
+          });
+          tabPanels.forEach((p) => p.classList.toggle('active', p.id === 'tab-' + target));
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         2. ONGLET 1 : DÉFINITION, REPÈRES & MÉCANISME
+         ---------------------------------------------------------------------- */
+      let defZone = true, defAngles = true, defRadio = false;
+      const defCard = document.getElementById('defCard');
+      const defBtnZone = document.getElementById('defBtnZone');
+      const defBtnAngles = document.getElementById('defBtnAngles');
+      const defBtnRadio = document.getElementById('defBtnRadio');
+
+      function updateDef() {
+        document.getElementById('defZoneFace').style.opacity = defZone ? '1' : '0';
+        document.getElementById('defZoneProf').style.opacity = defZone ? '1' : '0';
+        document.getElementById('defAnglesFace').style.opacity = defAngles ? '1' : '0';
+        document.getElementById('defAnglesProf').style.opacity = defAngles ? '1' : '0';
+        defCard.classList.toggle('radio-mode', defRadio);
+      }
+
+      defBtnZone.addEventListener('click', () => {
+        defZone = !defZone;
+        defBtnZone.classList.toggle('active-emerald', defZone);
+        defBtnZone.setAttribute('aria-pressed', String(defZone));
+        updateDef();
+      });
+      defBtnAngles.addEventListener('click', () => {
+        defAngles = !defAngles;
+        defBtnAngles.classList.toggle('active', defAngles);
+        defBtnAngles.setAttribute('aria-pressed', String(defAngles));
+        updateDef();
+      });
+      defBtnRadio.addEventListener('click', () => {
+        defRadio = !defRadio;
+        defBtnRadio.classList.toggle('active', defRadio);
+        defBtnRadio.setAttribute('aria-pressed', String(defRadio));
+        updateDef();
+      });
+
+      // Simulateur de mécanisme
+      const mechConfigs = {
+        gt90: {
+          rot: '-28deg',
+          title: 'Flexion dorsale > 90°',
+          res: '→ Pouteau-Colles',
+          explain: "<strong>Pouteau-Colles</strong> (mécanisme le plus fréquent) : chute sur la paume, poignet en hyperextension (&gt; 90°), entraînant une bascule postérieure de l'épiphyse."
+        },
+        eq90: {
+          rot: '0deg',
+          title: 'Flexion dorsale ≈ 90°',
+          res: '→ Comminution uniforme',
+          explain: "<strong>Comminution uniforme</strong> : l'avant-bras arrive perpendiculairement au sol (≈ 90°), transmettant une compression axiale directe sur l'épiphyse radiale."
+        },
+        lt90: {
+          rot: '24deg',
+          title: 'Flexion dorsale < 90°',
+          res: '→ Goyrand-Smith',
+          explain: "<strong>Goyrand-Smith</strong> : obliquité &lt; 90° entraînant une bascule antérieure de l'épiphyse radiale (déformation en ventre de fourchette)."
+        },
+        palmaire: {
+          rot: '48deg',
+          title: 'Flexion palmaire forcée',
+          res: '→ Marginale antérieure',
+          explain: "<strong>Fracture marginale antérieure</strong> : chute en flexion palmaire forcée (souvent sur le dos de la main), détachant le rebord antérieur de la glène."
+        }
+      };
+
+      const mechForearm = document.getElementById('mechForearm');
+      const mechTitleSvg = document.getElementById('mechTitleSvg');
+      const mechResultSvg = document.getElementById('mechResultSvg');
+      const mechExplain = document.getElementById('mechExplain');
+      const mechBtns = document.querySelectorAll('#mechSagittalBtns .pill-btn');
+
+      function setMech(key) {
+        const c = mechConfigs[key];
+        mechForearm.style.transform = `rotate(${c.rot})`;
+        mechTitleSvg.textContent = c.title;
+        mechResultSvg.textContent = c.res;
+        mechExplain.innerHTML = c.explain;
+        mechBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-mech') === key));
+      }
+      mechBtns.forEach((b) => b.addEventListener('click', () => setMech(b.getAttribute('data-mech'))));
+      setMech('gt90');
+
+      const frontalBtns = document.querySelectorAll('#mechFrontalBtns .pill-btn');
+      const mechFrontalText = document.getElementById('mechFrontalText');
+      frontalBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          const side = b.getAttribute('data-frontal');
+          frontalBtns.forEach((x) => x.classList.toggle('active', x === b));
+          mechFrontalText.innerHTML = side === 'radial'
+            ? "Impact prédominant <strong>côté radial</strong> → les lésions prédominent du <strong>côté radial</strong> (ex. fracture cunéenne externe / styloïde radiale)."
+            : "Impact prédominant <strong>côté ulnaire</strong> → les lésions prédominent du <strong>côté ulnaire</strong> (ex. atteinte radio-ulnaire inférieure ou styloïde ulnaire).";
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. ONGLET 2 : CLASSIFICATION INTERACTIVE (ADULTE)
+         ---------------------------------------------------------------------- */
+      const clData = {
+        pouteau: {
+          title: 'Fracture de Pouteau-Colles',
+          group: 'Sus-articulaire',
+          groupClass: 'badge-blue',
+          sign: 'Dos de fourchette',
+          signClass: 'badge-amber',
+          siege: "Trait sus-articulaire oblique en haut et en arrière, ± comminution postérieure.",
+          depl: "Bascule postérieure de l'épiphyse (inversion de l'orientation sagittale de la surface articulaire). Déformation clinique classique en « dos de fourchette » sur le profil.",
+          terrain: "La plus fréquente des FEIR (notamment femme âgée ostéoporotique après chute simple).",
+          trap: "Toujours rechercher une fracture associée de la styloïde cubitale (= fracture de Gérard-Marchant).",
+          profTransform: 'translate(14px, -6px) rotate(-26deg)',
+          faceTransform: 'translate(-6px, -6px) rotate(10deg)',
+          skinPath: 'M 218 40 L 218 148 Q 242 182, 224 222 L 210 295',
+          faceTrait: `<path class="fracture-line" d="M 86 154 L 166 150" stroke="#f43f5e" stroke-width="3.6"/>`,
+          profTrait: `
+            <path class="fracture-line" d="M 128 164 L 188 134" stroke="#f43f5e" stroke-width="3.6"/>
+            <polygon points="174,142 192,134 190,160" fill="rgba(245,158,11,0.45)" stroke="#f59e0b" stroke-width="1.2"/>
+          `,
+          faceNote: `<text x="14" y="156" font-size="10" font-weight="800" fill="#f43f5e">Trait sus-art.</text>`,
+          profNote: `
+            <text x="200" y="132" font-size="9.5" font-weight="800" fill="#f43f5e">Oblique haut &amp; arr.</text>
+            <text x="200" y="146" font-size="9" font-weight="700" fill="#f59e0b">± Comminution post.</text>
+            <text x="218" y="198" font-size="9.5" font-weight="800" fill="#38bdf8">Dos de fourchette</text>
+          `,
+          showMedian: false
+        },
+        goyrand: {
+          title: 'Fracture de Goyrand-Smith',
+          group: 'Sus-articulaire',
+          groupClass: 'badge-blue',
+          sign: 'Ventre de fourchette',
+          signClass: 'badge-amber',
+          siege: "Trait sus-articulaire (oblique en haut et en avant).",
+          depl: "L'épiphyse bascule en avant (exagération de l'inclinaison sagittale). Déformation clinique en « ventre de fourchette ».",
+          terrain: "Beaucoup plus rare que Pouteau-Colles. Mécanisme en flexion dorsale < 90°.",
+          trap: "Ne pas confondre avec la marginale antérieure : ici le trait est SUS-ARTICULAIRE (toute l'épiphyse bascule en avant).",
+          profTransform: 'translate(-14px, -4px) rotate(24deg)',
+          faceTransform: 'translate(-4px, -5px) rotate(6deg)',
+          skinPath: 'M 104 40 L 104 148 Q 82 184, 102 222 L 116 295',
+          faceTrait: `<path class="fracture-line" d="M 86 154 L 166 150" stroke="#f59e0b" stroke-width="3.6"/>`,
+          profTrait: `<path class="fracture-line" d="M 132 136 L 188 164" stroke="#f59e0b" stroke-width="3.6"/>`,
+          faceNote: `<text x="14" y="156" font-size="10" font-weight="800" fill="#f59e0b">Trait sus-art.</text>`,
+          profNote: `
+            <text x="10" y="136" font-size="9.5" font-weight="800" fill="#f59e0b">Bascule antérieure</text>
+            <text x="8" y="198" font-size="9.5" font-weight="800" fill="#38bdf8">Ventre de fourchette</text>
+          `,
+          showMedian: false
+        },
+        cuneenne: {
+          title: 'Fracture Cunéenne Externe',
+          group: 'Articulaire simple',
+          groupClass: 'badge-emerald',
+          sign: 'Styloïde radiale détachée',
+          signClass: 'badge-blue',
+          siege: "Trait articulaire oblique détachant tout ou une partie de la styloïde radiale (coin externe).",
+          depl: "Déplacement externe et supérieur du fragment styloïdien.",
+          terrain: "La plus fréquente des fractures articulaires simples (fracture-séparation).",
+          trap: "L'interligne articulaire est rompu : nécessite une réduction anatomique de la surface articulaire.",
+          profTransform: 'translate(0px, 0px)',
+          faceTransform: 'translate(-10px, -8px) rotate(8deg)',
+          skinPath: '',
+          faceTrait: `<path class="fracture-line" d="M 86 156 L 128 198" stroke="#10b981" stroke-width="3.6"/>`,
+          profTrait: `<path class="fracture-line" d="M 136 160 L 154 196" stroke="#10b981" stroke-width="2.6" stroke-dasharray="4 3"/>`,
+          faceNote: `<text x="10" y="168" font-size="9.5" font-weight="800" fill="#10b981">Coin externe</text><text x="10" y="180" font-size="9" fill="#10b981">(styloïde radiale)</text>`,
+          profNote: `<text x="196" y="176" font-size="9.5" font-weight="700" fill="#10b981">Mieux vue de Face</text>`,
+          showMedian: false
+        },
+        rhea: {
+          title: 'Marginale Postérieure (Rhea Barton)',
+          group: 'Articulaire simple',
+          groupClass: 'badge-emerald',
+          sign: 'Rebord postérieur',
+          signClass: 'badge-violet',
+          siege: "Fracture-séparation détachant le rebord (marge) postérieur de la glène radiale.",
+          depl: "Déplacement postérieur et supérieur du coin marginal postérieur.",
+          terrain: "Exceptionnelle.",
+          trap: "À bien visualiser sur la radiographie de PROFIL.",
+          profTransform: 'translate(10px, -8px) rotate(-12deg)',
+          faceTransform: 'translate(0px, 0px)',
+          skinPath: '',
+          faceTrait: `<path class="fracture-line" d="M 96 184 L 166 178" stroke="#a78bfa" stroke-width="2.6" stroke-dasharray="4 3"/>`,
+          profTrait: `<path class="fracture-line" d="M 164 190 L 190 148" stroke="#a78bfa" stroke-width="3.8"/>`,
+          faceNote: `<text x="12" y="182" font-size="9" font-weight="700" fill="#a78bfa">Peu visible de Face</text>`,
+          profNote: `<text x="198" y="156" font-size="9.5" font-weight="800" fill="#a78bfa">Rebord postérieur</text><text x="198" y="169" font-size="9" fill="#a78bfa">(Rhea Barton)</text>`,
+          showMedian: false
+        },
+        margAnt: {
+          title: 'Fracture Marginale Antérieure',
+          group: 'Articulaire simple',
+          groupClass: 'badge-rose',
+          sign: 'Risque Nerf Médian',
+          signClass: 'badge-rose',
+          siege: "Fracture-séparation de la marge antérieure de la glène, vue sur le profil.",
+          depl: "Déplacement antérieur du fragment marginal, pouvant s'associer à une luxation antérieure du carpe.",
+          terrain: "Mécanisme en flexion palmaire forcée.",
+          trap: "Risque de COMPRESSION DU NERF MÉDIAN dans le canal carpien par le fragment et le carpe luxé en avant !",
+          profTransform: 'translate(-12px, -6px) rotate(14deg)',
+          faceTransform: 'translate(0px, 0px)',
+          skinPath: '',
+          faceTrait: `<path class="fracture-line" d="M 96 184 L 166 178" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="4 3"/>`,
+          profTrait: `<path class="fracture-line" d="M 152 194 L 130 148" stroke="#f43f5e" stroke-width="3.8"/>`,
+          faceNote: `<text x="12" y="182" font-size="9" font-weight="700" fill="#f43f5e">Vue sur le Profil</text>`,
+          profNote: `<text x="10" y="154" font-size="9.5" font-weight="800" fill="#f43f5e">Marge antérieure</text><text x="10" y="168" font-size="9" font-weight="700" fill="#f59e0b">+ Luxation carpe</text>`,
+          showMedian: true
+        },
+        refends: {
+          title: 'Sus-articulaire avec Refends Articulaires',
+          group: 'Sus-articulaire + Refends',
+          groupClass: 'badge-amber',
+          sign: 'T frontal / T sagittal / Croix',
+          signClass: 'badge-amber',
+          siege: "Trait sus-articulaire de type Pouteau-Colles associé à un refend articulaire : en T frontal (vu sur le profil), en T sagittal (vu sur la face), ou en croix (dans les 2 plans).",
+          depl: "Bascule postérieure (type Pouteau-Colles) associée à un écartement des fragments articulaires.",
+          terrain: "Surtout chez le sujet âgé.",
+          trap: "Retenir l'inversion classique : T FRONTAL se voit sur le PROFIL ; T SAGITTAL se voit sur la FACE ; EN CROIX se voit dans les 2 plans.",
+          profTransform: 'translate(12px, -6px) rotate(-20deg)',
+          faceTransform: 'translate(-5px, -5px) rotate(8deg)',
+          skinPath: 'M 218 40 L 218 148 Q 238 182, 222 222 L 210 295',
+          showMedian: false
+        },
+        comminutive: {
+          title: 'Fracture Comminutive (Éclatement)',
+          group: 'Comminutive',
+          groupClass: 'badge-rose',
+          sign: 'Éclatement épiphysaire',
+          signClass: 'badge-rose',
+          siege: "Multiples traits métaphyso-épiphysaires et articulaires réalisant un véritable éclatement de l'extrémité inférieure du radius.",
+          depl: "Tassement, raccourcissement et désorganisation complète de la glène radiale.",
+          terrain: "Sujet jeune, traumatisme violent (accident de la route / AVP).",
+          trap: "Véritable problème thérapeutique, souvent de mauvais pronostic (arthrose post-traumatique, raideur).",
+          profTransform: 'translate(6px, -10px) rotate(-10deg)',
+          faceTransform: 'translate(-4px, -10px) rotate(6deg)',
+          skinPath: '',
+          faceTrait: `
+            <path class="fracture-line" d="M 86 150 L 166 146" stroke="#f43f5e" stroke-width="3.2"/>
+            <path class="fracture-line" d="M 118 148 L 112 204" stroke="#f59e0b" stroke-width="2.8"/>
+            <path class="fracture-line" d="M 142 148 L 148 195" stroke="#f59e0b" stroke-width="2.8"/>
+            <path class="fracture-line" d="M 92 174 L 164 176" stroke="#f43f5e" stroke-width="2.6"/>
+          `,
+          profTrait: `
+            <path class="fracture-line" d="M 130 146 L 188 142" stroke="#f43f5e" stroke-width="3.2"/>
+            <path class="fracture-line" d="M 158 144 L 154 195" stroke="#f59e0b" stroke-width="2.8"/>
+            <path class="fracture-line" d="M 134 170 L 188 168" stroke="#f43f5e" stroke-width="2.6"/>
+          `,
+          faceNote: `<text x="10" y="164" font-size="9.5" font-weight="800" fill="#f43f5e">Éclatement</text><text x="10" y="176" font-size="9" fill="#f59e0b">multi-fragment.</text>`,
+          profNote: `<text x="196" y="156" font-size="9.5" font-weight="800" fill="#f43f5e">Tassement</text><text x="196" y="169" font-size="9" fill="#f59e0b">+ Refends</text>`,
+          showMedian: false
+        }
+      };
+
+      let clCurrent = 'pouteau';
+      let clSub = 'tFrontal';
+      let clLabels = true, clTraits = true, clDisplace = true, clRadio = false;
+
+      const clCard = document.getElementById('classifCard');
+      const clFaceSvg = document.getElementById('clFaceSvg');
+      const clProfSvg = document.getElementById('clProfSvg');
+      const refendsSub = document.getElementById('refendsSub');
+
+      function buildClassifSvgs(key, subKey, opts) {
+        const d = clData[key];
+        const showL = opts.labels;
+        const showT = opts.traits;
+        const disp = opts.displace;
+
+        let faceTrait = d.faceTrait || '';
+        let profTrait = d.profTrait || '';
+        let faceNote = d.faceNote || '';
+        let profNote = d.profNote || '';
+
+        if (key === 'refends') {
+          faceTrait = `<path class="fracture-line" d="M 86 154 L 166 150" stroke="#f43f5e" stroke-width="3.4"/>`;
+          profTrait = `<path class="fracture-line" d="M 128 164 L 188 134" stroke="#f43f5e" stroke-width="3.4"/>`;
+          if (subKey === 'tFrontal') {
+            profTrait += `<path class="fracture-line" d="M 158 148 L 158 196" stroke="#f59e0b" stroke-width="3.2"/>`;
+            profNote = `<text x="196" y="162" font-size="9.5" font-weight="800" fill="#f59e0b">Refend T frontal</text><text x="196" y="175" font-size="9" fill="#38bdf8">(vu sur le Profil)</text>`;
+            faceNote = `<text x="10" y="156" font-size="9.5" font-weight="700" fill="#f43f5e">Trait sus-art.</text>`;
+          } else if (subKey === 'tSagittal') {
+            faceTrait += `<path class="fracture-line" d="M 128 152 L 128 200" stroke="#f59e0b" stroke-width="3.2"/>`;
+            faceNote = `<text x="10" y="162" font-size="9.5" font-weight="800" fill="#f59e0b">Refend T sagittal</text><text x="10" y="175" font-size="9" fill="#38bdf8">(vu sur la Face)</text>`;
+            profNote = `<text x="196" y="152" font-size="9.5" font-weight="700" fill="#f43f5e">Bascule post.</text>`;
+          } else {
+            faceTrait += `<path class="fracture-line" d="M 128 152 L 128 200" stroke="#f59e0b" stroke-width="3.2"/>`;
+            profTrait += `<path class="fracture-line" d="M 158 148 L 158 196" stroke="#f59e0b" stroke-width="3.2"/>`;
+            faceNote = `<text x="10" y="162" font-size="9.5" font-weight="800" fill="#f59e0b">Refend (Face)</text>`;
+            profNote = `<text x="196" y="162" font-size="9.5" font-weight="800" fill="#f59e0b">Refend (Profil)</text><text x="196" y="175" font-size="9" fill="#38bdf8">En croix (2 plans)</text>`;
+          }
+        }
+
+        const fTrans = disp ? d.faceTransform : 'none';
+        const pTrans = disp ? d.profTransform : 'none';
+
+        const faceMarkup = `
+          <rect width="320" height="340" fill="url(#gridDef)"/>
+          <!-- Diaphyse Radius -->
+          <path class="bone-outer" d="M 102 18 L 146 18 L 152 118 C 154 134, 160 144, 164 152 L 88 154 C 92 142, 96 130, 98 118 Z"
+            fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+          <!-- Épiphyse Radius + Carpe -->
+          <g class="anim-frag" style="transform-origin: 128px 175px; transform: ${fTrans};">
+            <path class="bone-outer" d="M 88 154 L 164 152 C 168 164, 170 176, 170 186 L 168 192 C 142 195, 114 202, 82 214 C 74 217, 70 206, 74 192 C 78 178, 84 166, 88 154 Z"
+              fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+            <g class="carpus-bone" fill="var(--carpus-fill)" stroke="var(--bone-stroke)" stroke-width="1.8">
+              <ellipse cx="106" cy="232" rx="22" ry="14" transform="rotate(-14 106 232)"/>
+              <ellipse cx="152" cy="224" rx="18" ry="13"/>
+              <ellipse cx="195" cy="222" rx="17" ry="12" transform="rotate(10 195 222)"/>
+              <rect x="86" y="254" width="128" height="28" rx="10"/>
+            </g>
+            ${faceTrait}
+          </g>
+          <!-- Ulna -->
+          <path class="bone-outer" d="M 196 18 L 234 18 L 228 148 C 228 164, 236 176, 236 188 L 236 198 C 236 203, 230 204, 227 196 L 224 191 C 212 193, 198 192, 190 185 C 186 172, 192 158, 194 142 Z"
+            fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+          ${showT ? faceNote : ''}
+          ${showL ? `
+            <text x="106" y="38" font-size="10" font-weight="700" fill="var(--text-muted)">Radius</text>
+            <text x="202" y="38" font-size="10" font-weight="700" fill="var(--text-muted)">Ulna</text>
+            <text x="16" y="218" font-size="9.5" font-weight="700" fill="var(--text-secondary)">Styloïde rad.</text>
+          ` : ''}
+        `;
+
+        const profMarkup = `
+          <rect width="320" height="340" fill="url(#gridDef)"/>
+          <!-- Silhouette cutanée (dos / ventre de fourchette) -->
+          ${(showL && disp && d.skinPath) ? `<path class="skin-contour" d="${d.skinPath}" fill="none" stroke="var(--skin-stroke)" stroke-width="3" stroke-dasharray="6 4"/>` : ''}
+          <!-- Diaphyse Profil -->
+          <path class="bone-outer" d="M 136 18 L 182 18 L 184 128 C 184 136, 186 144, 188 150 L 130 156 C 132 146, 134 136, 135 128 Z"
+            fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+          <!-- Épiphyse Profil + Carpe -->
+          <g class="anim-frag" style="transform-origin: 158px 175px; transform: ${pTrans};">
+            <path class="bone-outer" d="M 130 156 L 188 150 C 192 164, 194 176, 194 184 L 192 188 C 170 191, 146 196, 124 202 C 122 186, 126 170, 130 156 Z"
+              fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.4"/>
+            <g class="carpus-bone" fill="var(--carpus-fill)" stroke="var(--bone-stroke)" stroke-width="1.8">
+              <path d="M 132 212 C 148 202, 174 202, 186 214 C 182 228, 168 234, 152 232 C 138 230, 130 222, 132 212 Z"/>
+              <rect x="136" y="238" width="46" height="42" rx="14"/>
+            </g>
+            ${profTrait}
+          </g>
+          <!-- Nerf médian si Marginale antérieure -->
+          ${(d.showMedian && showL) ? `
+            <path d="M 110 70 Q 108 165, 114 275" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="4 2"/>
+            <circle cx="110" cy="195" r="7" fill="rgba(244,63,94,0.35)" stroke="#f43f5e" stroke-width="2"/>
+            <text x="12" y="200" font-size="9.5" font-weight="800" fill="#f59e0b">Nerf médian</text>
+            <text x="12" y="212" font-size="8.5" font-weight="700" fill="#f43f5e">(comprimé)</text>
+          ` : ''}
+          ${showT ? profNote : ''}
+          ${showL ? `
+            <text x="16" y="34" font-size="9.5" font-weight="700" fill="var(--text-muted)">← Ant.</text>
+            <text x="252" y="34" font-size="9.5" font-weight="700" fill="var(--text-muted)">Post. →</text>
+          ` : ''}
+        `;
+
+        return { faceMarkup, profMarkup };
+      }
+
+      function renderClassif() {
+        const d = clData[clCurrent];
+        const { faceMarkup, profMarkup } = buildClassifSvgs(clCurrent, clSub, {
+          labels: clLabels, traits: clTraits, displace: clDisplace
+        });
+        clFaceSvg.innerHTML = faceMarkup;
+        clProfSvg.innerHTML = profMarkup;
+        clCard.classList.toggle('radio-mode', clRadio);
+
+        document.getElementById('clTitle').textContent = d.title;
+        const gb = document.getElementById('clGroupBadge');
+        gb.textContent = d.group; gb.className = 'status-badge ' + d.groupClass;
+        const sb = document.getElementById('clSignBadge');
+        sb.textContent = d.sign; sb.className = 'status-badge ' + d.signClass;
+
+        document.getElementById('clSiege').textContent = d.siege;
+        document.getElementById('clDepl').textContent = d.depl;
+        document.getElementById('clTerrain').textContent = d.terrain;
+        document.getElementById('clTrap').textContent = d.trap;
+
+        refendsSub.classList.toggle('show', clCurrent === 'refends');
+        document.querySelectorAll('[data-cl]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-cl') === clCurrent);
+        });
+        document.querySelectorAll('[data-sub]').forEach((b) => {
+          b.classList.toggle('active-amber', b.getAttribute('data-sub') === clSub);
+        });
+      }
+
+      document.querySelectorAll('[data-cl]').forEach((b) => {
+        b.addEventListener('click', () => { clCurrent = b.getAttribute('data-cl'); renderClassif(); });
+      });
+      document.querySelectorAll('[data-sub]').forEach((b) => {
+        b.addEventListener('click', () => { clSub = b.getAttribute('data-sub'); renderClassif(); });
+      });
+
+      document.getElementById('clBtnLabels').addEventListener('click', function () {
+        clLabels = !clLabels; this.classList.toggle('active', clLabels); renderClassif();
+      });
+      document.getElementById('clBtnTraits').addEventListener('click', function () {
+        clTraits = !clTraits; this.classList.toggle('active', clTraits); renderClassif();
+      });
+      document.getElementById('clBtnDisplace').addEventListener('click', function () {
+        clDisplace = !clDisplace; this.classList.toggle('active-amber', clDisplace); renderClassif();
+      });
+      document.getElementById('clBtnRadio').addEventListener('click', function () {
+        clRadio = !clRadio; this.classList.toggle('active', clRadio); renderClassif();
+      });
+
+      renderClassif();
+
+      /* ----------------------------------------------------------------------
+         4. ONGLET 3 : LÉSIONS ASSOCIÉES
+         ---------------------------------------------------------------------- */
+      const assocData = {
+        ulna: {
+          title: "Fracture de l'ulna (30 à 60 % des cas)",
+          badge: "Gérard-Marchant = la plus fréquente",
+          badgeClass: "badge-rose",
+          desc: "Peut toucher la diaphyse, la tête, le col ou la styloïde ulnaire. L'association la plus fréquente est FEIR + arrachement de la styloïde cubitale = Fracture de Gérard-Marchant (Pouteau-Colles + styloïde cubitale).",
+          key: "Retenir la fréquence élevée (30 à 60 %) et la définition exacte de la fracture de Gérard-Marchant."
+        },
+        rui: {
+          title: "Dislocation radio-ulnaire inférieure (RUI)",
+          badge: "Diastasis radio-ulnaire inférieur",
+          badgeClass: "badge-amber",
+          desc: "Fréquente, souvent à l'origine de séquelles douloureuses (limitation de la prono-supination). Sur la radiographie de face, elle se traduit par un élargissement de l'interligne : le diastasis radio-ulnaire inférieur.",
+          key: "Toujours vérifier l'articulation RUI sur la radio de face (diastasis) pour prévenir les séquelles douloureuses."
+        },
+        carpe: {
+          title: "Lésions du carpe",
+          badge: "Tous les os peuvent être atteints",
+          badgeClass: "badge-blue",
+          desc: "Tous les os du carpe (scaphoïde, lunatum, triquetrum, etc.) peuvent être fracturés ou luxés de façon associée lors du traumatisme à haute énergie.",
+          key: "Ne jamais s'arrêter au trait radial : examiner systématiquement les deux rangées du carpe."
+        },
+        molles: {
+          title: "Lésions des parties molles",
+          badge: "Nerfs, Peau, Tendons, Ligaments",
+          badgeClass: "badge-violet",
+          desc: "Ouverture cutanée : rare (traumatisme violent, grand déplacement). Atteinte vasculo-nerveuse : exceptionnelle (nerf médian dans le canal carpien, nerf ulnaire dans le canal de Guyon). Atteinte tendineuse : dans les fractures ouvertes. Lésions capsulo-ligamentaires : très fréquentes, généralement sans conséquence fonctionnelle.",
+          key: "L'examen vasculo-nerveux (sensibilité médian + ulnaire, pouls) est médico-légal et systématique."
+        }
+      };
+
+      function setAssoc(key) {
+        const d = assocData[key];
+        document.getElementById('assocTitle').textContent = d.title;
+        const b = document.getElementById('assocBadge');
+        b.textContent = d.badge; b.className = 'status-badge ' + d.badgeClass;
+        document.getElementById('assocDesc').textContent = d.desc;
+        document.getElementById('assocKey').textContent = d.key;
+
+        // Mise en évidence SVG
+        document.getElementById('assocStyloidLine').setAttribute('opacity', key === 'ulna' ? '1' : '0');
+        document.getElementById('assocUlnaOther').setAttribute('opacity', key === 'ulna' ? '0.85' : '0');
+        document.getElementById('assocUlna').style.transform = key === 'rui' ? 'translateX(14px)' : 'none';
+        document.getElementById('assocRuiMark').setAttribute('opacity', key === 'rui' ? '1' : '0');
+        document.getElementById('assocCarpus').style.stroke = key === 'carpe' ? '#38bdf8' : 'var(--bone-stroke)';
+        document.getElementById('assocCarpus').style.strokeWidth = key === 'carpe' ? '2.8' : '1.8';
+
+        document.getElementById('boxMedian').setAttribute('stroke', key === 'molles' ? '#f59e0b' : 'var(--border-subtle)');
+        document.getElementById('boxUlnaire').setAttribute('stroke', key === 'molles' ? '#a78bfa' : 'var(--border-subtle)');
+        document.getElementById('boxSoft').setAttribute('stroke', key === 'molles' ? '#38bdf8' : 'var(--border-subtle)');
+
+        document.querySelectorAll('#assocBtns .pill-btn').forEach((btn) => {
+          btn.classList.toggle('active-rose', btn.getAttribute('data-assoc') === key);
+        });
+      }
+
+      document.querySelectorAll('#assocBtns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setAssoc(btn.getAttribute('data-assoc')));
+      });
+      setAssoc('ulna');
+
+      /* ----------------------------------------------------------------------
+         5. ONGLET 4 : MINI-QUIZ VISUEL & QCM (10 QUESTIONS ALÉATOIRES)
+         ---------------------------------------------------------------------- */
+      const quizBank = [
+        {
+          vis: { cl: 'pouteau', view: 'prof' },
+          cat: 'Schéma visuel (Profil)',
+          q: 'Identifiez cette fracture sus-articulaire sur ce profil :',
+          hint: "Observez la bascule postérieure de l'épiphyse et le trait oblique en haut et en arrière.",
+          opts: ['Pouteau-Colles', 'Goyrand-Smith', 'Marginale antérieure', 'Cunéenne externe'],
+          ans: 0,
+          exp: "Pouteau-Colles : bascule postérieure de l'épiphyse (inversion de l'orientation sagittale) et déformation en dos de fourchette."
+        },
+        {
+          vis: { cl: 'goyrand', view: 'prof' },
+          cat: 'Schéma visuel (Profil)',
+          q: 'Quelle fracture entraîne cette bascule antérieure ?',
+          hint: "Toute l'épiphyse bascule en avant (ventre de fourchette).",
+          opts: ['Pouteau-Colles', 'Goyrand-Smith', 'Rhea Barton', 'Comminutive'],
+          ans: 1,
+          exp: "Goyrand-Smith : fracture sus-articulaire à déplacement antérieur donnant un ventre de fourchette."
+        },
+        {
+          vis: { cl: 'cuneenne', view: 'face' },
+          cat: 'Schéma visuel (Face)',
+          q: 'Quelle est cette fracture articulaire simple ?',
+          hint: 'Elle détache tout ou partie de la styloïde radiale.',
+          opts: ['Marginale postérieure', 'Cunéenne externe', 'Goyrand-Smith', 'En T frontal'],
+          ans: 1,
+          exp: "Cunéenne externe : la plus fréquente des fractures articulaires simples, détachant la styloïde radiale."
+        },
+        {
+          vis: { cl: 'margAnt', view: 'prof' },
+          cat: 'Schéma visuel (Profil)',
+          q: 'Quelle complication nerveuse menace particulièrement cette fracture ?',
+          hint: 'La marge antérieure et le carpe se déplacent vers le canal carpien.',
+          opts: ['Nerf radial', 'Nerf médian', 'Nerf axillaire', 'Nerf musculo-cutané'],
+          ans: 1,
+          exp: "Dans la fracture marginale antérieure (avec risque de luxation antérieure du carpe), le nerf médian peut être comprimé dans le canal carpien."
+        },
+        {
+          vis: null,
+          cat: 'Repères radiologiques',
+          q: 'Quelles sont les valeurs normales des repères radiologiques du poignet ?',
+          hint: 'Inclinaison frontale, inclinaison sagittale, index radio-cubital inférieur.',
+          opts: ['25° / 10° / 2 mm', '10° / 25° / 5 mm', '30° / 15° / 0 mm', '45° / 10° / 2 mm'],
+          ans: 0,
+          exp: "Repères normaux : inclinaison frontale = 25°, inclinaison sagittale = 10° (en avant), index radio-cubital inférieur = 2 mm."
+        },
+        {
+          vis: null,
+          cat: 'Définition',
+          q: "Une FEIR siège jusqu'à quelle distance au-dessus de l'interligne articulaire (et de la styloïde radiale) ?",
+          hint: 'Correspond à 2 travers de doigt au-dessus de l’interligne.',
+          opts: ['3 cm (interligne) / 4 cm (styloïde)', '1 cm (interligne) / 2 cm (styloïde)', '5 cm (interligne) / 7 cm (styloïde)', '6 cm (interligne) / 8 cm (styloïde)'],
+          ans: 0,
+          exp: "Définition exacte : 3 cm (2 travers de doigt) au-dessus de l'interligne articulaire, ou 4 cm au-dessus de la styloïde radiale."
+        },
+        {
+          vis: null,
+          cat: 'Mécanisme',
+          q: "Dans le plan sagittal, une chute en flexion dorsale > 90° provoque classiquement :",
+          hint: "C'est le mécanisme le plus fréquent.",
+          opts: ['Une fracture de Goyrand-Smith', 'Une fracture de Pouteau-Colles', 'Une fracture marginale antérieure', 'Une comminution uniforme'],
+          ans: 1,
+          exp: "Flexion dorsale > 90° → Pouteau-Colles ; < 90° → Goyrand-Smith ; ≈ 90° → comminution uniforme ; flexion palmaire forcée → marginale antérieure."
+        },
+        {
+          vis: null,
+          cat: 'Lésions associées',
+          q: "Qu'est-ce que la fracture de Gérard-Marchant ?",
+          hint: "C'est l'association lésionnelle la plus fréquente.",
+          opts: [
+            'Pouteau-Colles + arrachement de la styloïde cubitale',
+            'Goyrand-Smith + luxation du lunatum',
+            'Cunéenne externe + fracture du scaphoïde',
+            'Marginale postérieure + ouverture cutanée'
+          ],
+          ans: 0,
+          exp: "La fracture de Gérard-Marchant associe une FEIR de type Pouteau-Colles et un arrachement de la styloïde cubitale."
+        },
+        {
+          vis: null,
+          cat: 'Terrain & Classification',
+          q: 'Quel est le terrain typique des fractures comminutives (éclatement) ?',
+          hint: 'À opposer aux fractures en T / croix du sujet âgé.',
+          opts: [
+            'Sujet jeune, traumatisme violent (AVP)',
+            'Sujet âgé, chute de sa hauteur',
+            'Enfant, choc direct minime',
+            'Accident sportif bénin sans déplacement'
+          ],
+          ans: 0,
+          exp: "Les fractures comminutives (éclatement) surviennent chez le sujet jeune après traumatisme violent (AVP) et sont souvent de mauvais pronostic."
+        },
+        {
+          vis: null,
+          cat: 'Lésions associées',
+          q: "Quelle est la fréquence des fractures de l'ulna associées aux FEIR ?",
+          hint: 'Diaphyse, tête, col ou styloïde.',
+          opts: ['30 à 60 % des cas', 'Moins de 5 % des cas', '10 à 15 % des cas', '90 à 100 % des cas'],
+          ans: 0,
+          exp: "Une fracture de l'ulna est associée dans 30 à 60 % des cas."
+        }
+      ];
+
+      let qOrder = [], qIdx = 0, qScore = 0, qDone = false;
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function startQuiz() {
+        qOrder = shuffle(quizBank);
+        qIdx = 0; qScore = 0;
+        document.getElementById('quizEnd').style.display = 'none';
+        document.getElementById('quizActive').style.display = 'grid';
+        renderQ();
+      }
+
+      function renderQ() {
+        qDone = false;
+        const item = qOrder[qIdx];
+        document.getElementById('qCounter').textContent = `Question ${qIdx + 1} / ${qOrder.length}`;
+        document.getElementById('qScore').textContent = `Score : ${qScore}`;
+        document.getElementById('qProgress').style.width = `${((qIdx + 1) / qOrder.length) * 100}%`;
+        document.getElementById('qFeedback').classList.remove('show');
+        document.getElementById('qCat').textContent = item.cat;
+        document.getElementById('qText').textContent = item.q;
+        document.getElementById('qHint').textContent = item.hint;
+
+        const vBox = document.getElementById('qVisual');
+        if (item.vis) {
+          const svgs = buildClassifSvgs(item.vis.cl, 'tFrontal', { labels: false, traits: false, displace: true });
+          const inner = item.vis.view === 'face' ? svgs.faceMarkup : svgs.profMarkup;
+          vBox.innerHTML = `<svg viewBox="0 0 320 340">${inner}</svg>`;
+        } else {
+          vBox.innerHTML = `
+            <div style="text-align:center; padding:1.5rem; color:var(--text-secondary);">
+              <div style="font-size:2.6rem; margin-bottom:0.45rem;">🩺</div>
+              <div style="font-weight:700; color:var(--text-primary);">Question de cours (QCM)</div>
+              <div style="font-size:0.82rem; margin-top:0.2rem;">FEIR — Extrémité inférieure du radius</div>
+            </div>
+          `;
+        }
+
+        const optBox = document.getElementById('qOptions');
+        optBox.innerHTML = '';
+        item.opts.forEach((txt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = txt;
+          btn.addEventListener('click', () => checkAns(i, btn));
+          optBox.appendChild(btn);
+        });
+      }
+
+      function checkAns(sel, btn) {
+        if (qDone) return;
+        qDone = true;
+        const item = qOrder[qIdx];
+        const all = document.querySelectorAll('#qOptions .quiz-opt-btn');
+        all.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add('correct');
+        });
+        const fbTitle = document.getElementById('qFbTitle');
+        if (sel === item.ans) {
+          qScore++;
+          document.getElementById('qScore').textContent = `Score : ${qScore}`;
+          fbTitle.textContent = '✅ Bonne réponse !';
+          fbTitle.style.color = 'var(--accent-emerald)';
+        } else {
+          btn.classList.add('wrong');
+          fbTitle.textContent = '❌ Réponse incorrecte';
+          fbTitle.style.color = 'var(--accent-rose)';
+        }
+        document.getElementById('qFbText').textContent = item.exp;
+        document.getElementById('qNextBtn').textContent = qIdx === qOrder.length - 1 ? 'Voir le résultat →' : 'Question suivante →';
+        document.getElementById('qFeedback').classList.add('show');
+      }
+
+      document.getElementById('qNextBtn').addEventListener('click', () => {
+        if (qIdx < qOrder.length - 1) { qIdx++; renderQ(); }
+        else {
+          document.getElementById('quizActive').style.display = 'none';
+          document.getElementById('quizEnd').style.display = 'block';
+          const pct = Math.round((qScore / qOrder.length) * 100);
+          document.getElementById('qFinalText').textContent = `Vous avez obtenu ${qScore} / ${qOrder.length} (${pct} %).`;
+        }
+      });
+      document.getElementById('qRestartBtn').addEventListener('click', startQuiz);
+
+      startQuiz();
+    })();
+  </script>
+</body>
+</html>

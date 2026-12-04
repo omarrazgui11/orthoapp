@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classification de Tile (AO) &amp; Traits du Sacrum — Traumatismes du Bassin</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+
+      --indigo: #4f46e5;
+      --indigo-bg: #e0e7ff;
+      --indigo-border: #a5b4fc;
+
+      --radius: 14px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* En-tête */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-indigo { background: var(--indigo-bg); color: var(--indigo); }
+    .pill-slate { background: var(--surface-soft); color: var(--text-muted); }
+
+    h1 {
+      font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    /* Onglets principaux */
+    .main-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .main-tab-btn:hover {
+      color: var(--text);
+    }
+
+    .main-tab-btn.active-tile {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .main-tab-btn.active-sacrum {
+      background: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Conteneur principal */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cartes */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Sélecteur de Types A, B, C */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .type-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .type-btn:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .type-btn .type-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .type-btn .type-name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .type-btn .type-desc {
+      font-size: 12px;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    .type-btn.active-A {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    .type-btn.active-B {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .type-btn.active-C {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+
+    /* Barre des sous-types */
+    .subtype-bar {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .subtype-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-right: 4px;
+    }
+
+    .subtype-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtype-btn:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .subtype-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Grille principale Onglet 1 */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card-header {
+      padding: 12px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      border-radius: var(--radius) var(--radius) 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Double SVG */
+    .svg-dual-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .svg-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-light);
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-txt {
+      font-family: 'Inter', system-ui, sans-serif;
+      user-select: none;
+    }
+
+    /* Légende couleurs */
+    .legend-bar {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #fcfcfd;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 5px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Contrôles curseur */
+    .controls-bar {
+      padding: 14px 18px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e293b;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-muted);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Panneau d'analyse clinique */
+    .panel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .metric-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .metric-box.full {
+      grid-column: span 2;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-light);
+      margin-bottom: 5px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .badge-indigo { background: var(--indigo-bg); color: var(--indigo); border: 1px solid var(--indigo-border); }
+
+    .clinical-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .info-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .exam-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .exam-box-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+
+    .exam-list {
+      padding-left: 16px;
+      font-size: 13px;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ==================== ONGLET 2 : SACRUM ==================== */
+    .sacrum-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .sacrum-btn-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sacrum-btn {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .sacrum-btn:hover {
+      border-color: var(--indigo-border);
+      transform: translateY(-1px);
+    }
+
+    .sacrum-btn .s-code {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--indigo);
+    }
+
+    .sacrum-btn .s-short {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sacrum-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+    }
+
+    .sacrum-btn.active .s-code,
+    .sacrum-btn.active .s-short {
+      color: #ffffff;
+    }
+
+    /* Animation trait de fracture sacré */
+    .sacrum-fx {
+      stroke: #dc2626;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      stroke-dasharray: 260;
+      stroke-dashoffset: 260;
+      transition: opacity 0.25s ease, stroke-dashoffset 0.55s ease;
+      filter: drop-shadow(0 0 4px rgba(220, 38, 38, 0.45));
+    }
+
+    .sacrum-fx.visible {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+
+    .sacrum-note-banner {
+      background: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #312e81;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .workspace-grid,
+      .sacrum-grid {
+        grid-template-columns: 1fr;
+      }
+      .type-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .svg-dual-grid {
+        grid-template-columns: 1fr;
+      }
+      .sacrum-btn-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-inner {
+        padding: 12px 14px;
+      }
+      main {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand-badges">
+          <span class="pill pill-indigo">Orthopédie — DCEM1</span>
+          <span class="pill pill-slate">Traumatismes du Bassin</span>
+        </div>
+        <h1>Classification de Tile (AO) &amp; Traits du Sacrum</h1>
+      </div>
+
+      <nav class="main-tabs" aria-label="Navigation principale">
+        <button id="nav-tile" class="main-tab-btn active-tile" onclick="switchMainTab('tile')">
+          1. Classification de Tile (AO)
+        </button>
+        <button id="nav-sacrum" class="main-tab-btn" onclick="switchMainTab('sacrum')">
+          2. Traits du Sacrum (I, II, III, T, H)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 1 : CLASSIFICATION DE TILE (AO)                                -->
+    <!-- ===================================================================== -->
+    <section id="panel-tile" class="tab-panel active">
+
+      <!-- Sélecteur de Type principal : A, B, C -->
+      <div class="type-grid">
+        <button id="btn-type-A" class="type-btn" onclick="selectTileType('A')">
+          <div class="type-top"><span>Type A</span><span>Stable</span></div>
+          <div class="type-name">Fractures stables</div>
+          <div class="type-desc">Parcellaires (1 seul point) ou arrachements</div>
+        </button>
+
+        <button id="btn-type-B" class="type-btn" onclick="selectTileType('B')">
+          <div class="type-top"><span>Type B</span><span>Instabilité horizontale</span></div>
+          <div class="type-name">Instabilité rotatoire</div>
+          <div class="type-desc">Arc ant. complet · Arc post. incomplet (charnière)</div>
+        </button>
+
+        <button id="btn-type-C" class="type-btn" onclick="selectTileType('C')">
+          <div class="type-top"><span>Type C</span><span>Instabilité verticale</span></div>
+          <div class="type-name">Instabilité complète</div>
+          <div class="type-desc">Rupture complète des arcs antérieur et postérieur</div>
+        </button>
+      </div>
+
+      <!-- Sélecteur de sous-type dynamique -->
+      <div class="card subtype-bar">
+        <span class="subtype-label">Sous-types :</span>
+        <div id="subtype-container" style="display:flex; flex-wrap:wrap; gap:8px;"></div>
+      </div>
+
+      <!-- Espace de travail : Double SVG + Analyse clinique -->
+      <div class="workspace-grid">
+
+        <!-- Colonne Gauche : Double Schéma SVG + Contrôles -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span id="tile-dot" class="status-dot" style="background: var(--amber);"></span>
+              <h2 id="tile-diagram-title" class="card-title">B1 (≥ 25 mm) — Open Book</h2>
+            </div>
+            <span id="tile-diastasis-badge" class="badge badge-amber" style="display:none;">Diastasis : 30 mm</span>
+          </div>
+
+          <div class="svg-dual-grid">
+            <!-- VUE DE FACE (AP) -->
+            <div class="svg-box">
+              <div class="svg-box-head">
+                <span>Vue de face (AP)</span>
+                <span>Anneau pelvien</span>
+              </div>
+              <svg id="svg-tile-ap" viewBox="0 0 400 340" role="img" aria-label="Vue de face du bassin">
+                <defs>
+                  <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#e2e8f0" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ligne horizontale de référence (ascension verticale) -->
+                <line x1="36" y1="262" x2="364" y2="262" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
+
+                <!-- SACRUM -->
+                <g id="ap-sacrum-group">
+                  <path d="M 156 56 L 244 56 L 234 118 L 214 166 L 200 176 L 186 166 L 166 118 Z"
+                    fill="url(#boneGrad)" stroke="#64748b" stroke-width="2.2" stroke-linejoin="round" />
+                  <circle cx="184" cy="84" r="3" fill="#94a3b8" />
+                  <circle cx="216" cy="84" r="3" fill="#94a3b8" />
+                  <circle cx="188" cy="110" r="2.8" fill="#94a3b8" />
+                  <circle cx="212" cy="110" r="2.8" fill="#94a3b8" />
+                  <text x="200" y="73" text-anchor="middle" class="svg-txt" font-size="9" font-weight="700" fill="#64748b">Sacrum</text>
+                  <!-- Fracture isolée sacrum (A3) -->
+                  <path id="fx-ap-a3" d="M 176 132 L 224 132" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0" />
+                  <!-- Fracture verticale aileron sacré droit (Malgaigne / C1 / C2 / C3) -->
+                  <path id="fx-ap-sac-r" d="M 224 56 L 220 105 L 225 142" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" opacity="0" />
+                  <!-- Fracture verticale aileron sacré gauche (C3 / Anse) -->
+                  <path id="fx-ap-sac-l" d="M 176 56 L 180 105 L 175 142" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round" opacity="0" />
+                </g>
+
+                <!-- HÉMI-BASSIN GAUCHE -->
+                <g id="ap-hemi-l">
+                  <path d="M 154 60 C 116 48, 68 74, 58 120 C 54 138, 68 148, 80 162 C 74 176, 80 192, 92 202 C 98 216, 104 236, 110 256 C 118 274, 146 274, 166 260 L 194 256 L 194 234 L 158 226 C 146 222, 140 212, 136 200 L 146 190 L 138 178 C 144 144, 152 106, 154 60 Z"
+                    fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                  <ellipse cx="144" cy="244" rx="20" ry="12" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+                  <!-- Fracture cadre obturateur gauche -->
+                  <g id="fx-ap-obt-l" opacity="0">
+                    <line x1="146" y1="220" x2="140" y2="237" stroke="#dc2626" stroke-width="3" />
+                    <line x1="148" y1="254" x2="142" y2="271" stroke="#dc2626" stroke-width="3" />
+                  </g>
+                  <!-- Fracture aile iliaque postérieure gauche -->
+                  <path id="fx-ap-ilium-l" d="M 140 60 L 144 114 L 138 156" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" />
+                </g>
+
+                <!-- HÉMI-BASSIN DROIT -->
+                <g id="ap-hemi-r">
+                  <path d="M 246 60 C 284 48, 332 74, 342 120 C 346 138, 332 148, 320 162 C 326 176, 320 192, 308 202 C 302 216, 296 236, 290 256 C 282 274, 254 274, 234 260 L 206 256 L 206 234 L 242 226 C 254 222, 260 212, 264 200 L 254 190 L 262 178 C 256 144, 248 106, 246 60 Z"
+                    fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                  <ellipse cx="256" cy="244" rx="20" ry="12" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+
+                  <!-- Avulsion A1 (EIAS / Ischion) -->
+                  <path id="fx-ap-a1-eias" d="M 334 108 L 346 118 L 338 132 L 328 122 Z" fill="#fecaca" stroke="#dc2626" stroke-width="2" opacity="0" />
+                  <path id="fx-ap-a1-isch" d="M 278 264 L 292 260 L 296 274 L 282 276 Z" fill="#fecaca" stroke="#dc2626" stroke-width="2" opacity="0" />
+
+                  <!-- Fracture crête iliaque (A2) -->
+                  <path id="fx-ap-a2-crest" d="M 294 64 L 318 96" stroke="#dc2626" stroke-width="3" stroke-linecap="round" opacity="0" />
+
+                  <!-- Fracture cadre obturateur droit -->
+                  <g id="fx-ap-obt-r" opacity="0">
+                    <line x1="254" y1="220" x2="260" y2="237" stroke="#dc2626" stroke-width="3" />
+                    <line x1="252" y1="254" x2="258" y2="271" stroke="#dc2626" stroke-width="3" />
+                  </g>
+
+                  <!-- Fracture aile iliaque postérieure droite (Voillemier) -->
+                  <path id="fx-ap-ilium-r" d="M 260 60 L 256 114 L 262 156" fill="none" stroke="#dc2626" stroke-width="3.2" opacity="0" />
+                </g>
+
+                <!-- SYMPHYSE PUBIENNE -->
+                <rect id="ap-symph" x="194" y="235" width="12" height="20" rx="2" fill="#16a34a" opacity="0.85" />
+
+                <!-- LIGAMENTS SACRO-ILIAQUES -->
+                <line id="ap-si-l" x1="150" y1="86" x2="162" y2="86" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+                <line id="ap-si-r" x1="238" y1="86" x2="250" y2="86" stroke="#16a34a" stroke-width="5" stroke-linecap="round" />
+
+                <!-- Annotation dynamique AP -->
+                <text id="ap-caption" x="200" y="316" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700" fill="#475569">
+                  Anneau pelvien
+                </text>
+              </svg>
+            </div>
+
+            <!-- VUE AXIALE (COUPE DE L'ANNEAU PELVIEN) -->
+            <div class="svg-box">
+              <div class="svg-box-head">
+                <span>Vue axiale (coupe)</span>
+                <span>Arcs Ant. &amp; Post.</span>
+              </div>
+              <svg id="svg-tile-ax" viewBox="0 0 300 320" role="img" aria-label="Vue axiale de l'anneau pelvien">
+                <text x="150" y="18" text-anchor="middle" class="svg-txt" font-size="9.5" font-weight="800" fill="#64748b">ARC ANTÉRIEUR</text>
+                <text x="150" y="308" text-anchor="middle" class="svg-txt" font-size="9.5" font-weight="800" fill="#64748b">ARC POSTÉRIEUR</text>
+
+                <!-- Indicateur visuel Arc Antérieur (halo coloré) -->
+                <path id="ax-arc-ant-ind" d="M 105 56 Q 150 38 195 56" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+                <!-- Indicateur visuel Arc Postérieur (halo coloré) -->
+                <path id="ax-arc-post-ind" d="M 96 268 Q 150 288 204 268" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+
+                <!-- Sacrum -->
+                <path d="M 116 226 L 184 226 L 174 264 L 126 264 Z" fill="url(#boneGrad)" stroke="#64748b" stroke-width="2" />
+                <text x="150" y="249" text-anchor="middle" class="svg-txt" font-size="9" font-weight="700" fill="#64748b">Sacrum</text>
+
+                <!-- Hémi-anneau gauche -->
+                <g id="ax-hemi-l">
+                  <path d="M 116 232 C 68 220, 44 176, 52 132 C 60 90, 100 66, 142 66 L 142 84 C 110 84, 80 104, 72 136 C 66 170, 86 204, 118 214 Z"
+                    fill="url(#boneGrad)" stroke="#475569" stroke-width="2" />
+                </g>
+
+                <!-- Hémi-anneau droit -->
+                <g id="ax-hemi-r">
+                  <path d="M 184 232 C 232 220, 256 176, 248 132 C 240 90, 200 66, 158 66 L 158 84 C 190 84, 220 104, 228 136 C 234 170, 214 204, 182 214 Z"
+                    fill="url(#boneGrad)" stroke="#475569" stroke-width="2" />
+                </g>
+
+                <!-- Symphyse -->
+                <rect id="ax-symph" x="142" y="67" width="16" height="16" rx="2" fill="#16a34a" />
+
+                <!-- Ligaments sacro-iliaques antérieurs & postérieurs -->
+                <line id="ax-si-l-ant" x1="110" y1="216" x2="124" y2="226" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+                <line id="ax-si-l-post" x1="108" y1="234" x2="122" y2="244" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+
+                <line id="ax-si-r-ant" x1="190" y1="216" x2="176" y2="226" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+                <line id="ax-si-r-post" x1="192" y1="234" x2="178" y2="244" stroke="#16a34a" stroke-width="4.5" stroke-linecap="round" />
+
+                <!-- Badge charnière / rupture -->
+                <text id="ax-caption" x="150" y="156" text-anchor="middle" class="svg-txt" font-size="10.5" font-weight="800" fill="#475569">
+                  Intact
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Légende code couleur -->
+          <div class="legend-bar">
+            <span class="legend-item"><span class="swatch" style="background: var(--green);"></span> Intact / Stable</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--amber);"></span> Lésion incomplète (charnière)</span>
+            <span class="legend-item"><span class="swatch" style="background: var(--red);"></span> Rupture complète / Fracture</span>
+          </div>
+
+          <!-- Contrôles interactifs -->
+          <div class="controls-bar">
+            <div class="slider-row">
+              <label for="tile-slider">Déplacement / Intensité</label>
+              <span id="tile-slider-val" class="pill pill-slate">75 %</span>
+            </div>
+            <input id="tile-slider" type="range" min="0" max="100" value="75" />
+            <div class="btn-row">
+              <div class="btn-group">
+                <button class="btn btn-primary" onclick="toggleTileAnim()"><span id="tile-anim-lbl">▶ Animer</span></button>
+                <button class="btn btn-secondary" onclick="resetTileSlider()">↺ Réinitialiser</button>
+              </div>
+              <span id="tile-live-note" style="font-size: 12px; font-weight: 600; color: var(--text-muted);"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne Droite : Panneau d'analyse clinique -->
+        <aside class="panel-stack">
+          <div class="card">
+            <div class="metrics-grid">
+              <div class="metric-box full">
+                <div class="metric-label">Niveau d'instabilité</div>
+                <span id="clin-instab" class="badge badge-amber">Instabilité horizontale</span>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Arc Antérieur</div>
+                <span id="clin-ant" class="badge badge-red">Rupture complète</span>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Arc Postérieur</div>
+                <span id="clin-post" class="badge badge-amber">Lésion incomplète</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card clinical-body">
+            <div>
+              <div class="info-section-title">Lien avec le mécanisme</div>
+              <p id="clin-meca" class="info-text" style="font-weight: 600; color: var(--text);"></p>
+            </div>
+
+            <div>
+              <div class="info-section-title">Description anatomique</div>
+              <p id="clin-desc" class="info-text"></p>
+            </div>
+
+            <div class="exam-box">
+              <div class="exam-box-title">Points clés à retenir pour l'examen</div>
+              <ul id="clin-keys" class="exam-list"></ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ONGLET 2 : TRAITS DE FRACTURE DU SACRUM (I, II, III, T, H)            -->
+    <!-- ===================================================================== -->
+    <section id="panel-sacrum" class="tab-panel">
+
+      <!-- 5 boutons interactifs -->
+      <div class="sacrum-btn-row">
+        <button id="sbtn-I" class="sacrum-btn" onclick="selectSacrum('I')">
+          <div class="s-code">Type I</div>
+          <div class="s-short">Sacro-iliaque</div>
+        </button>
+        <button id="sbtn-II" class="sacrum-btn" onclick="selectSacrum('II')">
+          <div class="s-code">Type II</div>
+          <div class="s-short">Par les trous sacrés</div>
+        </button>
+        <button id="sbtn-III" class="sacrum-btn" onclick="selectSacrum('III')">
+          <div class="s-code">Type III</div>
+          <div class="s-short">En dedans des trous</div>
+        </button>
+        <button id="sbtn-T" class="sacrum-btn" onclick="selectSacrum('T')">
+          <div class="s-code">Type T</div>
+          <div class="s-short">Vertical + horizontal</div>
+        </button>
+        <button id="sbtn-H" class="sacrum-btn" onclick="selectSacrum('H')">
+          <div class="s-code">Type H</div>
+          <div class="s-short">Bilatéral + horizontal</div>
+        </button>
+      </div>
+
+      <div class="sacrum-grid">
+        <!-- Schéma SVG anatomique détaillé du Sacrum -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <span class="status-dot" style="background: var(--indigo);"></span>
+              <h2 id="sacrum-svg-title" class="card-title">Sacrum &amp; Articulations Sacro-iliaques</h2>
+            </div>
+            <span class="pill pill-indigo">Foramens S1 – S4</span>
+          </div>
+
+          <div style="padding: 16px;">
+            <svg viewBox="0 0 460 390" role="img" aria-label="Schéma anatomique du sacrum et des traits de fracture">
+              <defs>
+                <linearGradient id="sacBone" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Bords iliaques droit et gauche (pour situer les sacro-iliaques) -->
+              <path d="M 42 54 C 76 42, 108 58, 120 74 L 138 178 C 122 198, 96 208, 72 204 C 46 196, 32 132, 42 54 Z"
+                fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+              <path d="M 418 54 C 384 42, 352 58, 340 74 L 322 178 C 338 198, 364 208, 388 204 C 414 196, 428 132, 418 54 Z"
+                fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" />
+
+              <text x="82" y="132" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700" fill="#94a3b8">Ilion</text>
+              <text x="378" y="132" text-anchor="middle" class="svg-txt" font-size="11" font-weight="700" fill="#94a3b8">Ilion</text>
+
+              <!-- Interlignes sacro-iliaques -->
+              <path d="M 122 76 L 140 176" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" opacity="0.35" />
+              <path d="M 338 76 L 320 176" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" opacity="0.35" />
+              <text x="114" y="218" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700" fill="#4f46e5">Sacro-iliaque</text>
+              <text x="346" y="218" text-anchor="middle" class="svg-txt" font-size="10" font-weight="700" fill="#4f46e5">Sacro-iliaque</text>
+
+              <!-- Corps du Sacrum -->
+              <path d="M 126 70 Q 170 46 230 46 Q 290 46 334 70 L 316 180 L 284 268 L 250 322 L 230 338 L 210 322 L 176 268 L 144 180 Z"
+                fill="url(#sacBone)" stroke="#475569" stroke-width="2.6" stroke-linejoin="round" />
+
+              <!-- Coccyx -->
+              <path d="M 216 334 L 244 334 L 238 362 L 230 374 L 222 362 Z"
+                fill="#e2e8f0" stroke="#64748b" stroke-width="1.8" />
+              <text x="230" y="385" text-anchor="middle" class="svg-txt" font-size="9.5" font-weight="700" fill="#64748b">Coccyx</text>
+
+              <!-- Crête sacrée médiane (canal sacré) -->
+              <line x1="230" y1="62" x2="230" y2="306" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 5" />
+
+              <!-- Trous sacrés (Foramens S1 à S4) -->
+              <!-- S1 -->
+              <circle cx="186" cy="112" r="10" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <circle cx="274" cy="112" r="10" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="230" y="116" text-anchor="middle" class="svg-txt" font-size="10" font-weight="800" fill="#64748b">S1</text>
+
+              <!-- S2 -->
+              <circle cx="192" cy="164" r="9" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <circle cx="268" cy="164" r="9" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="230" y="168" text-anchor="middle" class="svg-txt" font-size="10" font-weight="800" fill="#64748b">S2</text>
+
+              <!-- S3 -->
+              <circle cx="198" cy="214" r="8" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <circle cx="262" cy="214" r="8" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="230" y="218" text-anchor="middle" class="svg-txt" font-size="10" font-weight="800" fill="#64748b">S3</text>
+
+              <!-- S4 -->
+              <circle cx="204" cy="260" r="6.5" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <circle cx="256" cy="260" r="6.5" fill="#ffffff" stroke="#475569" stroke-width="2" />
+              <text x="230" y="264" text-anchor="middle" class="svg-txt" font-size="10" font-weight="800" fill="#64748b">S4</text>
+
+              <!-- ==================== TRAITS DE FRACTURE ANIMÉS ==================== -->
+              <!-- Type I : Atteinte de la sacro-iliaque -->
+              <path id="sfx-I" class="sacrum-fx" d="M 336 68 L 328 122 L 318 182" />
+
+              <!-- Type II : Fracture verticale passant par les trous sacrés -->
+              <path id="sfx-II" class="sacrum-fx" d="M 278 58 L 274 112 L 268 164 L 262 214 L 256 260 L 250 296" />
+
+              <!-- Type III : Fracture verticale passant en dedans des trous sacrés -->
+              <path id="sfx-III" class="sacrum-fx" d="M 244 50 L 242 120 L 240 190 L 238 260 L 236 318" />
+
+              <!-- Type T : Fracture verticale et horizontale -->
+              <g id="sfx-T-group">
+                <path id="sfx-T1" class="sacrum-fx" d="M 278 58 L 274 112 L 268 164 L 262 214 L 254 282" />
+                <path id="sfx-T2" class="sacrum-fx" d="M 152 188 L 230 188 L 308 188" />
+              </g>
+
+              <!-- Type H : Fractures verticales bilatérales + une fracture horizontale -->
+              <g id="sfx-H-group">
+                <path id="sfx-H1" class="sacrum-fx" d="M 182 58 L 186 112 L 192 164 L 198 214 L 206 282" />
+                <path id="sfx-H2" class="sacrum-fx" d="M 278 58 L 274 112 L 268 164 L 262 214 L 254 282" />
+                <path id="sfx-H3" class="sacrum-fx" d="M 188 188 L 272 188" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Fiche explicative Sacrum -->
+        <div class="panel-stack">
+          <div class="card clinical-body">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span id="sacrum-badge" class="badge badge-indigo">Type I</span>
+              <span style="font-size:12px; font-weight:700; color:var(--text-light);">Arc postérieur</span>
+            </div>
+
+            <h3 id="sacrum-info-title" style="font-size:18px; font-weight:800; color:var(--text);">
+              Type I : Atteinte de la sacro-iliaque
+            </h3>
+
+            <div>
+              <div class="info-section-title">Trajet anatomique</div>
+              <p id="sacrum-info-trajet" class="info-text"></p>
+            </div>
+
+            <div>
+              <div class="info-section-title">Intérêt clinique &amp; neurologique</div>
+              <p id="sacrum-info-clin" class="info-text"></p>
+            </div>
+
+            <div class="sacrum-note-banner">
+              À retenir : les fractures du sacrum s'associent généralement à une lésion de l'arc antérieur de l'anneau pelvien (cadres obturateurs ou symphyse pubienne).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DONNÉES : ONGLET 1 — CLASSIFICATION DE TILE (AO)
+    // =========================================================================
+    const TILE_SUBTYPES = {
+      A: [
+        { id: 'A1', label: 'A1 · Arrachement (EIAS, EIAI, ischion)' },
+        { id: 'A2', label: 'A2 · Crête iliaque / Cadre(s) obturateur(s)' },
+        { id: 'A3', label: 'A3 · Sacrum isolé' }
+      ],
+      B: [
+        { id: 'B1_inf', label: 'B1 (< 25 mm) · Open Book' },
+        { id: 'B1_sup', label: 'B1 (≥ 25 mm) · Open Book + post.' },
+        { id: 'B2_voillemier', label: 'B2 Homolat. · Voillemier' },
+        { id: 'B2_malgaigne', label: 'B2 Homolat. · Malgaigne' },
+        { id: 'B2_anse', label: 'B2 Controlat. · Anse de seau' },
+        { id: 'B3', label: 'B3 · Atteinte des 2 hémi-bassins' }
+      ],
+      C: [
+        { id: 'C1', label: 'C1 · Complète unilatérale' },
+        { id: 'C2', label: 'C2 · Complète + incomplète controlat.' },
+        { id: 'C3', label: 'C3 · Complète bilatérale' }
+      ]
+    };
+
+    const TILE_DATA = {
+      A1: {
+        type: 'A',
+        title: 'A1 — Fracture-arrachement (EIAS, EIAI, ischion)',
+        instab: { text: 'Stable (anneau continu)', cls: 'badge-green' },
+        ant: { text: 'Arrachement parcellaire', cls: 'badge-green' },
+        post: { text: 'Intact', cls: 'badge-green' },
+        meca: 'Contraction musculaire brutale (sport), chute d’escaliers ou de moto.',
+        desc: 'Avulsion osseuse localisée d’une épine iliaque (EIAS, EIAI) ou de l’ischion. La continuité de l’anneau pelvien n’est pas interrompue.',
+        keys: [
+          'Fracture stable : n’interrompt pas l’anneau pelvien.',
+          'Traitement fonctionnel simple (repos puis reprise progressive).'
+        ]
+      },
+      A2: {
+        type: 'A',
+        title: 'A2 — Crête iliaque ou cadre(s) obturateur(s)',
+        instab: { text: 'Stable (un seul point / arc ant.)', cls: 'badge-green' },
+        ant: { text: 'Atteinte isolée', cls: 'badge-amber' },
+        post: { text: 'Intact', cls: 'badge-green' },
+        meca: 'Traumatisme de faible énergie (sujet âgé / ostéoporose) ou choc direct.',
+        desc: 'Fracture de l’aile/crête iliaque ou d’un (ou des deux) cadre(s) obturateur(s) sans rupture de l’arc postérieur.',
+        keys: [
+          'Une fracture des 2 cadres obturateurs reste relativement stable, mais impose de vérifier l’intégrité de l’arc postérieur au scanner.',
+          'Consolidation habituelle en 4 à 6 semaines.'
+        ]
+      },
+      A3: {
+        type: 'A',
+        title: 'A3 — Fracture isolée du sacrum',
+        instab: { text: 'Stable (transversale basse)', cls: 'badge-green' },
+        ant: { text: 'Intact', cls: 'badge-green' },
+        post: { text: 'Fracture sacrée isolée', cls: 'badge-amber' },
+        meca: 'Chute directe sur les fesses (choc postérieur direct).',
+        desc: 'Fracture parcellaire ou transversale basse du sacrum (ou du coccyx) n’interrompant pas la transmission des charges de l’anneau pelvien.',
+        keys: [
+          'L’anneau pelvien reste mécaniquement stable.',
+          'À distinguer des fractures verticales du sacrum associées à une lésion antérieure (Types B ou C).'
+        ]
+      },
+      B1_inf: {
+        type: 'B',
+        title: 'B1 (< 25 mm) — Ouverture d’un hémi-bassin (Open Book)',
+        instab: { text: 'Instabilité horizontale (modérée)', cls: 'badge-amber' },
+        ant: { text: 'Disjonction < 25 mm', cls: 'badge-red' },
+        post: { text: 'Préservé / distension minime', cls: 'badge-green' },
+        meca: 'Compression antéro-postérieure modérée sur la symphyse pubienne → B1 (open book).',
+        desc: 'Ouverture en exorotation d’un hémi-bassin avec disjonction symphysaire inférieure à 25 mm (2,5 cm). Les ligaments sacro-iliaques postérieurs restent intacts.',
+        keys: [
+          'Seuil examen : < 25 mm = pas d’atteinte majeure de l’arc postérieur.',
+          'Instabilité uniquement rotatoire (horizontale), pas de déplacement vertical.'
+        ]
+      },
+      B1_sup: {
+        type: 'B',
+        title: 'B1 (≥ 25 mm) — Open Book avec atteinte postérieure',
+        instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
+        ant: { text: 'Rupture complète (≥ 25 mm)', cls: 'badge-red' },
+        post: { text: 'Lésion incomplète (charnière)', cls: 'badge-amber' },
+        meca: 'Compression antéro-postérieure violente → B1 (open book).',
+        desc: 'Disjonction symphysaire ≥ 25 mm (2,5 cm) : l’énergie se transmet à l’arc postérieur avec bâillement sacro-iliaque antérieur, mais les ligaments postérieurs font charnière.',
+        keys: [
+          'Seuil critique : ≥ 25 mm = atteinte associée de l’arc postérieur.',
+          'Augmente le volume pelvien → risque d’hématome rétropéritonéal.'
+        ]
+      },
+      B2_voillemier: {
+        type: 'B',
+        title: 'B2 Homolatérale — Fracture de Voillemier',
+        instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
+        ant: { text: 'Rupture complète (même côté)', cls: 'badge-red' },
+        post: { text: 'Aile iliaque post. (incomplète)', cls: 'badge-amber' },
+        meca: 'Compression latérale sur l’EIAS ou la crête iliaque → B2 (close book).',
+        desc: 'Fermeture (endorotation) d’un hémi-bassin avec lésions antérieure (cadre obturateur / chevauchement symphysaire) et postérieure homolatérales passant par la partie postérieure de l’aile iliaque.',
+        keys: [
+          'Voillemier = B2 homolatérale sur l’aile iliaque postérieure.',
+          'À opposer à Malgaigne (aileron sacré) et à l’Anse de seau (controlatérale).'
+        ]
+      },
+      B2_malgaigne: {
+        type: 'B',
+        title: 'B2 Homolatérale — Fracture de Malgaigne',
+        instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
+        ant: { text: 'Rupture complète (même côté)', cls: 'badge-red' },
+        post: { text: 'Aileron sacré (incomplète)', cls: 'badge-amber' },
+        meca: 'Compression latérale → B2 (close book).',
+        desc: 'Fermeture (endorotation) d’un hémi-bassin associant une fracture antérieure et une atteinte postérieure homolatérale passant par l’aileron sacré.',
+        keys: [
+          'Malgaigne = B2 homolatérale passant par l’aileron sacré.',
+          'Moyen mnémotechnique : « S » de Sacré / Malgaigne vs « I » d’Iliaque / Voillemier.'
+        ]
+      },
+      B2_anse: {
+        type: 'B',
+        title: 'B2 Controlatérale — Fracture en « anse de seau »',
+        instab: { text: 'Instabilité horizontale', cls: 'badge-amber' },
+        ant: { text: 'Rupture complète (côté opposé)', cls: 'badge-red' },
+        post: { text: 'Lésion incomplète controlatérale', cls: 'badge-amber' },
+        meca: 'Compression latérale → B2 (close book).',
+        desc: 'Fermeture pelvienne où la lésion de l’arc antérieur et la lésion de l’arc postérieur siègent sur les deux côtés opposés (controlatérales), faisant basculer l’hémi-bassin comme une anse de seau.',
+        keys: [
+          'Anse de seau = lésions antérieure et postérieure CONTROLATÉRALES.',
+          'Fait partie du sous-type B2 (fermeture d’un hémi-bassin).'
+        ]
+      },
+      B3: {
+        type: 'B',
+        title: 'B3 — Atteinte des 2 hémi-bassins',
+        instab: { text: 'Instabilité horizontale bilatérale', cls: 'badge-amber' },
+        ant: { text: 'Rupture complète', cls: 'badge-red' },
+        post: { text: 'Incomplète bilatérale', cls: 'badge-amber' },
+        meca: 'Compression AP ou latérale majeure intéressant les deux côtés.',
+        desc: 'Instabilité rotatoire bilatérale : atteinte complète de l’arc antérieur associée à une lésion incomplète des deux arcs postérieurs (ex. open book bilatéral).',
+        keys: [
+          'Les 2 hémi-bassins sont touchés, mais la stabilité verticale reste préservée (pas de rupture postérieure complète).'
+        ]
+      },
+      C1: {
+        type: 'C',
+        title: 'C1 — Rupture complète unilatérale de l’arc postérieur',
+        instab: { text: 'Instabilité verticale majeure', cls: 'badge-red' },
+        ant: { text: 'Rupture complète', cls: 'badge-red' },
+        post: { text: 'Rupture complète unilatérale', cls: 'badge-red' },
+        meca: 'Cisaillement vertical (haute énergie : AVP, chute d’un lieu élevé) → Type C.',
+        desc: 'Rupture complète de l’arc antérieur et de l’arc postérieur d’un seul côté (sacrum, sacro-iliaque ou aile iliaque) entraînant l’ascension verticale de l’hémi-bassin.',
+        keys: [
+          'Instabilité à la fois horizontale et verticale.',
+          'Signes d’alerte : raccourcissement du membre inférieur, arrachement transverse de L5 et épine sciatique.'
+        ]
+      },
+      C2: {
+        type: 'C',
+        title: 'C2 — Complète unilatérale + incomplète controlatérale',
+        instab: { text: 'Instabilité verticale majeure', cls: 'badge-red' },
+        ant: { text: 'Rupture complète', cls: 'badge-red' },
+        post: { text: 'Complète + incomplète (opposée)', cls: 'badge-red' },
+        meca: 'Cisaillement vertical asymétrique de haute énergie → Type C.',
+        desc: 'Rupture complète de l’arc postérieur d’un côté (avec ascension verticale) associée à une lésion incomplète de l’arc postérieur du côté opposé.',
+        keys: [
+          'Combine un côté C (instable verticalement) et un côté B (instable horizontalement).',
+          'Risque hémorragique et neurologique (plexus lombo-sacré) élevé.'
+        ]
+      },
+      C3: {
+        type: 'C',
+        title: 'C3 — Rupture complète bilatérale de l’arc postérieur',
+        instab: { text: 'Instabilité verticale maximale', cls: 'badge-red' },
+        ant: { text: 'Rupture complète', cls: 'badge-red' },
+        post: { text: 'Rupture complète bilatérale', cls: 'badge-red' },
+        meca: 'Cisaillement vertical bilatéral à très haute énergie → Type C.',
+        desc: 'Rupture complète des deux arcs postérieurs et de l’arc antérieur : dissociation complète du bassin par rapport au rachis.',
+        keys: [
+          'Forme la plus grave de la classification de Tile.',
+          'Urgence vitale multidisciplinaire (Damage Control Orthopédique si instabilité hémodynamique).'
+        ]
+      }
+    };
+
+    // =========================================================================
+    // DONNÉES : ONGLET 2 — TRAITS DU SACRUM
+    // =========================================================================
+    const SACRUM_DATA = {
+      I: {
+        badge: 'Type I',
+        title: 'Type I : Atteinte de la sacro-iliaque',
+        trajet: 'Le trait passe en dehors des trous sacrés, intéressant l’articulation sacro-iliaque (disjonction ou fracture-disjonction).',
+        clin: 'Lésion latérale par rapport aux foramens sacrés : le risque de compression directe des racines sacrées S1–S4 est moindre qu’en dedans, mais la stabilité de l’arc postérieur est compromise.'
+      },
+      II: {
+        badge: 'Type II',
+        title: 'Type II : Fracture verticale passant par les trous sacrés',
+        trajet: 'Trait vertical transforaminal traversant les trous sacrés (S1 à S4) de haut en bas.',
+        clin: 'Exposition directe des racines nerveuses (tronc lombo-sacré, nerf sciatique, S1–S3) lors de leur passage dans les foramens → risque neurologique radiculaire important.'
+      },
+      III: {
+        badge: 'Type III',
+        title: 'Type III : Fracture verticale passant en dedans des trous sacrés',
+        trajet: 'Trait vertical médian ou paramédian passant en dedans des trous sacrés, directement dans le canal sacré.',
+        clin: 'Risque neurologique maximal (atteinte centrale des racines de la queue de cheval / troubles sphinctériens).'
+      },
+      T: {
+        badge: 'Type T',
+        title: 'Type T : Fracture verticale et horizontale',
+        trajet: 'Association d’un trait de fracture vertical (souvent transforaminal) et d’un trait horizontal coupant le sacrum.',
+        clin: 'Fracture complexe de haute énergie, très instable, associant un cisaillement vertical et une bascule du fragment sacré.'
+      },
+      H: {
+        badge: 'Type H',
+        title: 'Type H : Fractures verticales bilatérales + fracture horizontale',
+        trajet: 'Deux traits verticaux bilatéraux reliés par un trait horizontal transversal, dessinant la lettre H sur le sacrum.',
+        clin: 'Dissociation spino-pelvienne complète (le rachis est totalement désolidarisé du bassin), typique des chutes de grande hauteur avec réception sur les pieds.'
+      }
+    };
+
+    // =========================================================================
+    // ÉTAT GLOBAL & NAVIGATION
+    // =========================================================================
+    let currentType = 'B';
+    let currentSub = 'B1_sup';
+    let sliderVal = 75;
+    let animating = false;
+    let rafId = null;
+
+    function switchMainTab(tab) {
+      const pTile = document.getElementById('panel-tile');
+      const pSac = document.getElementById('panel-sacrum');
+      const nTile = document.getElementById('nav-tile');
+      const nSac = document.getElementById('nav-sacrum');
+
+      if (tab === 'tile') {
+        pTile.classList.add('active');
+        pSac.classList.remove('active');
+        nTile.className = 'main-tab-btn active-tile';
+        nSac.className = 'main-tab-btn';
+      } else {
+        pTile.classList.remove('active');
+        pSac.classList.add('active');
+        nTile.className = 'main-tab-btn';
+        nSac.className = 'main-tab-btn active-sacrum';
+      }
+    }
+
+    // =========================================================================
+    // LOGIQUE ONGLET 1 : TILE (AO)
+    // =========================================================================
+    function selectTileType(type) {
+      stopTileAnim();
+      currentType = type;
+
+      ['A', 'B', 'C'].forEach(t => {
+        const b = document.getElementById(`btn-type-${t}`);
+        b.className = t === type ? `type-btn active-${t}` : 'type-btn';
+      });
+
+      const container = document.getElementById('subtype-container');
+      container.innerHTML = '';
+      TILE_SUBTYPES[type].forEach(st => {
+        const btn = document.createElement('button');
+        btn.id = `sub-${st.id}`;
+        btn.className = 'subtype-btn';
+        btn.textContent = st.label;
+        btn.onclick = () => selectTileSubtype(st.id);
+        container.appendChild(btn);
+      });
+
+      const defaultSub = type === 'B' ? 'B1_sup' : TILE_SUBTYPES[type][0].id;
+      selectTileSubtype(defaultSub);
+    }
+
+    function selectTileSubtype(subId) {
+      stopTileAnim();
+      currentSub = subId;
+
+      TILE_SUBTYPES[currentType].forEach(st => {
+        const btn = document.getElementById(`sub-${st.id}`);
+        if (btn) btn.className = st.id === subId ? 'subtype-btn active' : 'subtype-btn';
+      });
+
+      const d = TILE_DATA[subId];
+      document.getElementById('tile-diagram-title').textContent = d.title;
+
+      const dotColor = d.type === 'A' ? 'var(--green)' : (d.type === 'B' ? 'var(--amber)' : 'var(--red)');
+      document.getElementById('tile-dot').style.background = dotColor;
+
+      const instabEl = document.getElementById('clin-instab');
+      instabEl.textContent = d.instab.text;
+      instabEl.className = `badge ${d.instab.cls}`;
+
+      const antEl = document.getElementById('clin-ant');
+      antEl.textContent = d.ant.text;
+      antEl.className = `badge ${d.ant.cls}`;
+
+      const postEl = document.getElementById('clin-post');
+      postEl.textContent = d.post.text;
+      postEl.className = `badge ${d.post.cls}`;
+
+      document.getElementById('clin-meca').textContent = d.meca;
+      document.getElementById('clin-desc').textContent = d.desc;
+
+      const ul = document.getElementById('clin-keys');
+      ul.innerHTML = '';
+      d.keys.forEach(k => {
+        const li = document.createElement('li');
+        li.textContent = k;
+        ul.appendChild(li);
+      });
+
+      sliderVal = 75;
+      document.getElementById('tile-slider').value = sliderVal;
+      renderTileSVG();
+    }
+
+    function renderTileSVG() {
+      const t = sliderVal / 100;
+      document.getElementById('tile-slider-val').textContent = `${Math.round(sliderVal)} %`;
+
+      // Reset AP
+      const apL = document.getElementById('ap-hemi-l');
+      const apR = document.getElementById('ap-hemi-r');
+      const apSymph = document.getElementById('ap-symph');
+      const apSiL = document.getElementById('ap-si-l');
+      const apSiR = document.getElementById('ap-si-r');
+      const apCap = document.getElementById('ap-caption');
+
+      apL.setAttribute('transform', '');
+      apR.setAttribute('transform', '');
+      apSymph.setAttribute('opacity', '0.85');
+      apSymph.setAttribute('fill', '#16a34a');
+      apSiL.setAttribute('stroke', '#16a34a');
+      apSiR.setAttribute('stroke', '#16a34a');
+
+      ['fx-ap-a3', 'fx-ap-sac-r', 'fx-ap-sac-l', 'fx-ap-obt-l', 'fx-ap-obt-r', 'fx-ap-ilium-l', 'fx-ap-ilium-r', 'fx-ap-a1-eias', 'fx-ap-a1-isch', 'fx-ap-a2-crest'].forEach(id => {
+        const el = document.getElementById(id);
+        el.setAttribute('opacity', '0');
+        el.setAttribute('transform', '');
+      });
+
+      // Reset Axial
+      const axL = document.getElementById('ax-hemi-l');
+      const axR = document.getElementById('ax-hemi-r');
+      const axSymph = document.getElementById('ax-symph');
+      const axAntInd = document.getElementById('ax-arc-ant-ind');
+      const axPostInd = document.getElementById('ax-arc-post-ind');
+      const axSiLA = document.getElementById('ax-si-l-ant');
+      const axSiLP = document.getElementById('ax-si-l-post');
+      const axSiRA = document.getElementById('ax-si-r-ant');
+      const axSiRP = document.getElementById('ax-si-r-post');
+      const axCap = document.getElementById('ax-caption');
+
+      axL.setAttribute('transform', '');
+      axR.setAttribute('transform', '');
+      axSymph.setAttribute('opacity', '0.9');
+      axSymph.setAttribute('fill', '#16a34a');
+      axAntInd.setAttribute('stroke', '#16a34a');
+      axPostInd.setAttribute('stroke', '#16a34a');
+      [axSiLA, axSiLP, axSiRA, axSiRP].forEach(el => el.setAttribute('stroke', '#16a34a'));
+
+      const diastBadge = document.getElementById('tile-diastasis-badge');
+      diastBadge.style.display = 'none';
+      const liveNote = document.getElementById('tile-live-note');
+
+      const active = t > 0.12;
+
+      // ---- TYPE A ----
+      if (currentSub === 'A1') {
+        if (active) {
+          document.getElementById('fx-ap-a1-eias').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-a1-eias').setAttribute('transform', `translate(${t * 10}, ${t * 10})`);
+          document.getElementById('fx-ap-a1-isch').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-a1-isch').setAttribute('transform', `translate(${t * 6}, ${t * 8})`);
+        }
+        apCap.textContent = 'Avulsion EIAS / Ischion — Anneau intact';
+        axCap.textContent = 'Anneau stable';
+        liveNote.textContent = active ? 'Arrachement osseux isolé' : 'État initial';
+      } else if (currentSub === 'A2') {
+        if (active) {
+          document.getElementById('fx-ap-a2-crest').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-obt-r').setAttribute('opacity', '1');
+          axAntInd.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Fracture crête iliaque / cadre obturateur';
+        axCap.textContent = 'Arc post. intact';
+        liveNote.textContent = active ? 'Atteinte isolée sans instabilité postérieure' : 'État initial';
+      } else if (currentSub === 'A3') {
+        if (active) {
+          document.getElementById('fx-ap-a3').setAttribute('opacity', '1');
+          axPostInd.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Fracture transversale basse du sacrum';
+        axCap.textContent = 'Anneau stable';
+        liveNote.textContent = active ? 'Fracture sacrée isolée' : 'État initial';
+      }
+
+      // ---- TYPE B ----
+      else if (currentSub === 'B1_inf') {
+        const mm = Math.round(t * 20);
+        diastBadge.style.display = 'inline-flex';
+        diastBadge.textContent = `Diastasis : ${mm} mm (< 25 mm)`;
+        diastBadge.className = 'badge badge-amber';
+
+        apR.setAttribute('transform', `translate(${t * 10}, 0) rotate(${-t * 4}, 246, 86)`);
+        axR.setAttribute('transform', `rotate(${t * 11}, 184, 226)`);
+        if (active) {
+          apSymph.setAttribute('fill', '#dc2626');
+          apSymph.setAttribute('opacity', '0.25');
+          axSymph.setAttribute('fill', '#dc2626');
+          axSymph.setAttribute('opacity', '0.25');
+          axAntInd.setAttribute('stroke', '#dc2626');
+        }
+        apCap.textContent = `Open Book modéré (${mm} mm)`;
+        axCap.textContent = active ? 'Arc ant. rompu' : 'Intact';
+        liveNote.textContent = 'Disjonction < 25 mm : sacro-iliaques préservées';
+      } else if (currentSub === 'B1_sup') {
+        const mm = Math.round(t * 42);
+        diastBadge.style.display = 'inline-flex';
+        diastBadge.textContent = `Diastasis : ${mm} mm (≥ 25 mm)`;
+        diastBadge.className = mm >= 25 ? 'badge badge-red' : 'badge badge-amber';
+
+        apR.setAttribute('transform', `translate(${t * 20}, 0) rotate(${-t * 8}, 246, 86)`);
+        axR.setAttribute('transform', `rotate(${t * 22}, 184, 226)`);
+        if (active) {
+          apSymph.setAttribute('opacity', '0.18');
+          axSymph.setAttribute('opacity', '0.18');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          if (mm >= 25) {
+            apSiR.setAttribute('stroke', '#d97706');
+            axSiRA.setAttribute('stroke', '#dc2626');
+            axSiRP.setAttribute('stroke', '#d97706'); // charnière postérieure
+            axPostInd.setAttribute('stroke', '#d97706');
+          }
+        }
+        apCap.textContent = `Open Book ≥ 25 mm + bâillement SI`;
+        axCap.textContent = mm >= 25 ? 'Charnière postérieure' : 'Ouverture antérieure';
+        liveNote.textContent = mm >= 25 ? 'Seuil 25 mm dépassé : lésion post. incomplète' : 'Ouverture progressive';
+      } else if (currentSub === 'B2_voillemier') {
+        apR.setAttribute('transform', `translate(${-t * 14}, ${t * 3}) rotate(${t * 6}, 246, 86)`);
+        axR.setAttribute('transform', `rotate(${-t * 16}, 184, 226)`);
+        if (active) {
+          document.getElementById('fx-ap-obt-r').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-ilium-r').setAttribute('opacity', '1');
+          apSymph.setAttribute('fill', '#dc2626');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#d97706');
+          axSiRA.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Voillemier : Ant. + Aile iliaque post. (même côté)';
+        axCap.textContent = active ? 'Fermeture (Close Book)' : 'Intact';
+        liveNote.textContent = 'Homolatérale sur l’aile iliaque postérieure';
+      } else if (currentSub === 'B2_malgaigne') {
+        apR.setAttribute('transform', `translate(${-t * 14}, ${t * 3}) rotate(${t * 6}, 246, 86)`);
+        axR.setAttribute('transform', `rotate(${-t * 16}, 184, 226)`);
+        if (active) {
+          document.getElementById('fx-ap-obt-r').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-sac-r').setAttribute('opacity', '1');
+          apSymph.setAttribute('fill', '#dc2626');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#d97706');
+          axSiRA.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Malgaigne : Ant. + Aileron sacré (même côté)';
+        axCap.textContent = active ? 'Fermeture (Close Book)' : 'Intact';
+        liveNote.textContent = 'Homolatérale sur l’aileron sacré';
+      } else if (currentSub === 'B2_anse') {
+        apR.setAttribute('transform', `translate(${-t * 12}, ${-t * 4}) rotate(${t * 5}, 246, 86)`);
+        axR.setAttribute('transform', `rotate(${-t * 14}, 184, 226)`);
+        if (active) {
+          document.getElementById('fx-ap-obt-r').setAttribute('opacity', '1'); // antérieur droit
+          document.getElementById('fx-ap-sac-l').setAttribute('opacity', '1'); // postérieur gauche
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#d97706');
+          axSiLA.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Anse de seau : Ant. droit + Post. gauche';
+        axCap.textContent = active ? 'Lésions controlatérales' : 'Intact';
+        liveNote.textContent = 'Lésions antérieure et postérieure opposées';
+      } else if (currentSub === 'B3') {
+        apR.setAttribute('transform', `translate(${t * 14}, 0) rotate(${-t * 6}, 246, 86)`);
+        apL.setAttribute('transform', `translate(${-t * 14}, 0) rotate(${t * 6}, 154, 86)`);
+        axR.setAttribute('transform', `rotate(${t * 16}, 184, 226)`);
+        axL.setAttribute('transform', `rotate(${-t * 16}, 116, 226)`);
+        if (active) {
+          apSymph.setAttribute('opacity', '0.15');
+          axSymph.setAttribute('opacity', '0.15');
+          apSiL.setAttribute('stroke', '#d97706');
+          apSiR.setAttribute('stroke', '#d97706');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#d97706');
+          axSiLA.setAttribute('stroke', '#dc2626');
+          axSiRA.setAttribute('stroke', '#dc2626');
+          axSiLP.setAttribute('stroke', '#d97706');
+          axSiRP.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'Atteinte bilatérale des 2 hémi-bassins';
+        axCap.textContent = active ? 'Charnière bilatérale' : 'Intact';
+        liveNote.textContent = 'Instabilité horizontale bilatérale';
+      }
+
+      // ---- TYPE C ----
+      else if (currentSub === 'C1') {
+        apR.setAttribute('transform', `translate(${t * 6}, ${-t * 28})`);
+        axR.setAttribute('transform', `translate(${t * 8}, ${t * 12})`);
+        if (active) {
+          apSymph.setAttribute('opacity', '0.15');
+          axSymph.setAttribute('opacity', '0.15');
+          document.getElementById('fx-ap-obt-r').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-sac-r').setAttribute('opacity', '1');
+          apSiR.setAttribute('stroke', '#dc2626');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#dc2626');
+          axSiRA.setAttribute('stroke', '#dc2626');
+          axSiRP.setAttribute('stroke', '#dc2626');
+        }
+        apCap.textContent = 'Ascension verticale de l’hémi-bassin droit';
+        axCap.textContent = active ? 'Rupture complète (D)' : 'Intact';
+        liveNote.textContent = 'Instabilité verticale unilatérale';
+      } else if (currentSub === 'C2') {
+        apR.setAttribute('transform', `translate(${t * 6}, ${-t * 26})`);
+        apL.setAttribute('transform', `translate(${-t * 8}, 0) rotate(${t * 5}, 154, 86)`);
+        axR.setAttribute('transform', `translate(${t * 8}, ${t * 12})`);
+        axL.setAttribute('transform', `rotate(${-t * 12}, 116, 226)`);
+        if (active) {
+          apSymph.setAttribute('opacity', '0.15');
+          axSymph.setAttribute('opacity', '0.15');
+          document.getElementById('fx-ap-sac-r').setAttribute('opacity', '1');
+          apSiR.setAttribute('stroke', '#dc2626');
+          apSiL.setAttribute('stroke', '#d97706');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#dc2626');
+          axSiRA.setAttribute('stroke', '#dc2626');
+          axSiRP.setAttribute('stroke', '#dc2626');
+          axSiLA.setAttribute('stroke', '#d97706');
+        }
+        apCap.textContent = 'C1 à droite + lésion incomplète à gauche';
+        axCap.textContent = active ? 'Complète + Incomplète' : 'Intact';
+        liveNote.textContent = 'Rupture complète unilatérale + incomplète controlatérale';
+      } else if (currentSub === 'C3') {
+        apR.setAttribute('transform', `translate(${t * 6}, ${-t * 24})`);
+        apL.setAttribute('transform', `translate(${-t * 6}, ${-t * 20})`);
+        axR.setAttribute('transform', `translate(${t * 8}, ${t * 12})`);
+        axL.setAttribute('transform', `translate(${-t * 8}, ${t * 10})`);
+        if (active) {
+          apSymph.setAttribute('opacity', '0.12');
+          axSymph.setAttribute('opacity', '0.12');
+          document.getElementById('fx-ap-sac-r').setAttribute('opacity', '1');
+          document.getElementById('fx-ap-sac-l').setAttribute('opacity', '1');
+          apSiR.setAttribute('stroke', '#dc2626');
+          apSiL.setAttribute('stroke', '#dc2626');
+          axAntInd.setAttribute('stroke', '#dc2626');
+          axPostInd.setAttribute('stroke', '#dc2626');
+          [axSiLA, axSiLP, axSiRA, axSiRP].forEach(el => el.setAttribute('stroke', '#dc2626'));
+        }
+        apCap.textContent = 'Rupture complète bilatérale des 2 arcs';
+        axCap.textContent = active ? 'Rupture bilatérale' : 'Intact';
+        liveNote.textContent = 'Instabilité verticale bilatérale maximale';
+      }
+    }
+
+    // Contrôles curseur & animation
+    document.getElementById('tile-slider').addEventListener('input', e => {
+      stopTileAnim();
+      sliderVal = Number(e.target.value);
+      renderTileSVG();
+    });
+
+    function toggleTileAnim() {
+      if (animating) {
+        stopTileAnim();
+      } else {
+        if (sliderVal >= 100) sliderVal = 0;
+        animating = true;
+        document.getElementById('tile-anim-lbl').textContent = '⏸ Pause';
+        stepTileAnim();
+      }
+    }
+
+    function stepTileAnim() {
+      if (!animating) return;
+      sliderVal += 0.9;
+      if (sliderVal >= 100) {
+        sliderVal = 100;
+        document.getElementById('tile-slider').value = 100;
+        renderTileSVG();
+        stopTileAnim();
+        return;
+      }
+      document.getElementById('tile-slider').value = sliderVal;
+      renderTileSVG();
+      rafId = requestAnimationFrame(stepTileAnim);
+    }
+
+    function stopTileAnim() {
+      animating = false;
+      document.getElementById('tile-anim-lbl').textContent = '▶ Animer';
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function resetTileSlider() {
+      stopTileAnim();
+      sliderVal = 0;
+      document.getElementById('tile-slider').value = 0;
+      renderTileSVG();
+    }
+
+    // =========================================================================
+    // LOGIQUE ONGLET 2 : TRAITS DU SACRUM
+    // =========================================================================
+    function selectSacrum(code) {
+      ['I', 'II', 'III', 'T', 'H'].forEach(c => {
+        document.getElementById(`sbtn-${c}`).className = c === code ? 'sacrum-btn active' : 'sacrum-btn';
+      });
+
+      // Masquer tous les traits
+      document.querySelectorAll('.sacrum-fx').forEach(el => el.classList.remove('visible'));
+
+      // Afficher le(s) trait(s) correspondant(s)
+      if (code === 'I') document.getElementById('sfx-I').classList.add('visible');
+      if (code === 'II') document.getElementById('sfx-II').classList.add('visible');
+      if (code === 'III') document.getElementById('sfx-III').classList.add('visible');
+      if (code === 'T') {
+        document.getElementById('sfx-T1').classList.add('visible');
+        document.getElementById('sfx-T2').classList.add('visible');
+      }
+      if (code === 'H') {
+        document.getElementById('sfx-H1').classList.add('visible');
+        document.getElementById('sfx-H2').classList.add('visible');
+        document.getElementById('sfx-H3').classList.add('visible');
+      }
+
+      const d = SACRUM_DATA[code];
+      document.getElementById('sacrum-badge').textContent = d.badge;
+      document.getElementById('sacrum-info-title').textContent = d.title;
+      document.getElementById('sacrum-info-trajet').textContent = d.trajet;
+      document.getElementById('sacrum-info-clin').textContent = d.clin;
+    }
+
+    // Initialisation
+    selectTileType('B');
+    selectSacrum('II');
+  </script>
+</body>
+</html>

@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fractures du Col du Fémur — Pauwels & Garden</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (DARK DEFAULT / LIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #172033;
+      --bg-elevated: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.3);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.15);
+      --accent-violet: #a78bfa;
+
+      /* Couleurs anatomiques SVG (mode schématique) */
+      --bone-fill: #e2d9c8;
+      --bone-fill-inner: #d4c6ae;
+      --bone-stroke: #8c7a62;
+      --trabeculae-stroke: #7c6850;
+      --trabeculae-axis: #38bdf8;
+      --hinge-intact: #10b981;
+      --hinge-warn: #f59e0b;
+      --hinge-ruptured: #f43f5e;
+      --svg-bg: #0f172a;
+      --svg-grid: rgba(148, 163, 184, 0.08);
+
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-med: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #0284c7;
+      --accent-blue-soft: rgba(2, 132, 199, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+
+      --bone-fill: #f3ead8;
+      --bone-fill-inner: #e6d8be;
+      --bone-stroke: #857056;
+      --trabeculae-stroke: #7a644a;
+      --trabeculae-axis: #0284c7;
+      --svg-bg: #f8fafc;
+      --svg-grid: rgba(15, 23, 42, 0.06);
+
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    /* Tabs bar */
+    .tabs-wrapper {
+      max-width: 1200px;
+      margin: 1.25rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .tabs-nav {
+      display: inline-flex;
+      background: var(--bg-surface);
+      padding: 0.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      gap: 0.35rem;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT
+       ========================================================================== */
+    .main-container {
+      max-width: 1200px;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       SVG STAGE & RADIO MODE
+       ========================================================================== */
+    .svg-stage {
+      position: relative;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 420 / 380;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-med), border-color var(--transition-med);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Mode Radiographie (Négatoscope) pour Garden & Quiz */
+    .svg-stage.radio-mode {
+      background: radial-gradient(circle at 45% 45%, #1e2430 0%, #090c12 85%);
+      border-color: #334155;
+    }
+
+    .svg-stage.radio-mode .bone-outer {
+      fill: rgba(226, 232, 240, 0.24) !important;
+      stroke: rgba(248, 250, 252, 0.88) !important;
+      stroke-width: 3.2px !important;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.25));
+    }
+
+    .svg-stage.radio-mode .bone-inner {
+      fill: rgba(203, 213, 225, 0.14) !important;
+    }
+
+    .svg-stage.radio-mode .trabeculae-lines {
+      stroke: rgba(241, 245, 249, 0.65) !important;
+    }
+
+    .svg-stage.radio-mode .axis-line {
+      stroke: #38bdf8 !important;
+      opacity: 0.85;
+    }
+
+    .svg-stage.radio-mode .hinge-visual {
+      opacity: 0.35;
+    }
+
+    .svg-stage.radio-mode .fovea-mark {
+      stroke: #f8fafc !important;
+      fill: #0b0f17 !important;
+    }
+
+    .svg-stage.radio-mode .fracture-gap {
+      stroke: #05070a !important;
+    }
+
+    /* ==========================================================================
+       CONTROLS (SLIDER, QUICK BUTTONS, TOGGLES)
+       ========================================================================== */
+    .controls-box {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .slider-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .angle-readout {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      min-width: 48px;
+      text-align: right;
+      color: var(--accent-blue);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .pill-btn.active-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .pill-btn.active-amber {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .pill-btn.active-rose {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-track {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      position: relative;
+      transition: background var(--transition-fast);
+    }
+
+    .switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .toggle-switch.checked .switch-track {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+    }
+
+    .toggle-switch.checked .switch-thumb {
+      transform: translateX(18px);
+      background: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       INFO PANELS, BADGES, GAUGES & TABLES
+       ========================================================================== */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-amber   { background: var(--accent-amber-soft);   color: var(--accent-amber);   border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-rose    { background: var(--accent-rose-soft);    color: var(--accent-rose);    border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-blue    { background: var(--accent-blue-soft);    color: var(--accent-blue);    border: 1px solid rgba(56, 189, 248, 0.35); }
+
+    .gauge-block {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1rem;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gauge-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .gauge-bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gauge-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .info-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .info-box strong {
+      color: var(--text-primary);
+    }
+
+    .info-list {
+      margin-top: 0.5rem;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .compact-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .compact-table th,
+    .compact-table td {
+      padding: 0.55rem 0.65rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .compact-table th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .compact-table tr.row-highlight {
+      background: var(--accent-blue-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+
+    .meta-card {
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .meta-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       GARDEN SVG ANIMATIONS
+       ========================================================================== */
+    .garden-anim-group {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* ==========================================================================
+       QUIZ STYLES
+       ========================================================================== */
+    .quiz-container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-progress-track {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       EN-TÊTE
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Fractures du Col du Fémur</div>
+          <div class="brand-sub">Classifications interactives — Pauwels (1935) &amp; Garden (1961)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="themeToggle" class="theme-btn" type="button" aria-label="Basculer le thème">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Mode clair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       NAVIGATION PAR ONGLETS
+       ======================================================================== -->
+  <div class="tabs-wrapper">
+    <nav class="tabs-nav" role="tablist" aria-label="Sections de l'application">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="pauwels">
+        1. Pauwels (1935)
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="garden">
+        2. Garden (1961)
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">
+        3. Mini-Quiz Visuel
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       CONTENU PRINCIPAL
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         ONGLET 1 : PAUWELS (1935)
+         ====================================================================== -->
+    <section id="tab-pauwels" class="tab-panel active" role="tabpanel">
+      <div class="split-grid">
+
+        <!-- Colonne gauche : Schéma SVG interactif -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Obliquité du trait &amp; Biomécanique</h2>
+            <span id="pauwelsAngleBadge" class="status-badge badge-emerald">Angle : 25°</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="pauwelsSvg" viewBox="0 0 420 380" role="img" aria-label="Schéma anatomique de la classification de Pauwels">
+              <defs>
+                <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                </pattern>
+                <marker id="arrowEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+                </marker>
+                <marker id="arrowRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+                </marker>
+                <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                </marker>
+              </defs>
+
+              <!-- Grille de fond -->
+              <rect width="420" height="380" fill="url(#gridPattern)"/>
+
+              <!-- Extrémité supérieure du fémur (Hanche droite, vue de face) -->
+              <g id="pauwelsFemur">
+                <!-- Contour osseux externe -->
+                <path class="bone-outer"
+                  d="M 145 78
+                     C 112 78, 88 104, 90 136
+                     C 92 162, 114 182, 142 184
+                     C 155 185, 168 186, 178 196
+                     C 192 210, 206 230, 212 252
+                     C 202 258, 198 272, 208 282
+                     C 216 290, 224 294, 228 312
+                     L 234 375
+                     L 298 375
+                     L 296 270
+                     C 296 244, 304 218, 310 198
+                     C 316 176, 308 148, 290 138
+                     C 274 128, 256 138, 246 154
+                     C 236 168, 224 166, 212 154
+                     C 200 142, 194 126, 192 114
+                     C 188 92, 170 78, 145 78 Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Zone spongieuse interne légère -->
+                <path class="bone-inner"
+                  d="M 145 88
+                     C 119 88, 100 109, 102 135
+                     C 104 156, 121 172, 144 174
+                     C 162 175, 178 182, 192 198
+                     C 206 214, 218 236, 224 260
+                     L 238 368 L 288 368 L 286 266
+                     C 286 240, 294 214, 299 194
+                     C 303 177, 298 156, 285 148
+                     C 273 141, 260 150, 251 163
+                     C 238 180, 220 176, 205 161
+                     C 192 148, 184 130, 182 115
+                     C 179 98, 165 88, 145 88 Z"
+                  fill="var(--bone-fill-inner)" opacity="0.55"/>
+
+                <!-- Étiquettes anatomiques discrètes -->
+                <text x="115" y="68" font-size="11" font-weight="600" fill="var(--text-muted)">Tête fémorale</text>
+                <text x="278" y="126" font-size="11" font-weight="600" fill="var(--text-muted)">Grand trochanter</text>
+                <text x="112" y="274" font-size="11" font-weight="600" fill="var(--text-muted)">Petit trochanter</text>
+                <text x="310" y="345" font-size="11" font-weight="600" fill="var(--text-muted)">Diaphyse</text>
+              </g>
+
+              <!-- Ligne horizontale de référence -->
+              <line x1="70" y1="168" x2="340" y2="168" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.8"/>
+              <text x="344" y="172" font-size="11" font-weight="600" fill="var(--text-muted)">Horizontale</text>
+
+              <!-- Arc d'angle dynamique -->
+              <path id="pauwelsArc" d="" fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="2"/>
+              <text id="pauwelsAngleText" x="260" y="155" font-size="13" font-weight="800" fill="#38bdf8">25°</text>
+
+              <!-- Trait de fracture dynamique (centre au milieu du col : 202, 168) -->
+              <line id="pauwelsFractureShadow" x1="150" y1="180" x2="254" y2="156" stroke="rgba(0,0,0,0.35)" stroke-width="6" stroke-linecap="round"/>
+              <line id="pauwelsFractureLine" x1="150" y1="180" x2="254" y2="156" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+
+              <!-- Vecteur poids résultant (R) -->
+              <line x1="142" y1="30" x2="142" y2="82" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrowBlue)" opacity="0.85"/>
+              <text x="150" y="52" font-size="11" font-weight="700" fill="#38bdf8">Charge (P)</text>
+
+              <!-- Vecteur Force de Compression (Vert émeraude, perpendiculaire au trait) -->
+              <line id="vecCompression" x1="202" y1="168" x2="240" y2="230" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrowEmerald)"/>
+              <text id="lblCompression" x="245" y="242" font-size="11.5" font-weight="700" fill="#10b981">Compression</text>
+
+              <!-- Vecteur Force de Cisaillement (Rouge corail, parallèle au trait) -->
+              <line id="vecShear" x1="202" y1="168" x2="155" y2="195" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrowRose)"/>
+              <text id="lblShear" x="102" y="212" font-size="11.5" font-weight="700" fill="#f43f5e">Cisaillement</text>
+
+              <!-- Point pivot central -->
+              <circle cx="202" cy="168" r="4.5" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <!-- Légende des vecteurs -->
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Force de compression (⊥ au trait)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f43f5e;"></span>Force de cisaillement (∥ au trait)</span>
+          </div>
+
+          <!-- Contrôles interactifs -->
+          <div class="controls-box">
+            <div class="slider-row">
+              <label for="pauwelsSlider" class="slider-label">Angle du trait :</label>
+              <input id="pauwelsSlider" type="range" min="10" max="75" value="25" step="1" />
+              <span id="pauwelsSliderVal" class="angle-readout">25°</span>
+            </div>
+
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-emerald" data-pauwels-preset="25">Type I (≤ 30°)</button>
+              <button type="button" class="pill-btn" data-pauwels-preset="42">Type II (30°–50°)</button>
+              <button type="button" class="pill-btn" data-pauwels-preset="62">Type III (&gt; 50°)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Panneau clinique & biomécanique -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Analyse Biomécanique</h2>
+            <span id="pauwelsTypeBadge" class="status-badge badge-emerald">Pauwels Type I</span>
+          </div>
+
+          <p id="pauwelsSummary" style="font-size: 0.9rem; color: var(--text-secondary);">
+            Trait proche de l'horizontale : les forces de compression prédominent largement et stabilisent le foyer de fracture.
+          </p>
+
+          <!-- Jauges Compression vs Cisaillement -->
+          <div class="gauge-block">
+            <div class="gauge-item">
+              <div class="gauge-header">
+                <span style="color: var(--accent-emerald);">Compression (favorise la consolidation)</span>
+                <span id="compPercent" style="color: var(--accent-emerald);">91%</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="compBar" class="gauge-bar-fill" style="width: 91%; background: var(--accent-emerald);"></div>
+              </div>
+            </div>
+
+            <div class="gauge-item">
+              <div class="gauge-header">
+                <span style="color: var(--accent-rose);">Cisaillement (risque de pseudarthrose)</span>
+                <span id="shearPercent" style="color: var(--accent-rose);">42%</span>
+              </div>
+              <div class="gauge-bar-bg">
+                <div id="shearBar" class="gauge-bar-fill" style="width: 42%; background: var(--accent-rose);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intérêt clinique -->
+          <div class="info-box">
+            <strong>Intérêt clinique :</strong> évaluer le <strong>risque pseudarthrogène</strong> (défaut de consolidation) et l'instabilité mécanique du montage.
+            <ul class="info-list">
+              <li>Plus le trait est horizontal, plus la <strong>compression</strong> favorise la consolidation.</li>
+              <li>Plus le trait est vertical, plus le <strong>cisaillement</strong> augmente le risque de <strong>pseudarthrose</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Tableau récapitulatif compact -->
+          <table class="compact-table" aria-label="Tableau récapitulatif Pauwels">
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Angle</th>
+                <th>Risque pseudarthrose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="pRow1" class="row-highlight">
+                <td>Type I</td>
+                <td>≤ 30°</td>
+                <td style="color: var(--accent-emerald);">Faible (Compression ++)</td>
+              </tr>
+              <tr id="pRow2">
+                <td>Type II</td>
+                <td>30° à 50°</td>
+                <td style="color: var(--accent-amber);">Intermédiaire</td>
+              </tr>
+              <tr id="pRow3">
+                <td>Type III</td>
+                <td>&gt; 50°</td>
+                <td style="color: var(--accent-rose);">Élevé (Cisaillement ++)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 2 : GARDEN (1961)
+         ====================================================================== -->
+    <section id="tab-garden" class="tab-panel" role="tabpanel">
+      <div class="split-grid">
+
+        <!-- Colonne gauche : Schéma SVG Garden -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Travées osseuses &amp; Déplacement</h2>
+            <label id="radioToggle" class="toggle-switch" role="switch" aria-checked="false" tabindex="0">
+              <span>Schématique</span>
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span>Radio</span>
+            </label>
+          </div>
+
+          <div id="gardenStage" class="svg-stage">
+            <svg id="gardenSvg" viewBox="0 0 420 380" role="img" aria-label="Schéma anatomique de la classification de Garden">
+              <defs>
+                <pattern id="gridPatternG" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <rect width="420" height="380" fill="url(#gridPatternG)"/>
+
+              <!-- FRAGMENT DISTAL (Col externe, trochanters, diaphyse) -->
+              <g id="gardenDistal" class="garden-anim-group" style="transform-origin: 260px 260px;">
+                <path class="bone-outer"
+                  d="M 192 156
+                     C 208 166, 232 168, 246 154
+                     C 256 138, 274 128, 290 138
+                     C 308 148, 316 176, 310 198
+                     C 304 218, 296 244, 296 270
+                     L 298 375
+                     L 234 375
+                     L 228 312
+                     C 224 294, 216 290, 208 282
+                     C 198 272, 202 258, 212 252
+                     C 206 230, 196 212, 184 198
+                     Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Travées cervicales (dans le col/diaphyse) -->
+                <g class="trabeculae-lines" stroke="var(--trabeculae-stroke)" stroke-width="1.6" fill="none" opacity="0.75">
+                  <path d="M 245 350 Q 242 260, 202 186"/>
+                  <path d="M 255 350 Q 252 258, 210 180"/>
+                  <path d="M 265 350 Q 262 254, 218 175"/>
+                  <path d="M 275 350 Q 272 250, 226 170"/>
+                </g>
+
+                <!-- Axe des travées cervicales -->
+                <line class="axis-line" x1="252" y1="315" x2="200" y2="178" stroke="var(--trabeculae-axis)" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+                <!-- Comminution postérieure (visible en Type III) -->
+                <g id="gardenComminution" opacity="0" style="transition: opacity 0.35s ease;">
+                  <polygon points="196,174 208,184 194,194" fill="#f59e0b" opacity="0.65" stroke="#b45309" stroke-width="1"/>
+                  <polygon points="205,186 214,196 198,200" fill="#f59e0b" opacity="0.55" stroke="#b45309" stroke-width="1"/>
+                </g>
+              </g>
+
+              <!-- CHARNIÈRE SYNOVIALE POSTÉRO-INFÉRIEURE -->
+              <g id="gardenHinge" class="hinge-visual" style="transition: all 0.4s ease;">
+                <path id="hingePath" d="M 176 192 Q 190 206, 204 214" fill="none" stroke="var(--hinge-intact)" stroke-width="5" stroke-linecap="round"/>
+                <circle id="hingeDot" cx="190" cy="204" r="4" fill="var(--hinge-intact)"/>
+              </g>
+
+              <!-- FRAGMENT PROXIMAL (Tête fémorale + partie interne du col) -->
+              <g id="gardenProximal" class="garden-anim-group" style="transform-origin: 186px 195px;">
+                <path class="bone-outer"
+                  d="M 145 78
+                     C 112 78, 88 104, 90 136
+                     C 92 162, 114 182, 142 184
+                     C 156 185, 170 187, 184 198
+                     L 192 156
+                     C 192 142, 194 126, 192 114
+                     C 188 92, 170 78, 145 78 Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Fossette du ligament rond (Fovea capitis) — particulièrement mise en évidence en Type IV -->
+                <path id="gardenFovea" class="fovea-mark"
+                  d="M 92 126 C 102 128, 102 142, 92 144"
+                  fill="var(--svg-bg)" stroke="var(--bone-stroke)" stroke-width="2.2" opacity="0.25" style="transition: opacity 0.4s ease;"/>
+
+                <!-- Travées céphaliques (dans la tête) -->
+                <g class="trabeculae-lines" stroke="var(--trabeculae-stroke)" stroke-width="1.6" fill="none" opacity="0.8">
+                  <path d="M 185 178 Q 160 138, 128 90"/>
+                  <path d="M 188 170 Q 168 132, 142 84"/>
+                  <path d="M 190 162 Q 175 126, 156 85"/>
+                  <path d="M 178 184 Q 152 146, 115 102"/>
+                </g>
+
+                <!-- Axe des travées céphaliques -->
+                <line class="axis-line" x1="188" y1="176" x2="128" y2="84" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 4"/>
+              </g>
+
+              <!-- Trait de fracture visuel (masqué en Normal) -->
+              <line id="gardenFractureLine" class="fracture-gap" x1="194" y1="152" x2="182" y2="202" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="4 3" opacity="0" style="transition: opacity 0.35s ease;"/>
+
+              <!-- Indicateurs textuels dynamiques sur le SVG -->
+              <g id="gardenOverlayLabels">
+                <rect x="14" y="14" width="168" height="46" rx="8" fill="var(--bg-surface)" stroke="var(--border-subtle)" opacity="0.92"/>
+                <text x="24" y="33" font-size="11" font-weight="700" fill="var(--text-muted)">ANGLE DES TRAVÉES</text>
+                <text id="gardenAngleLabel" x="24" y="51" font-size="13.5" font-weight="800" fill="var(--accent-blue)">~160° (Physiologique)</text>
+
+                <text id="foveaCallout" x="14" y="168" font-size="11" font-weight="700" fill="#f43f5e" opacity="0" style="transition: opacity 0.4s ease;">← Fossette visible</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Légende -->
+          <div class="legend-row">
+            <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>Travées céphaliques</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#38bdf8;"></span>Travées cervicales</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Charnière postéro-inférieure</span>
+          </div>
+
+          <!-- Sélecteur des 5 états -->
+          <div class="controls-box">
+            <div class="pill-group" id="gardenSelector">
+              <button type="button" class="pill-btn active" data-garden="normal">Normal</button>
+              <button type="button" class="pill-btn" data-garden="I">Type I</button>
+              <button type="button" class="pill-btn" data-garden="II">Type II</button>
+              <button type="button" class="pill-btn" data-garden="III">Type III</button>
+              <button type="button" class="pill-btn" data-garden="IV">Type IV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Panneau explicatif Garden -->
+        <div class="card">
+          <div class="card-header">
+            <h2 id="gardenTitle" class="card-title">Hanche Normale (Référence)</h2>
+            <span id="gardenBadge" class="status-badge badge-blue">Référence</span>
+          </div>
+
+          <p id="gardenDesc" style="font-size: 0.9rem; color: var(--text-secondary);">
+            Les travées osseuses céphaliques et cervicales sont continues et forment un angle physiologique ouvert en dedans d'environ 160°.
+          </p>
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <div class="meta-label">Charnière synoviale</div>
+              <div id="gardenHingeStatus" class="meta-value" style="color: var(--accent-emerald);">Intacte</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">Risque d'ONTF</div>
+              <div id="gardenOntfRisk" class="meta-value" style="color: var(--accent-emerald);">Nul (Référence)</div>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <strong>Points clés pour l'examen :</strong>
+            <ul id="gardenPoints" class="info-list">
+              <li>Continuité parfaite des travées de compression.</li>
+              <li>Angle travées céphaliques / cervicales ≈ 160°.</li>
+              <li>Vascularisation céphalique totalement préservée.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 3 : MINI-QUIZ VISUEL
+         ====================================================================== -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel">
+      <div class="quiz-container">
+        <div class="card">
+          <div class="quiz-topbar">
+            <div>
+              <h2 class="card-title">Mini-Quiz Visuel</h2>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Identifiez la classification à partir du schéma (sans étiquettes)</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.85rem;">
+              <span id="quizCounter" class="status-badge badge-blue">Question 1 / 7</span>
+              <span id="quizScoreBadge" class="status-badge badge-emerald">Score : 0</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track" style="margin-bottom: 1.25rem;">
+            <div id="quizProgressFill" class="quiz-progress-fill" style="width: 14%;"></div>
+          </div>
+
+          <div id="quizActiveView" class="split-grid" style="grid-template-columns: 1fr 1fr;">
+            <!-- Schéma de la question -->
+            <div id="quizSvgHost" class="svg-stage"></div>
+
+            <!-- Question & Options -->
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span id="quizCategoryBadge" class="status-badge badge-blue" style="margin-bottom: 0.75rem;">Classification de Pauwels</span>
+                <h3 id="quizQuestionText" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;">
+                  Quel est le type de cette fracture selon Pauwels ?
+                </h3>
+                <p id="quizHintText" style="font-size: 0.84rem; color: var(--text-secondary);">
+                  Observez l'inclinaison du trait de fracture et l'importance relative des forces.
+                </p>
+
+                <div id="quizOptions" class="quiz-options"></div>
+              </div>
+
+              <div id="quizFeedback" class="quiz-feedback">
+                <div id="quizFeedbackTitle" style="font-weight: 700; margin-bottom: 0.35rem;"></div>
+                <p id="quizFeedbackText" style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 0.85rem;"></p>
+                <button id="quizNextBtn" type="button" class="btn-primary">Question suivante →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Écran de fin de quiz -->
+          <div id="quizEndView" style="display: none; text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+            <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Quiz terminé !</h3>
+            <p id="quizFinalText" style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1.5rem;"></p>
+            <button id="quizRestartBtn" type="button" class="btn-primary">Recommencer le quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT : LOGIQUE INTERACTIVE, BIOMÉCANIQUE & QUIZ
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. GESTION DU THÈME (DARK PAR DÉFAUT / LIGHT)
+         ---------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      themeToggle.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeIcon.textContent = isDark ? '🌙' : '☀️';
+        themeLabel.textContent = isDark ? 'Mode sombre' : 'Mode clair';
+      });
+
+      /* ----------------------------------------------------------------------
+         2. NAVIGATION PAR ONGLETS
+         ---------------------------------------------------------------------- */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          tabButtons.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === 'tab-' + target);
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. ONGLET 1 : CLASSIFICATION DE PAUWELS (1935)
+         ---------------------------------------------------------------------- */
+      const pauwelsSlider = document.getElementById('pauwelsSlider');
+      const pauwelsSliderVal = document.getElementById('pauwelsSliderVal');
+      const pauwelsAngleBadge = document.getElementById('pauwelsAngleBadge');
+      const pauwelsTypeBadge = document.getElementById('pauwelsTypeBadge');
+      const pauwelsSummary = document.getElementById('pauwelsSummary');
+      const compPercent = document.getElementById('compPercent');
+      const shearPercent = document.getElementById('shearPercent');
+      const compBar = document.getElementById('compBar');
+      const shearBar = document.getElementById('shearBar');
+
+      const pauwelsFractureLine = document.getElementById('pauwelsFractureLine');
+      const pauwelsFractureShadow = document.getElementById('pauwelsFractureShadow');
+      const pauwelsArc = document.getElementById('pauwelsArc');
+      const pauwelsAngleText = document.getElementById('pauwelsAngleText');
+      const vecCompression = document.getElementById('vecCompression');
+      const lblCompression = document.getElementById('lblCompression');
+      const vecShear = document.getElementById('vecShear');
+      const lblShear = document.getElementById('lblShear');
+
+      const presetButtons = document.querySelectorAll('[data-pauwels-preset]');
+      const pRows = [
+        document.getElementById('pRow1'),
+        document.getElementById('pRow2'),
+        document.getElementById('pRow3')
+      ];
+
+      function updatePauwels(deg) {
+        const angle = Number(deg);
+        const rad = (angle * Math.PI) / 180;
+
+        // Centre du trait de fracture sur le col fémoral
+        const cx = 202;
+        const cy = 168;
+        const halfLen = 54;
+
+        // Coordonnées du trait (pente de bas-gauche vers haut-droite)
+        const dx = Math.cos(rad) * halfLen;
+        const dy = Math.sin(rad) * halfLen;
+        const x1 = cx - dx;
+        const y1 = cy + dy;
+        const x2 = cx + dx;
+        const y2 = cy - dy;
+
+        pauwelsFractureLine.setAttribute('x1', x1.toFixed(1));
+        pauwelsFractureLine.setAttribute('y1', y1.toFixed(1));
+        pauwelsFractureLine.setAttribute('x2', x2.toFixed(1));
+        pauwelsFractureLine.setAttribute('y2', y2.toFixed(1));
+
+        pauwelsFractureShadow.setAttribute('x1', x1.toFixed(1));
+        pauwelsFractureShadow.setAttribute('y1', y1.toFixed(1));
+        pauwelsFractureShadow.setAttribute('x2', x2.toFixed(1));
+        pauwelsFractureShadow.setAttribute('y2', y2.toFixed(1));
+
+        // Arc d'angle entre l'horizontale (droite) et le trait (haut-droite)
+        const arcR = 46;
+        const arcX = cx + Math.cos(rad) * arcR;
+        const arcY = cy - Math.sin(rad) * arcR;
+        const arcPath = `M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${arcX.toFixed(1)} ${arcY.toFixed(1)} Z`;
+        pauwelsArc.setAttribute('d', arcPath);
+
+        const midRad = rad / 2;
+        pauwelsAngleText.setAttribute('x', (cx + Math.cos(midRad) * (arcR + 18)).toFixed(1));
+        pauwelsAngleText.setAttribute('y', (cy - Math.sin(midRad) * (arcR + 14) + 4).toFixed(1));
+        pauwelsAngleText.textContent = angle + '°';
+
+        // Calcul trigonométrique des forces (charge verticale P = 1)
+        // Compression = cos(θ), Cisaillement = sin(θ)
+        const compRatio = Math.cos(rad);
+        const shearRatio = Math.sin(rad);
+        const maxVecLen = 88;
+
+        // Vecteur Compression : perpendiculaire au trait vers bas-droite (+sin θ, +cos θ)
+        const cLen = Math.max(16, compRatio * maxVecLen);
+        const cxEnd = cx + Math.sin(rad) * cLen;
+        const cyEnd = cy + Math.cos(rad) * cLen;
+        vecCompression.setAttribute('x2', cxEnd.toFixed(1));
+        vecCompression.setAttribute('y2', cyEnd.toFixed(1));
+        lblCompression.setAttribute('x', (cxEnd + 6).toFixed(1));
+        lblCompression.setAttribute('y', (cyEnd + 14).toFixed(1));
+
+        // Vecteur Cisaillement : parallèle au trait vers bas-gauche (-cos θ, +sin θ)
+        const sLen = Math.max(14, shearRatio * maxVecLen);
+        const sxEnd = cx - Math.cos(rad) * sLen;
+        const syEnd = cy + Math.sin(rad) * sLen;
+        vecShear.setAttribute('x2', sxEnd.toFixed(1));
+        vecShear.setAttribute('y2', syEnd.toFixed(1));
+        lblShear.setAttribute('x', (sxEnd - 64).toFixed(1));
+        lblShear.setAttribute('y', (syEnd + 16).toFixed(1));
+
+        // Mise à jour des jauges
+        const compPct = Math.round(compRatio * 100);
+        const shearPct = Math.round(shearRatio * 100);
+        compPercent.textContent = compPct + '%';
+        shearPercent.textContent = shearPct + '%';
+        compBar.style.width = compPct + '%';
+        shearBar.style.width = shearPct + '%';
+
+        // Détermination du Type Pauwels
+        let typeIdx = 0;
+        let badgeClass = 'badge-emerald';
+        let activeBtnClass = 'active-emerald';
+        let strokeColor = '#10b981';
+        let typeLabel = 'Pauwels Type I';
+        let summaryText = "Trait proche de l'horizontale (≤ 30°) : les forces de compression prédominent largement et favorisent la consolidation.";
+
+        if (angle > 30 && angle <= 50) {
+          typeIdx = 1;
+          badgeClass = 'badge-amber';
+          activeBtnClass = 'active-amber';
+          strokeColor = '#f59e0b';
+          typeLabel = 'Pauwels Type II';
+          summaryText = "Obliquité intermédiaire (30° à 50°) : équilibre instable entre compression et cisaillement, risque modéré de déplacement secondaire.";
+        } else if (angle > 50) {
+          typeIdx = 2;
+          badgeClass = 'badge-rose';
+          activeBtnClass = 'active-rose';
+          strokeColor = '#f43f5e';
+          typeLabel = 'Pauwels Type III';
+          summaryText = "Trait proche de la verticale (> 50°) : les forces de cisaillement prédominent fortement, exposant à un risque élevé de pseudarthrose.";
+        }
+
+        pauwelsFractureLine.setAttribute('stroke', strokeColor);
+        pauwelsSliderVal.textContent = angle + '°';
+        pauwelsAngleBadge.textContent = 'Angle : ' + angle + '°';
+        pauwelsAngleBadge.className = 'status-badge ' + badgeClass;
+        pauwelsTypeBadge.textContent = typeLabel;
+        pauwelsTypeBadge.className = 'status-badge ' + badgeClass;
+        pauwelsSummary.textContent = summaryText;
+
+        pRows.forEach((row, idx) => row.classList.toggle('row-highlight', idx === typeIdx));
+        presetButtons.forEach((btn, idx) => {
+          btn.className = 'pill-btn' + (idx === typeIdx ? ' ' + activeBtnClass : '');
+        });
+      }
+
+      pauwelsSlider.addEventListener('input', (e) => updatePauwels(e.target.value));
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-pauwels-preset');
+          pauwelsSlider.value = val;
+          updatePauwels(val);
+        });
+      });
+
+      // Initialisation Pauwels
+      updatePauwels(25);
+
+      /* ----------------------------------------------------------------------
+         4. ONGLET 2 : CLASSIFICATION DE GARDEN (1961)
+         ---------------------------------------------------------------------- */
+      const gardenData = {
+        normal: {
+          title: 'Hanche Normale (Référence)',
+          badge: 'Référence',
+          badgeClass: 'badge-blue',
+          angleText: '~160° (Physiologique)',
+          proxTransform: 'translate(0px, 0px) rotate(0deg)',
+          distTransform: 'translate(0px, 0px) rotate(0deg)',
+          fractureOpacity: '0',
+          comminutionOpacity: '0',
+          foveaOpacity: '0.25',
+          foveaCallout: '0',
+          hingeColor: 'var(--hinge-intact)',
+          hingeDash: 'none',
+          hingeStatus: 'Intacte',
+          hingeStatusColor: 'var(--accent-emerald)',
+          ontfRisk: 'Nul (Référence)',
+          ontfColor: 'var(--accent-emerald)',
+          desc: "Les travées osseuses céphaliques et cervicales sont continues et forment un angle physiologique ouvert en dedans d'environ 160°.",
+          points: [
+            "Continuité parfaite des travées de compression.",
+            "Angle travées céphaliques / cervicales ≈ 160°.",
+            "Vascularisation céphalique totalement préservée."
+          ]
+        },
+        I: {
+          title: 'Garden Type I — Fracture engrenée en coxa valga',
+          badge: 'Type I (Valga)',
+          badgeClass: 'badge-emerald',
+          angleText: '> 160° (Coxa valga)',
+          proxTransform: 'translate(6px, 4px) rotate(18deg)',
+          distTransform: 'translate(0px, 0px) rotate(0deg)',
+          fractureOpacity: '0.75',
+          comminutionOpacity: '0',
+          foveaOpacity: '0.25',
+          foveaCallout: '0',
+          hingeColor: 'var(--hinge-intact)',
+          hingeDash: 'none',
+          hingeStatus: 'Intacte (engrenée)',
+          hingeStatusColor: 'var(--accent-emerald)',
+          ontfRisk: 'Faible',
+          ontfColor: 'var(--accent-emerald)',
+          desc: "Fracture incomplète ou engrenée en coxa valga : les travées céphaliques sont verticalisées et forment un angle > 160° avec les travées cervicales.",
+          points: [
+            "Travées céphaliques verticalisées (angle > 160°).",
+            "Fracture engrenée en coxa valga, relativement stable.",
+            "Risque d'ostéonécrose faible mais déplacement secondaire possible."
+          ]
+        },
+        II: {
+          title: 'Garden Type II — Fracture complète non déplacée',
+          badge: 'Type II (Non déplacée)',
+          badgeClass: 'badge-emerald',
+          angleText: '~160° (Brisées, alignées)',
+          proxTransform: 'translate(0px, 0px) rotate(0deg)',
+          distTransform: 'translate(0px, 0px) rotate(0deg)',
+          fractureOpacity: '1',
+          comminutionOpacity: '0',
+          foveaOpacity: '0.25',
+          foveaCallout: '0',
+          hingeColor: 'var(--hinge-intact)',
+          hingeDash: 'none',
+          hingeStatus: 'Intacte',
+          hingeStatusColor: 'var(--accent-emerald)',
+          ontfRisk: 'Faible à modéré',
+          ontfColor: 'var(--accent-amber)',
+          desc: "Fracture complète mais sans déplacement : les travées sont brisées au niveau du trait mais restent parfaitement alignées (angle conservé ~160°).",
+          points: [
+            "Trait de fracture complet sans aucun déplacement.",
+            "Travées céphaliques et cervicales brisées mais alignées.",
+            "Charnière synoviale intacte ; traitement conservateur par ostéosynthèse."
+          ]
+        },
+        III: {
+          title: 'Garden Type III — Fracture déplacée en coxa vara',
+          badge: 'Type III (Coxa vara)',
+          badgeClass: 'badge-amber',
+          angleText: '< 160° (Coxa vara)',
+          proxTransform: 'translate(-8px, 6px) rotate(-26deg)',
+          distTransform: 'translate(5px, -3px) rotate(4deg)',
+          fractureOpacity: '1',
+          comminutionOpacity: '1',
+          foveaOpacity: '0.35',
+          foveaCallout: '0',
+          hingeColor: 'var(--hinge-warn)',
+          hingeDash: 'none',
+          hingeStatus: 'Conservée (postéro-inf.)',
+          hingeStatusColor: 'var(--accent-amber)',
+          ontfRisk: 'Élevé',
+          ontfColor: 'var(--accent-rose)',
+          desc: "Fracture déplacée en coxa vara (angle < 160°). Les fragments restent solidaires grâce à la charnière synoviale postéro-inférieure.",
+          points: [
+            "Fragment proximal en abduction-rotation interne, distal en rotation externe.",
+            "Comminution postérieure fréquente, charnière postéro-inférieure intacte.",
+            "Risque élevé d'ostéonécrose de la tête fémorale (ONTF)."
+          ]
+        },
+        IV: {
+          title: 'Garden Type IV — Déplacement complet (« tête folle »)',
+          badge: 'Type IV (Tête folle)',
+          badgeClass: 'badge-rose',
+          angleText: '~160° (Décalées en dedans/bas)',
+          proxTransform: 'translate(-22px, 18px) rotate(-4deg)',
+          distTransform: 'translate(10px, -10px) rotate(6deg)',
+          fractureOpacity: '1',
+          comminutionOpacity: '0.7',
+          foveaOpacity: '1',
+          foveaCallout: '1',
+          hingeColor: 'var(--hinge-ruptured)',
+          hingeDash: '4 6',
+          hingeStatus: 'Totalement rompue',
+          hingeStatusColor: 'var(--accent-rose)',
+          ontfRisk: 'Très élevé (majeur)',
+          ontfColor: 'var(--accent-rose)',
+          desc: "La tête a rompu toutes ses attaches synoviales : les deux fragments sont totalement indépendants (« tête folle »). Les travées céphaliques retrouvent une orientation proche de la normale mais sont décalées en dedans et en bas.",
+          points: [
+            "Rupture complète de la charnière synoviale et des vaisseaux rétinaculaires.",
+            "Travées céphaliques parallèles à la normale mais décalées en dedans et en bas.",
+            "Fossette du ligament rond (fovea capitis) nettement visible à la radio."
+          ]
+        }
+      };
+
+      const gardenProximal = document.getElementById('gardenProximal');
+      const gardenDistal = document.getElementById('gardenDistal');
+      const gardenFractureLine = document.getElementById('gardenFractureLine');
+      const gardenComminution = document.getElementById('gardenComminution');
+      const gardenFovea = document.getElementById('gardenFovea');
+      const foveaCallout = document.getElementById('foveaCallout');
+      const hingePath = document.getElementById('hingePath');
+      const hingeDot = document.getElementById('hingeDot');
+      const gardenAngleLabel = document.getElementById('gardenAngleLabel');
+
+      const gardenTitle = document.getElementById('gardenTitle');
+      const gardenBadge = document.getElementById('gardenBadge');
+      const gardenDesc = document.getElementById('gardenDesc');
+      const gardenHingeStatus = document.getElementById('gardenHingeStatus');
+      const gardenOntfRisk = document.getElementById('gardenOntfRisk');
+      const gardenPoints = document.getElementById('gardenPoints');
+      const gardenBtns = document.querySelectorAll('#gardenSelector .pill-btn');
+
+      function updateGarden(stateKey) {
+        const d = gardenData[stateKey];
+        if (!d) return;
+
+        gardenProximal.style.transform = d.proxTransform;
+        gardenDistal.style.transform = d.distTransform;
+        gardenFractureLine.setAttribute('opacity', d.fractureOpacity);
+        gardenComminution.setAttribute('opacity', d.comminutionOpacity);
+        gardenFovea.setAttribute('opacity', d.foveaOpacity);
+        foveaCallout.setAttribute('opacity', d.foveaCallout);
+
+        hingePath.setAttribute('stroke', d.hingeColor);
+        hingePath.setAttribute('stroke-dasharray', d.hingeDash);
+        hingeDot.setAttribute('fill', d.hingeColor);
+        hingeDot.setAttribute('opacity', stateKey === 'IV' ? '0' : '1');
+
+        gardenAngleLabel.textContent = d.angleText;
+        gardenTitle.textContent = d.title;
+        gardenBadge.textContent = d.badge;
+        gardenBadge.className = 'status-badge ' + d.badgeClass;
+        gardenDesc.textContent = d.desc;
+
+        gardenHingeStatus.textContent = d.hingeStatus;
+        gardenHingeStatus.style.color = d.hingeStatusColor;
+        gardenOntfRisk.textContent = d.ontfRisk;
+        gardenOntfRisk.style.color = d.ontfColor;
+
+        gardenPoints.innerHTML = d.points.map((pt) => `<li>${pt}</li>`).join('');
+
+        gardenBtns.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-garden') === stateKey);
+        });
+      }
+
+      gardenBtns.forEach((btn) => {
+        btn.addEventListener('click', () => updateGarden(btn.getAttribute('data-garden')));
+      });
+
+      // Toggle Mode Radio (Négatoscope)
+      const radioToggle = document.getElementById('radioToggle');
+      const gardenStage = document.getElementById('gardenStage');
+
+      function toggleRadioMode() {
+        const checked = radioToggle.classList.toggle('checked');
+        radioToggle.setAttribute('aria-checked', checked ? 'true' : 'false');
+        gardenStage.classList.toggle('radio-mode', checked);
+      }
+
+      radioToggle.addEventListener('click', toggleRadioMode);
+      radioToggle.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleRadioMode();
+        }
+      });
+
+      // Initialisation Garden
+      updateGarden('normal');
+
+      /* ----------------------------------------------------------------------
+         5. ONGLET 3 : MINI-QUIZ VISUEL
+         ---------------------------------------------------------------------- */
+      const quizQuestions = [
+        {
+          kind: 'pauwels',
+          angle: 22,
+          answer: 'Type I',
+          options: ['Type I (≤ 30°)', 'Type II (30°–50°)', 'Type III (> 50°)', 'Garden I'],
+          correctIdx: 0,
+          explain: "Le trait est proche de l'horizontale (22°, ≤ 30°) : c'est un Pauwels Type I où les forces de compression prédominent."
+        },
+        {
+          kind: 'garden',
+          state: 'III',
+          radio: false,
+          options: ['Garden Type I', 'Garden Type II', 'Garden Type III', 'Garden Type IV'],
+          correctIdx: 2,
+          explain: "Déplacement en coxa vara (angle des travées < 160°) avec persistance de la charnière synoviale postéro-inférieure : Garden Type III."
+        },
+        {
+          kind: 'pauwels',
+          angle: 66,
+          options: ['Type I (≤ 30°)', 'Type II (30°–50°)', 'Type III (> 50°)', 'Garden IV'],
+          correctIdx: 2,
+          explain: "Trait très vertical (66°, > 50°) : les forces de cisaillement sont majeures, exposant à un haut risque de pseudarthrose (Pauwels Type III)."
+        },
+        {
+          kind: 'garden',
+          state: 'IV',
+          radio: true,
+          options: ['Garden Type I', 'Garden Type II', 'Garden Type III', 'Garden Type IV'],
+          correctIdx: 3,
+          explain: "Sur cette vue radio, les fragments sont totalement indépendants (« tête folle »), décalés en dedans et en bas, avec la fossette du ligament rond visible : Garden Type IV."
+        },
+        {
+          kind: 'garden',
+          state: 'I',
+          radio: false,
+          options: ['Garden Type I', 'Garden Type II', 'Garden Type III', 'Garden Type IV'],
+          correctIdx: 0,
+          explain: "Les travées céphaliques sont verticalisées (angle > 160°) dans une fracture engrenée en coxa valga : Garden Type I."
+        },
+        {
+          kind: 'pauwels',
+          angle: 42,
+          options: ['Type I (≤ 30°)', 'Type II (30°–50°)', 'Type III (> 50°)', 'Garden II'],
+          correctIdx: 1,
+          explain: "L'angle du trait est compris entre 30° et 50° (42°) : c'est un Pauwels Type II à risque intermédiaire."
+        },
+        {
+          kind: 'garden',
+          state: 'II',
+          radio: true,
+          options: ['Garden Type I', 'Garden Type II', 'Garden Type III', 'Garden Type IV'],
+          correctIdx: 1,
+          explain: "Fracture complète mais sans déplacement : les travées sont brisées mais restent parfaitement alignées (~160°) : Garden Type II."
+        }
+      ];
+
+      let currentQ = 0;
+      let score = 0;
+      let answered = false;
+
+      const quizSvgHost = document.getElementById('quizSvgHost');
+      const quizCategoryBadge = document.getElementById('quizCategoryBadge');
+      const quizQuestionText = document.getElementById('quizQuestionText');
+      const quizHintText = document.getElementById('quizHintText');
+      const quizOptions = document.getElementById('quizOptions');
+      const quizFeedback = document.getElementById('quizFeedback');
+      const quizFeedbackTitle = document.getElementById('quizFeedbackTitle');
+      const quizFeedbackText = document.getElementById('quizFeedbackText');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+      const quizCounter = document.getElementById('quizCounter');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const quizActiveView = document.getElementById('quizActiveView');
+      const quizEndView = document.getElementById('quizEndView');
+      const quizFinalText = document.getElementById('quizFinalText');
+      const quizRestartBtn = document.getElementById('quizRestartBtn');
+
+      function buildQuizPauwelsSvg(angle) {
+        const rad = (angle * Math.PI) / 180;
+        const cx = 202, cy = 168, halfLen = 54;
+        const dx = Math.cos(rad) * halfLen, dy = Math.sin(rad) * halfLen;
+        const compLen = Math.max(16, Math.cos(rad) * 85);
+        const shearLen = Math.max(14, Math.sin(rad) * 85);
+        const cxEnd = cx + Math.sin(rad) * compLen;
+        const cyEnd = cy + Math.cos(rad) * compLen;
+        const sxEnd = cx - Math.cos(rad) * shearLen;
+        const syEnd = cy + Math.sin(rad) * shearLen;
+        const arcR = 42;
+        const arcX = cx + Math.cos(rad) * arcR;
+        const arcY = cy - Math.sin(rad) * arcR;
+
+        return `
+          <svg viewBox="0 0 420 380">
+            <rect width="420" height="380" fill="url(#gridPattern)"/>
+            <path class="bone-outer"
+              d="M 145 78 C 112 78, 88 104, 90 136 C 92 162, 114 182, 142 184 C 155 185, 168 186, 178 196 C 192 210, 206 230, 212 252 C 202 258, 198 272, 208 282 C 216 290, 224 294, 228 312 L 234 375 L 298 375 L 296 270 C 296 244, 304 218, 310 198 C 316 176, 308 148, 290 138 C 274 128, 256 138, 246 154 C 236 168, 224 166, 212 154 C 200 142, 194 126, 192 114 C 188 92, 170 78, 145 78 Z"
+              fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+            <line x1="80" y1="168" x2="340" y2="168" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <path d="M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 0 ${arcX.toFixed(1)} ${arcY.toFixed(1)} Z" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="${(cx - dx).toFixed(1)}" y1="${(cy + dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(cy - dy).toFixed(1)}" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="${cx}" y1="${cy}" x2="${cxEnd.toFixed(1)}" y2="${cyEnd.toFixed(1)}" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrowEmerald)"/>
+            <line x1="${cx}" y1="${cy}" x2="${sxEnd.toFixed(1)}" y2="${syEnd.toFixed(1)}" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrowRose)"/>
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="2"/>
+          </svg>`;
+      }
+
+      function buildQuizGardenSvg(stateKey) {
+        const d = gardenData[stateKey];
+        return `
+          <svg viewBox="0 0 420 380">
+            <rect width="420" height="380" fill="url(#gridPatternG)"/>
+            <g style="transform-origin: 260px 260px; transform: ${d.distTransform};">
+              <path class="bone-outer"
+                d="M 192 156 C 208 166, 232 168, 246 154 C 256 138, 274 128, 290 138 C 308 148, 316 176, 310 198 C 304 218, 296 244, 296 270 L 298 375 L 234 375 L 228 312 C 224 294, 216 290, 208 282 C 198 272, 202 258, 212 252 C 206 230, 196 212, 184 198 Z"
+                fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+              <g class="trabeculae-lines" stroke="var(--trabeculae-stroke)" stroke-width="1.6" fill="none" opacity="0.75">
+                <path d="M 245 350 Q 242 260, 202 186"/>
+                <path d="M 255 350 Q 252 258, 210 180"/>
+                <path d="M 265 350 Q 262 254, 218 175"/>
+                <path d="M 275 350 Q 272 250, 226 170"/>
+              </g>
+              <line class="axis-line" x1="252" y1="315" x2="200" y2="178" stroke="var(--trabeculae-axis)" stroke-width="2.2" stroke-dasharray="5 4"/>
+            </g>
+            <g class="hinge-visual">
+              <path d="M 176 192 Q 190 206, 204 214" fill="none" stroke="${d.hingeColor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${d.hingeDash}"/>
+            </g>
+            <g style="transform-origin: 186px 195px; transform: ${d.proxTransform};">
+              <path class="bone-outer"
+                d="M 145 78 C 112 78, 88 104, 90 136 C 92 162, 114 182, 142 184 C 156 185, 170 187, 184 198 L 192 156 C 192 142, 194 126, 192 114 C 188 92, 170 78, 145 78 Z"
+                fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+              <path class="fovea-mark" d="M 92 126 C 102 128, 102 142, 92 144" fill="var(--svg-bg)" stroke="var(--bone-stroke)" stroke-width="2.2" opacity="${d.foveaOpacity}"/>
+              <g class="trabeculae-lines" stroke="var(--trabeculae-stroke)" stroke-width="1.6" fill="none" opacity="0.8">
+                <path d="M 185 178 Q 160 138, 128 90"/>
+                <path d="M 188 170 Q 168 132, 142 84"/>
+                <path d="M 190 162 Q 175 126, 156 85"/>
+              </g>
+              <line class="axis-line" x1="188" y1="176" x2="128" y2="84" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 4"/>
+            </g>
+            <line class="fracture-gap" x1="194" y1="152" x2="182" y2="202" stroke="#f43f5e" stroke-width="2.6" stroke-dasharray="4 3" opacity="${d.fractureOpacity}"/>
+          </svg>`;
+      }
+
+      function renderQuizQuestion() {
+        answered = false;
+        const q = quizQuestions[currentQ];
+
+        quizCounter.textContent = `Question ${currentQ + 1} / ${quizQuestions.length}`;
+        quizScoreBadge.textContent = `Score : ${score}`;
+        quizProgressFill.style.width = `${((currentQ + 1) / quizQuestions.length) * 100}%`;
+        quizFeedback.classList.remove('show');
+
+        if (q.kind === 'pauwels') {
+          quizSvgHost.classList.remove('radio-mode');
+          quizSvgHost.innerHTML = buildQuizPauwelsSvg(q.angle);
+          quizCategoryBadge.textContent = 'Pauwels (1935)';
+          quizQuestionText.textContent = 'Identifiez le type de Pauwels sur ce schéma :';
+          quizHintText.textContent = "Repérez l'obliquité du trait par rapport à l'horizontale et le rapport Compression / Cisaillement.";
+        } else {
+          quizSvgHost.classList.toggle('radio-mode', Boolean(q.radio));
+          quizSvgHost.innerHTML = buildQuizGardenSvg(q.state);
+          quizCategoryBadge.textContent = q.radio ? 'Garden (1961) — Vue Radio' : 'Garden (1961)';
+          quizQuestionText.textContent = 'Identifiez le type de Garden sur ce schéma :';
+          quizHintText.textContent = "Observez l'orientation des travées céphaliques, la charnière synoviale et le déplacement.";
+        }
+
+        quizOptions.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx, clickedBtn) {
+        if (answered) return;
+        answered = true;
+        const q = quizQuestions[currentQ];
+        const allBtns = quizOptions.querySelectorAll('.quiz-opt-btn');
+
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.correctIdx) b.classList.add('correct');
+        });
+
+        if (selectedIdx === q.correctIdx) {
+          score++;
+          quizScoreBadge.textContent = `Score : ${score}`;
+          quizFeedbackTitle.textContent = '✅ Bonne réponse !';
+          quizFeedbackTitle.style.color = 'var(--accent-emerald)';
+        } else {
+          clickedBtn.classList.add('wrong');
+          quizFeedbackTitle.textContent = '❌ Pas tout à fait...';
+          quizFeedbackTitle.style.color = 'var(--accent-rose)';
+        }
+
+        quizFeedbackText.textContent = q.explain;
+        quizNextBtn.textContent = currentQ === quizQuestions.length - 1 ? 'Voir le résultat →' : 'Question suivante →';
+        quizFeedback.classList.add('show');
+      }
+
+      quizNextBtn.addEventListener('click', () => {
+        if (currentQ < quizQuestions.length - 1) {
+          currentQ++;
+          renderQuizQuestion();
+        } else {
+          quizActiveView.style.display = 'none';
+          quizEndView.style.display = 'block';
+          const pct = Math.round((score / quizQuestions.length) * 100);
+          quizFinalText.textContent = `Vous avez obtenu ${score} / ${quizQuestions.length} (${pct}%).`;
+        }
+      });
+
+      quizRestartBtn.addEventListener('click', () => {
+        currentQ = 0;
+        score = 0;
+        quizEndView.style.display = 'none';
+        quizActiveView.style.display = 'grid';
+        renderQuizQuestion();
+      });
+
+      // Initialisation Quiz
+      renderQuizQuestion();
+    })();
+  </script>
+</body>
+</html>

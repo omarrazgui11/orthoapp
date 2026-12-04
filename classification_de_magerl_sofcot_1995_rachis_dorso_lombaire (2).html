@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classification de Magerl (SOFCOT 1995) — Rachis Dorso-Lombaire</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 9999px;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+      margin-top: -7px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    .svg-label {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+            Orthopédie — DCEM1
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+            Symposium SOFCOT 1995
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold text-slate-900 mt-1">
+          Classification de Magerl — Rachis Dorso-Lombaire
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-algo" onclick="toggleAlgoPanel()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-semibold transition-colors shadow-sm">
+          <span>🧭 Algorithme diagnostique (C → B → A)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+
+    <!-- Panneau dépliable : Algorithme diagnostique (C -> B -> A) -->
+    <section id="algo-panel" class="hidden bg-white rounded-2xl border-2 border-amber-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3 bg-amber-50/80 border-b border-amber-200 flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold text-amber-950">
+          Raisonnement diagnostique à la lecture de l'imagerie (gravité décroissante : C → B → A)
+        </h2>
+        <button onclick="toggleAlgoPanel()" class="text-amber-800 hover:text-amber-950 text-xs font-bold px-2 py-1 rounded-lg hover:bg-amber-100">
+          Fermer ✕
+        </button>
+      </div>
+      <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Étapes C -> B -> A -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Existe-t-il des signes de rotation ? → <span class="underline">OUI = Type C</span></div>
+              <p class="text-xs text-rose-800 mt-0.5">Solution de continuité circonférentielle (C1 = A + rotation, C2 = B + rotation, C3 = cisaillement rotatoire pur).</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+            <div>
+              <div class="text-sm font-bold text-amber-950">Sinon, existe-t-il des signes de distraction ? → <span class="underline">OUI = Type B</span></div>
+              <p class="text-xs text-amber-800 mt-0.5">Préciser le siège : postérieure ligamentaire (B1), postérieure osseuse (B2) ou antérieure (B3).</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+            <div>
+              <div class="text-sm font-bold text-sky-950">Sinon → <span class="underline">Type A (diagnostic d'élimination)</span></div>
+              <p class="text-xs text-sky-800 mt-0.5">Préciser la lésion du corps vertébral : tassement (A1), séparation (A2) ou éclatement / burst (A3).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 signes radiologiques de rotation -->
+        <div class="lg:col-span-5 bg-slate-50 rounded-xl border border-slate-200 p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-2.5">
+            Les 5 signes radiologiques de rotation (Type C)
+          </h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span><strong>Décalage rotatoire</strong> des apophyses épineuses.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span><strong>Fracture unilatérale</strong> d'une articulaire / <strong>luxation articulaire controlatérale</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span><strong>Fracture étagée</strong> des apophyses transverses.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span><strong>Fracture-luxation costale</strong> étagée.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-rose-600 font-bold">•</span>
+              <span><strong>Fracture asymétrique</strong> du corps vertébral.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Niveau 1 : 3 Types (A, B, C) -->
+    <section aria-label="Types de Magerl" class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button id="type-A" onclick="selectType('A')"
+          class="type-btn text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Type A</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/10">Élimination</span>
+          </div>
+          <div class="text-base font-bold mt-0.5">Compression pure</div>
+          <div class="text-xs opacity-85 mt-0.5">Tassement · Séparation · Éclatement</div>
+        </button>
+
+        <button id="type-B" onclick="selectType('B')"
+          class="type-btn text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Type B</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/10">Gravité ++</span>
+          </div>
+          <div class="text-base font-bold mt-0.5">Distraction</div>
+          <div class="text-xs opacity-85 mt-0.5">Post. ligamentaire · Post. osseuse · Antérieure</div>
+        </button>
+
+        <button id="type-C" onclick="selectType('C')"
+          class="type-btn text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-80">Type C</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-black/10">Gravité +++</span>
+          </div>
+          <div class="text-base font-bold mt-0.5">Rotation (circonférentielle)</div>
+          <div class="text-xs opacity-85 mt-0.5">A + rotation · B + rotation · Cisaillement pur</div>
+        </button>
+      </div>
+
+      <!-- Navigation Niveau 2 : Sous-groupes dynamiques -->
+      <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2">Sous-groupes :</span>
+        <div id="subgroups-container" class="flex flex-wrap gap-2 flex-1"></div>
+        <!-- Sous-options A3 (A31 / A32 / A33) -->
+        <div id="a3-suboptions" class="hidden flex items-center gap-1.5 pl-2 border-l border-slate-200">
+          <span class="text-[11px] font-bold text-slate-500">Burst :</span>
+          <button onclick="selectA3Variant('A31')" id="var-A31" class="a3-var-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors">A31 Incomplète</button>
+          <button onclick="selectA3Variant('A32')" id="var-A32" class="a3-var-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors">A32 + Refend sagittal</button>
+          <button onclick="selectA3Variant('A33')" id="var-A33" class="a3-var-btn px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors">A33 Complète</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grille principale : Double vue anatomique (8 col) + Fiche synthèse (4 col) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Colonne Gauche : Double Vue SVG + Contrôles -->
+      <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Barre titre du schéma -->
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="dot-status" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h2 id="diagram-heading" class="text-sm sm:text-base font-bold text-slate-900">
+              C3 — Cisaillement rotatoire pur
+            </h2>
+          </div>
+          <!-- Sélecteur Vue de Face / Vue Axiale pour le 2e panneau -->
+          <div class="inline-flex rounded-lg bg-slate-200/80 p-0.5 text-xs font-semibold">
+            <button id="view-btn-face" onclick="setSecondView('face')" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all">
+              Vue de face
+            </button>
+            <button id="view-btn-axial" onclick="setSecondView('axial')" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all">
+              Vue axiale (coupe)
+            </button>
+          </div>
+        </div>
+
+        <!-- Double SVG côte à côte -->
+        <div class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 bg-white">
+
+          <!-- PANNEAU 1 : VUE DE PROFIL (COUPE SAGITTALE, 3 VERTÈBRES) -->
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <div class="flex items-center justify-between px-1.5 pb-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Vue de profil (sagittale)</span>
+              <span class="text-[10px] font-semibold text-slate-400">Avant ← | → Arrière</span>
+            </div>
+            <svg id="svg-profile" viewBox="0 0 360 360" class="w-full h-auto" role="img" aria-label="Vue de profil du rachis dorso-lombaire">
+              <defs>
+                <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                </marker>
+                <linearGradient id="bone-g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#e2e8f0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Canal rachidien -->
+              <rect x="206" y="28" width="38" height="304" rx="6" fill="#fef3c7" fill-opacity="0.55" stroke="#fde68a" stroke-width="1" />
+              <!-- Moelle épinière -->
+              <path id="p-cord" d="M 225 32 L 225 328" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" opacity="0.85" />
+              <path id="p-cord-core" d="M 225 32 L 225 328" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" />
+              <circle id="p-cord-hit" cx="225" cy="180" r="12" fill="#ef4444" opacity="0" />
+
+              <!-- VERTÈBRE INFÉRIEURE (V3) -->
+              <g id="p-v3">
+                <rect x="108" y="242" width="88" height="66" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" />
+                <path d="M 196 252 L 248 252 L 260 260 L 310 288 L 303 298 L 252 274 L 246 274 L 246 266 L 196 266 Z" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+                <text x="152" y="279" text-anchor="middle" class="svg-label fill-slate-400 text-[10px] font-bold">V3</text>
+              </g>
+
+              <!-- DISQUE 2-3 -->
+              <rect id="p-disc2" x="110" y="218" width="84" height="22" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+
+              <!-- VERTÈBRE CENTRALE (V2 - Cible principale) -->
+              <g id="p-v2-group">
+                <path id="p-v2-body" d="M 108 150 L 196 150 L 196 216 L 108 216 Z" fill="url(#bone-g)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <path id="p-v2-arch" d="M 196 160 L 248 160 L 260 168 L 310 196 L 303 206 L 252 182 L 246 182 L 246 174 L 196 174 Z" fill="url(#bone-g)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Traits de fracture dynamiques sur V2 -->
+                <path id="p-fx-a2" d="M 152 150 L 148 184 L 154 216" fill="none" stroke="#e11d48" stroke-width="2.5" opacity="0" />
+                <g id="p-fx-a3" opacity="0">
+                  <path d="M 145 150 L 138 182 L 152 216 M 138 182 L 114 195 M 152 172 L 185 164" fill="none" stroke="#e11d48" stroke-width="2" />
+                  <path id="p-burst-frag" d="M 178 152 L 196 152 L 196 190 L 180 180 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2" />
+                </g>
+                <path id="p-fx-b2-arch" d="M 244 171 L 296 186" fill="none" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="4 2" opacity="0" />
+                <text x="152" y="187" text-anchor="middle" class="svg-label fill-slate-500 text-[10px] font-bold">V2</text>
+              </g>
+
+              <!-- DISQUE 1-2 -->
+              <path id="p-disc1" d="M 110 126 L 194 126 L 194 148 L 110 148 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+              <path id="p-disc1-tear" d="M 112 137 L 145 133 L 170 141 L 192 136" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3 2" opacity="0" />
+
+              <!-- VERTÈBRE SUPÉRIEURE (V1 - Mobile) -->
+              <g id="p-v1-group">
+                <rect x="108" y="58" width="88" height="66" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" />
+                <path d="M 196 68 L 248 68 L 260 76 L 310 104 L 303 114 L 252 90 L 246 90 L 246 82 L 196 82 Z" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" stroke-linejoin="round" />
+                <text x="152" y="95" text-anchor="middle" class="svg-label fill-slate-400 text-[10px] font-bold">V1</text>
+              </g>
+
+              <!-- LIGAMENTS -->
+              <!-- LVCA -->
+              <path id="p-lvca" d="M 101 52 L 101 314" fill="none" stroke="#0d9488" stroke-width="4.5" stroke-linecap="round" />
+              <g id="p-lvca-x" opacity="0">
+                <line x1="94" y1="132" x2="108" y2="144" stroke="#e11d48" stroke-width="2.8" />
+                <line x1="108" y1="132" x2="94" y2="144" stroke="#e11d48" stroke-width="2.8" />
+              </g>
+              <!-- LVCP -->
+              <path id="p-lvcp" d="M 201 52 L 201 314" fill="none" stroke="#6366f1" stroke-width="3.8" stroke-linecap="round" />
+              <g id="p-lvcp-x" opacity="0">
+                <line x1="195" y1="132" x2="207" y2="144" stroke="#e11d48" stroke-width="2.5" />
+                <line x1="207" y1="132" x2="195" y2="144" stroke="#e11d48" stroke-width="2.5" />
+              </g>
+              <!-- Complexe ligamentaire postérieur -->
+              <line id="p-lig-post1" x1="286" y1="104" x2="286" y2="192" stroke="#8b5cf6" stroke-width="4" stroke-dasharray="5 3" stroke-linecap="round" />
+              <line id="p-lig-post2" x1="308" y1="109" x2="308" y2="200" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" />
+              <path id="p-post-x" d="M 276 148 L 318 154" stroke="#e11d48" stroke-width="3" stroke-linecap="round" opacity="0" />
+
+              <!-- FLÈCHES DE FORCE (Profil) -->
+              <g id="p-force-A" opacity="0">
+                <line x1="152" y1="18" x2="152" y2="50" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+              </g>
+              <g id="p-force-Bpost" opacity="0">
+                <line x1="298" y1="134" x2="298" y2="108" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)" />
+                <line x1="298" y1="164" x2="298" y2="190" stroke="#d97706" stroke-width="3" marker-end="url(#arr-amber)" />
+              </g>
+              <g id="p-force-Bant" opacity="0">
+                <line x1="78" y1="126" x2="78" y2="100" stroke="#e11d48" stroke-width="3" marker-end="url(#arr-red)" />
+                <line x1="78" y1="148" x2="78" y2="174" stroke="#e11d48" stroke-width="3" marker-end="url(#arr-red)" />
+              </g>
+              <g id="p-force-C3" opacity="0">
+                <line x1="335" y1="90" x2="275" y2="90" stroke="#e11d48" stroke-width="3.5" marker-end="url(#arr-red)" />
+                <text x="305" y="79" text-anchor="middle" class="svg-label fill-rose-600 text-[9px] font-bold">Cisaillement</text>
+              </g>
+
+              <!-- Légendes courtes -->
+              <text x="95" y="45" text-anchor="end" class="svg-label fill-teal-700 text-[9px] font-bold">LVCA</text>
+              <text x="201" y="45" text-anchor="middle" class="svg-label fill-indigo-700 text-[9px] font-bold">LVCP</text>
+              <text x="225" y="346" text-anchor="middle" class="svg-label fill-amber-700 text-[9px] font-bold">Moelle</text>
+              <text x="302" y="316" text-anchor="middle" class="svg-label fill-violet-700 text-[9px] font-bold">Lig. post.</text>
+            </svg>
+          </div>
+
+          <!-- PANNEAU 2 : VUE DE FACE OU VUE AXIALE -->
+          <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-2">
+            <div class="flex items-center justify-between px-1.5 pb-1">
+              <span id="second-view-label" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Vue de face (coronale)</span>
+              <span id="second-view-hint" class="text-[10px] font-semibold text-slate-400">Asymétrie & rotation</span>
+            </div>
+
+            <!-- SVG VUE DE FACE -->
+            <svg id="svg-face" viewBox="0 0 360 360" class="w-full h-auto" role="img" aria-label="Vue de face du rachis dorso-lombaire">
+              <!-- Axe médian de référence -->
+              <line x1="180" y1="24" x2="180" y2="338" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+              <text x="180" y="18" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-semibold">Axe médian (épineuses)</text>
+
+              <!-- V3 (Base fixe) -->
+              <g id="f-v3">
+                <rect x="130" y="242" width="100" height="62" rx="6" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" />
+                <!-- Apophyses transverses V3 -->
+                <rect x="86" y="258" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="1.8" />
+                <rect x="230" y="258" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="1.8" />
+                <!-- Épineuse V3 -->
+                <ellipse cx="180" cy="276" rx="7" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" />
+              </g>
+
+              <!-- Disque 2-3 -->
+              <rect x="134" y="218" width="92" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+
+              <!-- V2 (Vertèbre centrale) -->
+              <g id="f-v2-group">
+                <rect id="f-v2-body" x="130" y="152" width="100" height="62" rx="6" fill="url(#bone-g)" stroke="#475569" stroke-width="2.2" />
+                <!-- Apophyses transverses V2 -->
+                <rect x="86" y="168" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#475569" stroke-width="1.8" />
+                <rect id="f-v2-trans-r" x="230" y="168" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#475569" stroke-width="1.8" />
+                <!-- Trait fracture transverse droite (signe de rotation) -->
+                <line id="f-fx-trans2" x1="244" y1="165" x2="248" y2="185" stroke="#e11d48" stroke-width="2.8" opacity="0" />
+                <!-- Trait séparation verticale / diabolo (A2) -->
+                <path id="f-fx-diabolo" d="M 180 152 L 180 214" stroke="#e11d48" stroke-width="3" opacity="0" />
+                <!-- Épineuse V2 -->
+                <ellipse id="f-spinous-v2" cx="180" cy="186" rx="7" ry="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" />
+              </g>
+
+              <!-- Disque 1-2 -->
+              <rect id="f-disc1" x="134" y="128" width="92" height="20" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+
+              <!-- V1 (Vertèbre supérieure mobile) -->
+              <g id="f-v1-group">
+                <rect x="130" y="62" width="100" height="62" rx="6" fill="url(#bone-g)" stroke="#64748b" stroke-width="2" />
+                <!-- Apophyses transverses V1 -->
+                <rect x="86" y="78" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="1.8" />
+                <rect x="230" y="78" width="44" height="14" rx="5" fill="url(#bone-g)" stroke="#64748b" stroke-width="1.8" />
+                <!-- Trait fracture transverse étagée V1 -->
+                <line id="f-fx-trans1" x1="244" y1="75" x2="248" y2="95" stroke="#e11d48" stroke-width="2.8" opacity="0" />
+                <!-- Épineuse V1 (se décale en rotation !) -->
+                <ellipse id="f-spinous-v1" cx="180" cy="96" rx="7" ry="14" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+              </g>
+
+              <!-- Flèche de torsion / rotation (Vue de face) -->
+              <g id="f-force-rot" opacity="0">
+                <path d="M 110 46 Q 180 24 250 46" fill="none" stroke="#e11d48" stroke-width="3.2" marker-end="url(#arr-red)" />
+                <text x="180" y="38" text-anchor="middle" class="svg-label fill-rose-600 text-[10px] font-bold">Rotation + Cisaillement</text>
+              </g>
+
+              <!-- Annotation dynamique de face -->
+              <g id="f-rot-badge" opacity="0">
+                <rect x="218" y="102" width="132" height="22" rx="5" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1" />
+                <text x="284" y="116" text-anchor="middle" class="svg-label fill-rose-800 text-[9px] font-bold">Décalage des épineuses</text>
+              </g>
+            </svg>
+
+            <!-- SVG VUE AXIALE (COUPE TRANSVERSALE) -->
+            <svg id="svg-axial" viewBox="0 0 360 360" class="w-full h-auto hidden" role="img" aria-label="Vue axiale d'une vertèbre dorso-lombaire">
+              <text x="180" y="20" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-semibold">AVANT (Corps vertébral)</text>
+              <text x="180" y="348" text-anchor="middle" class="svg-label fill-slate-400 text-[9px] font-semibold">ARRIÈRE (Apophyse épineuse)</text>
+
+              <!-- Vertèbre sous-jacente (ombre de référence fixe) -->
+              <g opacity="0.28">
+                <ellipse cx="180" cy="135" rx="68" ry="50" fill="#94a3b8" stroke="#475569" stroke-width="2" />
+                <path d="M 132 162 L 122 215 L 180 285 L 238 215 L 228 162" fill="none" stroke="#475569" stroke-width="14" stroke-linejoin="round" />
+              </g>
+
+              <!-- Moelle épinière au centre du canal -->
+              <circle cx="180" cy="212" r="24" fill="#fef3c7" stroke="#fde68a" stroke-width="2" />
+              <circle id="ax-cord" cx="180" cy="212" r="15" fill="#f59e0b" />
+
+              <!-- Vertèbre mobile / fracturée -->
+              <g id="ax-v-group">
+                <!-- Arc postérieur + transverses + épineuse -->
+                <path d="M 132 162 L 118 202 L 72 206 L 72 220 L 126 222 L 172 272 L 172 315 L 188 315 L 188 272 L 234 222 L 288 220 L 288 206 L 242 202 L 228 162 Z"
+                  fill="url(#bone-g)" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" />
+                <!-- Corps vertébral -->
+                <ellipse id="ax-body" cx="180" cy="135" rx="68" ry="50" fill="url(#bone-g)" stroke="#475569" stroke-width="2.4" />
+                <!-- Refend sagittal (A2 / A32) -->
+                <line id="ax-fx-sag" x1="180" y1="85" x2="180" y2="185" stroke="#e11d48" stroke-width="3" opacity="0" />
+                <!-- Éclatement comminutif + recul mur postérieur (A3) -->
+                <g id="ax-fx-burst" opacity="0">
+                  <path d="M 145 100 L 180 140 L 215 100 M 130 145 L 180 140 L 230 145" fill="none" stroke="#e11d48" stroke-width="2.2" />
+                  <path id="ax-post-frag" d="M 156 172 L 204 172 L 198 190 L 162 190 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2.2" />
+                </g>
+                <!-- Fracture unilatérale articulaire (Type C) -->
+                <line id="ax-fx-unilat" x1="226" y1="196" x2="246" y2="220" stroke="#e11d48" stroke-width="3.2" opacity="0" />
+              </g>
+
+              <!-- Flèche de rotation axiale -->
+              <path id="ax-rot-arrow" d="M 92 105 A 100 100 0 0 1 268 105" fill="none" stroke="#e11d48" stroke-width="3.2" marker-end="url(#arr-red)" opacity="0" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Légende visuelle des couleurs -->
+        <div class="px-5 py-2.5 bg-slate-50/70 border-t border-slate-100 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-slate-600">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-200 border border-slate-500"></span> Os</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-200 border border-sky-600"></span> Disque</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Moelle épinière</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-teal-600"></span> LVCA</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-indigo-500"></span> LVCP</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-violet-600"></span> Lig. postérieurs</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-1 rounded bg-rose-600"></span> Fracture / Rupture</span>
+        </div>
+
+        <!-- Contrôles : Curseur Intensité + Animer + Réinitialiser -->
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="trauma-slider" class="text-sm font-semibold text-slate-700">
+              Intensité du traumatisme
+            </label>
+            <span id="trauma-value" class="text-sm font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">
+              75 %
+            </span>
+          </div>
+          <input id="trauma-slider" type="range" min="0" max="100" value="75" class="w-full" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <div class="flex items-center gap-2">
+              <button onclick="toggleAnim()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                <span id="anim-btn-text">▶ Animer</span>
+              </button>
+              <button onclick="resetIntensity()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-semibold transition-colors">
+                ↺ Réinitialiser
+              </button>
+            </div>
+            <span id="live-status" class="text-xs font-semibold text-rose-700"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colonne Droite : Fiche de synthèse dynamique -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- Badges Instabilité & Risque neurologique -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-[11px] font-semibold text-slate-500">Instabilité</div>
+            <div id="badge-instab" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold"></div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="text-[11px] font-semibold text-slate-500">Risque neurologique</div>
+            <div id="badge-neuro" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold"></div>
+          </div>
+        </div>
+
+        <!-- Fiche détaillée du sous-groupe -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <div id="info-type-tag" class="text-xs font-bold uppercase tracking-wider text-rose-600">Type C — Rotation</div>
+            <h3 id="info-title" class="text-lg font-bold text-slate-900 mt-0.5">C3 : Cisaillement rotatoire pur</h3>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Mécanisme & image mentale</div>
+              <p id="info-mecanisme" class="text-slate-700 mt-1 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Structures lésées (Colonnes de Denis)</div>
+              <p id="info-structures" class="text-slate-700 mt-1 leading-relaxed"></p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100">
+              <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Signes clés à l'imagerie</div>
+              <p id="info-imagerie" class="text-sky-950 mt-1 leading-relaxed text-xs sm:text-sm"></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // ==================== DONNÉES DE LA CLASSIFICATION DE MAGERL ====================
+    const SUBGROUPS = {
+      A: [
+        { id: 'A1', short: 'A1 · Tassement' },
+        { id: 'A2', short: 'A2 · Séparation (diabolo)' },
+        { id: 'A3', short: 'A3 · Éclatement (burst)' }
+      ],
+      B: [
+        { id: 'B1', short: 'B1 · Dist. post. ligamentaire' },
+        { id: 'B2', short: 'B2 · Dist. post. osseuse' },
+        { id: 'B3', short: 'B3 · Dist. antérieure' }
+      ],
+      C: [
+        { id: 'C1', short: 'C1 · A + rotation' },
+        { id: 'C2', short: 'C2 · B + rotation' },
+        { id: 'C3', short: 'C3 · Cisaillement rotatoire pur' }
+      ]
+    };
+
+    const DETAILS = {
+      A1: {
+        typeTag: "Type A — Compression pure",
+        title: "A1 : Fracture-tassement (cunéiforme)",
+        mecanisme: "Compression axiale modérée qui écrase la partie antérieure du corps vertébral comme une cale de bois (tassement cunéiforme).",
+        structures: "Colonne antérieure uniquement. Le mur postérieur (colonne moyenne) et le complexe ligamentaire postérieur restent intacts.",
+        imagerie: "Diminution isolée de la hauteur du mur antérieur (HMA). Mur postérieur (HMP) respecté, pas de recul intra-canalaire.",
+        instab: { text: "Stable / Modérée", color: "emerald" },
+        neuro: { text: "Faible / Nul", color: "emerald" },
+        live: "Tassement cunéiforme antérieur — mur postérieur intact"
+      },
+      A2: {
+        typeTag: "Type A — Compression pure",
+        title: "A2 : Fracture-séparation (sagittale, frontale ou en diabolo)",
+        mecanisme: "Compression verticale qui fend le corps vertébral en deux fragments séparés, le disque pouvant s'incarcérer dans le foyer (forme en « diabolo »).",
+        structures: "Corps vertébral fendu sur toute sa hauteur (colonne antérieure ± moyenne). Ligaments postérieurs intacts.",
+        imagerie: "Trait vertical sagittal ou frontal séparant le corps en deux. Piège classique : la fracture en « diabolo » est la principale cause de pseudarthrose (rare ailleurs).",
+        instab: { text: "Provisoire (osseuse)", color: "amber" },
+        neuro: { text: "Modéré", color: "amber" },
+        live: "Séparation du corps vertébral (risque de pseudarthrose en diabolo)"
+      },
+      A31: {
+        typeTag: "Type A — Compression pure (Burst)",
+        title: "A31 : Fracture-éclatement incomplète",
+        mecanisme: "Compression axiale violente : le nucléus fait éclater la moitié supérieure (ou inférieure) du corps vertébral.",
+        structures: "Colonnes antérieure et moyenne (atteinte du mur postérieur). L'autre moitié du corps reste intacte.",
+        imagerie: "Comminution d'un plateau avec recul d'un fragment du mur postérieur dans le canal rachidien (bien visible en vue axiale).",
+        instab: { text: "Élevée (osseuse)", color: "amber" },
+        neuro: { text: "Élevé (recul mur post.)", color: "rose" },
+        live: "Éclatement incomplet + recul du mur postérieur dans le canal"
+      },
+      A32: {
+        typeTag: "Type A — Compression pure (Burst)",
+        title: "A32 : Éclatement incomplet avec refend sagittal",
+        mecanisme: "Éclatement d'un plateau associé à un trait de refend sagittal qui fend le reste du corps vertébral.",
+        structures: "Colonnes antérieure et moyenne largement atteintes, avec fragment postérieur rétropulsé.",
+        imagerie: "Associe comminution, recul du mur postérieur et trait sagittal net sur la coupe axiale.",
+        instab: { text: "Élevée", color: "rose" },
+        neuro: { text: "Élevé", color: "rose" },
+        live: "Burst incomplet + refend sagittal + compression médullaire"
+      },
+      A33: {
+        typeTag: "Type A — Compression pure (Burst)",
+        title: "A33 : Fracture-éclatement complète",
+        mecanisme: "Écrasement axial majeur : tout le corps vertébral explose en multiples fragments périphériques.",
+        structures: "Atteinte complète des colonnes antérieure et moyenne, souvent associée à une fracture verticale de l'arc postérieur (3 colonnes).",
+        imagerie: "Diminution nette de HMA et HMP, comminution totale du corps et recul important du mur postérieur menaçant la moelle.",
+        instab: { text: "Majeure (osseuse)", color: "rose" },
+        neuro: { text: "Très élevé", color: "rose" },
+        live: "Éclatement complet des 2 plateaux + menace médullaire directe"
+      },
+      B1: {
+        typeTag: "Type B — Distraction",
+        title: "B1 : Distraction postérieure à prédominance ligamentaire",
+        mecanisme: "Flexion-distraction ouvrant l'arrière de la colonne : les ligaments postérieurs se déchirent comme un élastique trop tendu.",
+        structures: "Rupture du complexe ligamentaire postérieur (sus- et interépineux, capsules, ligament jaune) et du disque/LVCP. Instabilité disco-ligamentaire durable.",
+        imagerie: "Écart interépineux anormal, cyphose locale, subluxation des facettes articulaires sans gros trait osseux postérieur.",
+        instab: { text: "Élevée (durable)", color: "rose" },
+        neuro: { text: "Élevé", color: "amber" },
+        live: "Bâillement postérieur + rupture du complexe ligamentaire postérieur"
+      },
+      B2: {
+        typeTag: "Type B — Distraction",
+        title: "B2 : Distraction postérieure à prédominance osseuse",
+        mecanisme: "Traction postérieure intense (ex. fracture de Chance) qui fend horizontalement l'arc postérieur osseux d'arrière en avant.",
+        structures: "Trait horizontal à travers l'épineuse, les lames et les pédicules, pouvant se prolonger dans le corps vertébral.",
+        imagerie: "Trait de fracture horizontal bien visible sur l'arc postérieur de profil, avec ouverture postérieure.",
+        instab: { text: "Élevée (osseuse)", color: "amber" },
+        neuro: { text: "Modéré à élevé", color: "amber" },
+        live: "Fracture horizontale de l'arc postérieur en traction"
+      },
+      B3: {
+        typeTag: "Type B — Distraction",
+        title: "B3 : Distraction antérieure (ligamentaire ou osseuse)",
+        mecanisme: "Hyperextension brutale qui ouvre l'avant de la colonne vertébrale (bâillement antérieur).",
+        structures: "Rupture du LVCA et du disque intervertébral (ou fracture horizontale antérieure du corps), avec compression de l'arc postérieur.",
+        imagerie: "Élargissement anormal de l'espace discal en avant (bâillement antérieur) sur la radiographie de profil.",
+        instab: { text: "Élevée (durable)", color: "rose" },
+        neuro: { text: "Élevé", color: "rose" },
+        live: "Hyperextension : rupture du LVCA et bâillement antérieur"
+      },
+      C1: {
+        typeTag: "Type C — Rotation (Circonférentielle)",
+        title: "C1 : Compression rotatoire (= A + rotation)",
+        mecanisme: "Écrasement vertical combiné à une torsion violente : le corps s'écrase de façon asymétrique pendant que la colonne tourne.",
+        structures: "Rupture circonférentielle des 3 colonnes : fracture asymétrique du corps + rupture ligamentaire/articulaire rotatoire.",
+        imagerie: "Tassement ou éclatement asymétrique du corps + signes de rotation (décalage des épineuses, fracture des transverses).",
+        instab: { text: "Majeure (360°)", color: "rose" },
+        neuro: { text: "Très élevé", color: "rose" },
+        live: "Compression asymétrique + torsion (décalage des épineuses)"
+      },
+      C2: {
+        typeTag: "Type C — Rotation (Circonférentielle)",
+        title: "C2 : Distraction rotatoire (= B + rotation)",
+        mecanisme: "Distraction (flexion ou extension) combinée à une torsion asymétrique rompant tout l'anneau vertébral.",
+        structures: "Solution de continuité circonférentielle : lésion de distraction (B1/B2/B3) + arrachement rotatoire unilatéral.",
+        imagerie: "Ouverture interépineuse ou antérieure asymétrique + luxation articulaire unilatérale et fracture des transverses.",
+        instab: { text: "Majeure (360°)", color: "rose" },
+        neuro: { text: "Très élevé", color: "rose" },
+        live: "Distraction + rotation asymétrique des articulaires"
+      },
+      C3: {
+        typeTag: "Type C — Rotation (Circonférentielle)",
+        title: "C3 : Cisaillement rotatoire pur",
+        mecanisme: "Torsion extrême + cisaillement horizontal (translation) : les deux vertèbres se tordent et glissent l'une sur l'autre comme deux blocs cisaillés.",
+        structures: "Rupture complète sur 360° de TOUTES les structures (corps/disque, LVCA, LVCP, articulaires, complexe ligamentaire postérieur).",
+        imagerie: "Perte totale d'alignement (translation) + décalage rotatoire majeur des épineuses, fractures étagées des transverses et côtes.",
+        instab: { text: "Maximale (360°)", color: "rose" },
+        neuro: { text: "Maximal (cisaillement)", color: "rose" },
+        live: "Cisaillement horizontal + rotation complète : rupture sur 360°"
+      }
+    };
+
+    // ==================== ÉTAT ====================
+    let currentType = 'C';
+    let currentSub = 'C3';
+    let currentA3Var = 'A31';
+    let secondView = 'face'; // 'face' ou 'axial'
+    let intensity = 75;
+    let animating = false;
+    let rafId = null;
+
+    const slider = document.getElementById('trauma-slider');
+    const traumaValEl = document.getElementById('trauma-value');
+    const liveStatusEl = document.getElementById('live-status');
+    const animBtnText = document.getElementById('anim-btn-text');
+
+    // ==================== NAVIGATION ====================
+    function selectType(type) {
+      stopAnim();
+      currentType = type;
+
+      // Style des boutons Type A / B / C
+      ['A', 'B', 'C'].forEach(t => {
+        const btn = document.getElementById(`type-${t}`);
+        if (t === type) {
+          const activeColors = {
+            A: 'bg-sky-600 text-white border-sky-600 shadow-md',
+            B: 'bg-amber-600 text-white border-amber-600 shadow-md',
+            C: 'bg-rose-600 text-white border-rose-600 shadow-md'
+          };
+          btn.className = `type-btn text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none ${activeColors[t]}`;
+        } else {
+          btn.className = 'type-btn text-left p-3.5 rounded-xl border-2 bg-white text-slate-700 border-slate-200 hover:border-slate-300 transition-all duration-150 focus:outline-none';
+        }
+      });
+
+      // Construire les boutons de sous-groupes
+      const container = document.getElementById('subgroups-container');
+      container.innerHTML = '';
+      SUBGROUPS[type].forEach(sg => {
+        const b = document.createElement('button');
+        b.id = `sub-${sg.id}`;
+        b.textContent = sg.short;
+        b.onclick = () => selectSubgroup(sg.id);
+        b.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors';
+        container.appendChild(b);
+      });
+
+      // Sélection par défaut : C3 pour C, sinon 1er sous-groupe
+      const defaultSub = type === 'C' ? 'C3' : SUBGROUPS[type][0].id;
+      selectSubgroup(defaultSub);
+    }
+
+    function selectSubgroup(subId) {
+      stopAnim();
+      currentSub = subId;
+
+      // Mise en surbrillance du sous-groupe actif
+      SUBGROUPS[currentType].forEach(sg => {
+        const b = document.getElementById(`sub-${sg.id}`);
+        if (!b) return;
+        if (sg.id === subId) {
+          b.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-900 text-white border border-slate-900 shadow-sm transition-colors';
+        } else {
+          b.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 transition-colors';
+        }
+      });
+
+      // Afficher sous-options A31 / A32 / A33 si A3
+      const a3Box = document.getElementById('a3-suboptions');
+      if (subId === 'A3') {
+        a3Box.classList.remove('hidden');
+        selectA3Variant(currentA3Var, false);
+      } else {
+        a3Box.classList.add('hidden');
+      }
+
+      updateInfoCard();
+      updateSVG();
+    }
+
+    function selectA3Variant(v, triggerUpdate = true) {
+      currentA3Var = v;
+      ['A31', 'A32', 'A33'].forEach(k => {
+        const btn = document.getElementById(`var-${k}`);
+        if (k === v) {
+          btn.className = 'a3-var-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-600 text-white border-sky-600 transition-colors';
+        } else {
+          btn.className = 'a3-var-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-600 border-slate-200 hover:bg-slate-50 transition-colors';
+        }
+      });
+      if (triggerUpdate) {
+        updateInfoCard();
+        updateSVG();
+      }
+    }
+
+    function setSecondView(view) {
+      secondView = view;
+      const svgFace = document.getElementById('svg-face');
+      const svgAxial = document.getElementById('svg-axial');
+      const btnFace = document.getElementById('view-btn-face');
+      const btnAxial = document.getElementById('view-btn-axial');
+      const lbl = document.getElementById('second-view-label');
+      const hint = document.getElementById('second-view-hint');
+
+      if (view === 'face') {
+        svgFace.classList.remove('hidden');
+        svgAxial.classList.add('hidden');
+        btnFace.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all';
+        btnAxial.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all';
+        lbl.textContent = 'Vue de face (coronale)';
+        hint.textContent = 'Asymétrie & rotation';
+      } else {
+        svgFace.classList.add('hidden');
+        svgAxial.classList.remove('hidden');
+        btnAxial.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition-all';
+        btnFace.className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition-all';
+        lbl.textContent = 'Vue axiale (coupe transversale)';
+        hint.textContent = 'Canal médullaire & torsion';
+      }
+      updateSVG();
+    }
+
+    function toggleAlgoPanel() {
+      document.getElementById('algo-panel').classList.toggle('hidden');
+    }
+
+    // ==================== MISE À JOUR FICHE SYNTHÈSE ====================
+    function getActiveKey() {
+      return currentSub === 'A3' ? currentA3Var : currentSub;
+    }
+
+    function updateInfoCard() {
+      const d = DETAILS[getActiveKey()];
+      document.getElementById('diagram-heading').textContent = d.title;
+      document.getElementById('info-type-tag').textContent = d.typeTag;
+      document.getElementById('info-title').textContent = d.title;
+      document.getElementById('info-mecanisme').textContent = d.mecanisme;
+      document.getElementById('info-structures').textContent = d.structures;
+      document.getElementById('info-imagerie').textContent = d.imagerie;
+
+      const dotColors = { A: 'bg-sky-500', B: 'bg-amber-500', C: 'bg-rose-500' };
+      document.getElementById('dot-status').className = `w-2.5 h-2.5 rounded-full ${dotColors[currentType]}`;
+
+      applyBadge('badge-instab', d.instab);
+      applyBadge('badge-neuro', d.neuro);
+    }
+
+    function applyBadge(id, cfg) {
+      const el = document.getElementById(id);
+      const map = {
+        emerald: 'bg-emerald-100 text-emerald-800',
+        amber: 'bg-amber-100 text-amber-800',
+        rose: 'bg-rose-100 text-rose-800'
+      };
+      el.className = `mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${map[cfg.color]}`;
+      el.textContent = cfg.text;
+    }
+
+    // ==================== MISE À JOUR DES 2 VUES SVG ====================
+    function updateSVG() {
+      const t = intensity / 100;
+      const key = getActiveKey();
+      traumaValEl.textContent = `${Math.round(intensity)} %`;
+      liveStatusEl.textContent = t > 0.15 ? DETAILS[key].live : 'État initial (rachis intact)';
+
+      // --- RESET PROFIL ---
+      const pV1 = document.getElementById('p-v1-group');
+      const pV2Body = document.getElementById('p-v2-body');
+      const pDisc1 = document.getElementById('p-disc1');
+      const pDisc1Tear = document.getElementById('p-disc1-tear');
+      const pLvca = document.getElementById('p-lvca');
+      const pLvcaX = document.getElementById('p-lvca-x');
+      const pLvcp = document.getElementById('p-lvcp');
+      const pLvcpX = document.getElementById('p-lvcp-x');
+      const pLig1 = document.getElementById('p-lig-post1');
+      const pLig2 = document.getElementById('p-lig-post2');
+      const pPostX = document.getElementById('p-post-x');
+      const pCord = document.getElementById('p-cord');
+      const pCordCore = document.getElementById('p-cord-core');
+      const pCordHit = document.getElementById('p-cord-hit');
+      const pFxA2 = document.getElementById('p-fx-a2');
+      const pFxA3 = document.getElementById('p-fx-a3');
+      const pBurstFrag = document.getElementById('p-burst-frag');
+      const pFxB2 = document.getElementById('p-fx-b2-arch');
+
+      pV1.setAttribute('transform', '');
+      pV2Body.setAttribute('d', 'M 108 150 L 196 150 L 196 216 L 108 216 Z');
+      pDisc1.setAttribute('d', 'M 110 126 L 194 126 L 194 148 L 110 148 Z');
+      pDisc1Tear.setAttribute('opacity', '0');
+      pLvca.setAttribute('d', 'M 101 52 L 101 314');
+      pLvcaX.setAttribute('opacity', '0');
+      pLvcp.setAttribute('d', 'M 201 52 L 201 314');
+      pLvcpX.setAttribute('opacity', '0');
+      pLig1.setAttribute('y1', '104'); pLig1.setAttribute('x1', '286');
+      pLig2.setAttribute('y1', '109'); pLig2.setAttribute('x1', '308');
+      pPostX.setAttribute('opacity', '0');
+      pCord.setAttribute('d', 'M 225 32 L 225 328');
+      pCordCore.setAttribute('d', 'M 225 32 L 225 328');
+      pCordHit.setAttribute('opacity', '0');
+      pFxA2.setAttribute('opacity', '0');
+      pFxA3.setAttribute('opacity', '0');
+      pBurstFrag.setAttribute('transform', '');
+      pFxB2.setAttribute('opacity', '0');
+
+      // Forces profil
+      ['p-force-A', 'p-force-Bpost', 'p-force-Bant', 'p-force-C3'].forEach(id => {
+        document.getElementById(id).setAttribute('opacity', '0');
+      });
+
+      // --- RESET FACE ---
+      const fV1 = document.getElementById('f-v1-group');
+      const fV2Body = document.getElementById('f-v2-body');
+      const fSpinV1 = document.getElementById('f-spinous-v1');
+      const fFxDiabolo = document.getElementById('f-fx-diabolo');
+      const fFxTrans1 = document.getElementById('f-fx-trans1');
+      const fFxTrans2 = document.getElementById('f-fx-trans2');
+      const fForceRot = document.getElementById('f-force-rot');
+      const fRotBadge = document.getElementById('f-rot-badge');
+
+      fV1.setAttribute('transform', '');
+      fV2Body.setAttribute('height', '62');
+      fV2Body.setAttribute('y', '152');
+      fSpinV1.setAttribute('cx', '180');
+      fFxDiabolo.setAttribute('opacity', '0');
+      fFxTrans1.setAttribute('opacity', '0');
+      fFxTrans2.setAttribute('opacity', '0');
+      fForceRot.setAttribute('opacity', '0');
+      fRotBadge.setAttribute('opacity', '0');
+
+      // --- RESET AXIAL ---
+      const axGroup = document.getElementById('ax-v-group');
+      const axFxSag = document.getElementById('ax-fx-sag');
+      const axFxBurst = document.getElementById('ax-fx-burst');
+      const axPostFrag = document.getElementById('ax-post-frag');
+      const axFxUnilat = document.getElementById('ax-fx-unilat');
+      const axRotArrow = document.getElementById('ax-rot-arrow');
+      const axCord = document.getElementById('ax-cord');
+
+      axGroup.setAttribute('transform', '');
+      axFxSag.setAttribute('opacity', '0');
+      axFxBurst.setAttribute('opacity', '0');
+      axPostFrag.setAttribute('transform', '');
+      axFxUnilat.setAttribute('opacity', '0');
+      axRotArrow.setAttribute('opacity', '0');
+      axCord.setAttribute('cy', '212');
+      axCord.setAttribute('r', '15');
+
+      // ==================== LOGIQUE PAR SOUS-GROUPE ====================
+
+      // --- TYPE A ---
+      if (currentType === 'A') {
+        document.getElementById('p-force-A').setAttribute('opacity', '1');
+
+        if (key === 'A1') {
+          const drop = t * 22;
+          pV1.setAttribute('transform', `rotate(${-t * 10}, 196, 148)`);
+          pV2Body.setAttribute('d', `M 108 ${150 + drop} L 196 150 L 196 216 L 108 216 Z`);
+          fV2Body.setAttribute('y', `${152 + drop * 0.5}`);
+          fV2Body.setAttribute('height', `${62 - drop * 0.5}`);
+        } else if (key === 'A2') {
+          const sq = t * 14;
+          pV1.setAttribute('transform', `translate(0, ${sq})`);
+          pV2Body.setAttribute('d', `M ${108 - t * 6} ${150 + sq} L ${196 + t * 4} ${150 + sq} L 196 216 L 108 216 Z`);
+          pFxA2.setAttribute('opacity', t > 0.15 ? '1' : '0');
+          fFxDiabolo.setAttribute('opacity', t > 0.15 ? '1' : '0');
+          axFxSag.setAttribute('opacity', t > 0.15 ? '1' : '0');
+        } else {
+          // A31, A32, A33 (Burst)
+          const sq = t * (key === 'A33' ? 24 : 18);
+          pV1.setAttribute('transform', `translate(0, ${sq})`);
+          pV2Body.setAttribute('d', `M ${108 - t * 6} ${150 + sq} L ${196 + t * 4} ${150 + sq} L 196 216 L 108 216 Z`);
+          if (t > 0.15) {
+            pFxA3.setAttribute('opacity', '1');
+            const retro = (t - 0.15) * (key === 'A33' ? 32 : 24);
+            pBurstFrag.setAttribute('transform', `translate(${retro}, ${sq * 0.5})`);
+            const cordPath = `M 225 32 C 225 130, ${225 + retro * 0.7} 165, ${225 + retro * 0.7} 185 C ${225 + retro * 0.7} 210, 225 235, 225 328`;
+            pCord.setAttribute('d', cordPath);
+            pCordCore.setAttribute('d', cordPath);
+            pCordHit.setAttribute('cx', `${222 + retro * 0.4}`);
+            pCordHit.setAttribute('cy', '175');
+            pCordHit.setAttribute('opacity', `${Math.min(0.7, t * 0.8)}`);
+
+            // Vue axiale : éclatement + recul fragment
+            axFxBurst.setAttribute('opacity', '1');
+            axPostFrag.setAttribute('transform', `translate(0, ${retro * 0.75})`);
+            axCord.setAttribute('cy', `${212 + retro * 0.25}`);
+            axCord.setAttribute('r', `${Math.max(10, 15 - t * 4)}`);
+            if (key === 'A32' || key === 'A33') axFxSag.setAttribute('opacity', '1');
+          }
+        }
+      }
+
+      // --- TYPE B ---
+      else if (currentType === 'B') {
+        if (key === 'B1' || key === 'B2') {
+          document.getElementById('p-force-Bpost').setAttribute('opacity', '1');
+          pV1.setAttribute('transform', `rotate(${-t * 16}, 108, 138)`);
+          pDisc1.setAttribute('d', `M 110 126 L 194 ${126 - t * 22} L 194 148 L 110 148 Z`);
+          pLig1.setAttribute('y1', `${104 - t * 38}`);
+          pLig2.setAttribute('y1', `${109 - t * 42}`);
+          if (t > 0.25) {
+            if (key === 'B1') {
+              pPostX.setAttribute('opacity', '1');
+              pLvcpX.setAttribute('opacity', '1');
+              pDisc1Tear.setAttribute('opacity', '1');
+            } else {
+              pFxB2.setAttribute('opacity', '1');
+            }
+          }
+        } else {
+          // B3 : Distraction antérieure (hyperextension)
+          document.getElementById('p-force-Bant').setAttribute('opacity', '1');
+          pV1.setAttribute('transform', `rotate(${t * 16}, 210, 140)`);
+          pDisc1.setAttribute('d', `M 110 ${126 - t * 24} L 194 126 L 194 148 L 110 148 Z`);
+          if (t > 0.25) {
+            pLvcaX.setAttribute('opacity', '1');
+            pDisc1Tear.setAttribute('opacity', '1');
+          }
+        }
+      }
+
+      // --- TYPE C (Rotation) ---
+      else if (currentType === 'C') {
+        fForceRot.setAttribute('opacity', '1');
+        axRotArrow.setAttribute('opacity', '1');
+
+        const rotDeg = t * (key === 'C3' ? 28 : 20);
+        const shiftX = key === 'C3' ? -t * 36 : -t * 14;
+        const faceShiftX = key === 'C3' ? t * 26 : t * 10;
+
+        // Vue de profil
+        if (key === 'C1') {
+          document.getElementById('p-force-A').setAttribute('opacity', '1');
+          pV1.setAttribute('transform', `translate(${shiftX}, ${t * 14})`);
+          pV2Body.setAttribute('d', `M 108 ${150 + t * 18} L 196 ${150 + t * 8} L 196 216 L 108 216 Z`);
+        } else if (key === 'C2') {
+          document.getElementById('p-force-Bpost').setAttribute('opacity', '1');
+          pV1.setAttribute('transform', `translate(${shiftX}, 0) rotate(${-t * 14}, 150, 138)`);
+        } else {
+          // C3 : Cisaillement rotatoire pur
+          document.getElementById('p-force-C3').setAttribute('opacity', '1');
+          pV1.setAttribute('transform', `translate(${shiftX}, 0)`);
+        }
+
+        // Ruptures circonférentielles sur le profil
+        pLvca.setAttribute('d', `M ${101 + shiftX} 52 L ${101 + shiftX} 130 M 101 148 L 101 314`);
+        pLvcp.setAttribute('d', `M ${201 + shiftX} 52 L ${201 + shiftX} 130 M 201 148 L 201 314`);
+        pLig1.setAttribute('x1', `${286 + shiftX}`);
+        pLig2.setAttribute('x1', `${308 + shiftX}`);
+
+        if (t > 0.2) {
+          pLvcaX.setAttribute('opacity', '1');
+          pLvcpX.setAttribute('opacity', '1');
+          pPostX.setAttribute('opacity', '1');
+          pDisc1Tear.setAttribute('opacity', '1');
+
+          // Cisaillement de la moelle
+          const cordPath = `M ${225 + shiftX * 0.85} 32 L ${225 + shiftX * 0.85} 126 C ${225 + shiftX * 0.85} 142, 225 142, 225 156 L 225 328`;
+          pCord.setAttribute('d', cordPath);
+          pCordCore.setAttribute('d', cordPath);
+          pCordHit.setAttribute('cx', `${225 + shiftX * 0.45}`);
+          pCordHit.setAttribute('cy', '138');
+          pCordHit.setAttribute('opacity', `${Math.min(0.8, t * 0.9)}`);
+        }
+
+        // Vue de face : décalage rotatoire des épineuses + fractures des transverses
+        fV1.setAttribute('transform', `translate(${faceShiftX}, 0) rotate(${t * 6}, 180, 96)`);
+        fSpinV1.setAttribute('cx', `${180 + t * 22}`);
+        if (t > 0.2) {
+          fFxTrans1.setAttribute('opacity', '1');
+          fFxTrans2.setAttribute('opacity', '1');
+          fRotBadge.setAttribute('opacity', '1');
+        }
+
+        // Vue axiale : rotation + translation (cisaillement)
+        const axTx = key === 'C3' ? t * 28 : t * 8;
+        const axTy = key === 'C3' ? -t * 18 : 0;
+        axGroup.setAttribute('transform', `translate(${axTx}, ${axTy}) rotate(${rotDeg}, 180, 180)`);
+        if (t > 0.2) {
+          axFxUnilat.setAttribute('opacity', '1');
+          axCord.setAttribute('r', `${Math.max(9, 15 - t * 5)}`);
+        }
+      }
+    }
+
+    // ==================== ANIMATION ====================
+    slider.addEventListener('input', e => {
+      stopAnim();
+      intensity = Number(e.target.value);
+      updateSVG();
+    });
+
+    function toggleAnim() {
+      if (animating) {
+        stopAnim();
+      } else {
+        if (intensity >= 100) intensity = 0;
+        animating = true;
+        animBtnText.textContent = '⏸ Pause';
+        tick();
+      }
+    }
+
+    function tick() {
+      if (!animating) return;
+      intensity += 0.9;
+      if (intensity >= 100) {
+        intensity = 100;
+        slider.value = 100;
+        updateSVG();
+        stopAnim();
+        return;
+      }
+      slider.value = intensity;
+      updateSVG();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopAnim() {
+      animating = false;
+      animBtnText.textContent = '▶ Animer';
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function resetIntensity() {
+      stopAnim();
+      intensity = 0;
+      slider.value = 0;
+      updateSVG();
+    }
+
+    // Initialisation directement sur C3 (cisaillement rotatoire pur)
+    selectType('C');
+  </script>
+</body>
+</html>

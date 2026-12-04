@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classification de Ramadier & Decoulx — Massif Trochantérien</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THÈMES (DARK PAR DÉFAUT / LIGHT)
+       ========================================================================== */
+    :root {
+      --bg-app: #090e1a;
+      --bg-surface: #101726;
+      --bg-card: #151e32;
+      --bg-elevated: #1c2841;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-blue: #38bdf8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-teal: #14b8a6;
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-orange: #fb923c;
+      --accent-violet: #a78bfa;
+
+      /* Couleurs anatomiques SVG (mode schématique) */
+      --bone-fill: #e6dcc8;
+      --bone-inner: #d7c9ae;
+      --bone-stroke: #8c7a62;
+      --svg-bg: #0c1322;
+      --svg-grid: rgba(148, 163, 184, 0.07);
+      --callout-bg: rgba(15, 23, 42, 0.9);
+      --callout-text: #f1f5f9;
+
+      --shadow-card: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-med: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f8fafc;
+      --border-subtle: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.22);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-blue: #0284c7;
+      --accent-blue-soft: rgba(2, 132, 199, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+      --accent-amber: #d97706;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+
+      --bone-fill: #f4ebd9;
+      --bone-inner: #e7d8bc;
+      --bone-stroke: #857056;
+      --svg-bg: #f8fafc;
+      --svg-grid: rgba(15, 23, 42, 0.05);
+      --callout-bg: rgba(255, 255, 255, 0.94);
+      --callout-text: #0f172a;
+
+      --shadow-card: 0 8px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       HEADER & CONTEXTE
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .context-banner {
+      max-width: 1260px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .context-inner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .context-inner strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       BARRE DE RÉPARTITION 51% STABLES / 49% INSTABLES
+       ========================================================================== */
+    .dist-section {
+      max-width: 1260px;
+      margin: 0.9rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .dist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+    }
+
+    .dist-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .dist-bar {
+      display: flex;
+      height: 30px;
+      border-radius: 8px;
+      overflow: hidden;
+      gap: 2px;
+      background: var(--bg-app);
+      padding: 2px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .dist-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      transition: filter var(--transition-fast), transform var(--transition-fast);
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: 5px;
+      position: relative;
+    }
+
+    .dist-seg:hover {
+      filter: brightness(1.15);
+    }
+
+    .dist-seg.active-seg {
+      outline: 2px solid #ffffff;
+      outline-offset: -2px;
+      filter: brightness(1.12);
+    }
+
+    /* ==========================================================================
+       NAVIGATION PAR ONGLETS
+       ========================================================================== */
+    .tabs-wrapper {
+      max-width: 1260px;
+      margin: 1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .tabs-nav {
+      display: inline-flex;
+      background: var(--bg-surface);
+      padding: 0.35rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      gap: 0.35rem;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.62rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & CARDS
+       ========================================================================== */
+    .main-container {
+      max-width: 1260px;
+      margin: 1.15rem auto 2.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       CONTROLES DU SCHÉMA (4 INTERRUPTEURS)
+       ========================================================================== */
+    .toggles-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      user-select: none;
+    }
+
+    .toggle-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .toggle-chip.active {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .toggle-chip.active-amber {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background var(--transition-fast);
+    }
+
+    .toggle-chip.active .toggle-dot {
+      background: var(--accent-blue);
+    }
+
+    .toggle-chip.active-amber .toggle-dot {
+      background: var(--accent-amber);
+    }
+
+    /* ==========================================================================
+       SVG STAGE & MODE RADIO (NÉGATOSCOPE)
+       ========================================================================== */
+    .svg-stage {
+      position: relative;
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 520 / 430;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-med), border-color var(--transition-med);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .svg-stage.radio-mode {
+      background: radial-gradient(circle at 46% 45%, #1f2633 0%, #06080d 88%);
+      border-color: #334155;
+    }
+
+    .svg-stage.radio-mode .bone-outer {
+      fill: rgba(226, 232, 240, 0.24) !important;
+      stroke: rgba(248, 250, 252, 0.9) !important;
+      stroke-width: 3px !important;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.22));
+    }
+
+    .svg-stage.radio-mode .bone-inner {
+      fill: rgba(203, 213, 225, 0.14) !important;
+    }
+
+    .svg-stage.radio-mode .fracture-line {
+      stroke: #05070a !important;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+    }
+
+    .svg-stage.radio-mode .fracture-refend {
+      stroke: #0f172a !important;
+    }
+
+    .svg-stage.radio-mode .comminution-zone {
+      fill: rgba(15, 23, 42, 0.65) !important;
+      stroke: rgba(248, 250, 252, 0.6) !important;
+    }
+
+    /* Animation fluide des fragments osseux */
+    .anim-frag {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    /* ==========================================================================
+       SÉLECTEUR DES 6 TYPES + NORMAL
+       ========================================================================== */
+    .selector-groups {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .sel-group-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sel-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .type-btn {
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .type-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .type-btn .pct-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.1rem 0.38rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .type-btn.active-blue {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .type-btn.active-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .type-btn.active-rose {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    /* ==========================================================================
+       FICHE CLINIQUE (COLONNE DROITE)
+       ========================================================================== */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-rose    { background: var(--accent-rose-soft);    color: var(--accent-rose);    border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-blue    { background: var(--accent-blue-soft);    color: var(--accent-blue);    border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-amber   { background: var(--accent-amber-soft);   color: var(--accent-amber);   border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .detail-block {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.8rem;
+    }
+
+    .detail-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .detail-text {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .trap-box {
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+
+    .trap-box strong {
+      color: var(--accent-amber);
+    }
+
+    /* ==========================================================================
+       ONGLET 2 : VUE D'ENSEMBLE (GRILLE DES 6 TYPES)
+       ========================================================================== */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+
+    @media (max-width: 980px) {
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+
+    .mini-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-blue);
+      box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.22);
+    }
+
+    .mini-svg-box {
+      background: var(--svg-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      aspect-ratio: 300 / 260;
+      overflow: hidden;
+    }
+
+    .mini-svg-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mini-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .mini-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       ONGLET 3 : MINI-QUIZ VISUEL
+       ========================================================================== */
+    .quiz-container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--accent-blue);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+
+    .quiz-opt-btn {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+    }
+
+    .quiz-opt-btn.correct {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    .quiz-opt-btn.wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: var(--accent-rose);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      background: var(--accent-blue);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       EN-TÊTE
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Classification de Ramadier (Ramadier et Decoulx)</div>
+          <div class="brand-sub">Objectif 3 — Fractures du massif trochantérien</div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Basculer le thème">
+        <span id="themeIcon">☀️</span>
+        <span id="themeLabel">Mode clair</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Note de contexte du cours -->
+  <div class="context-banner">
+    <div class="context-inner">
+      <span>📚 <strong>Contexte :</strong> Plusieurs classifications existent (<strong>Bombard</strong>, <strong>Ramadier</strong>, <strong>Ender</strong>, <strong>AO</strong>). <strong>Ender</strong> est la plus utilisée mais compliquée (8 sous-groupes). <strong>Ramadier et Decoulx</strong> est plus simple et distingue clairement les fractures <strong>stables (51 %)</strong> des <strong>instables (49 %)</strong>.</span>
+    </div>
+  </div>
+
+  <!-- Barre de répartition visuelle 51% Stables / 49% Instables -->
+  <div class="dist-section">
+    <div class="dist-card">
+      <div class="dist-header">
+        <span style="color: var(--accent-emerald);">● STABLES : 51 % (27 % + 24 %)</span>
+        <span style="color: var(--text-muted); font-weight: 500;">Cliquez sur un segment pour explorer</span>
+        <span style="color: var(--accent-rose);">● INSTABLES : 49 % (31 % + 10 % + 5 % + 3 %)</span>
+      </div>
+      <div class="dist-bar" id="distBar">
+        <button type="button" class="dist-seg" data-jump="cervico" style="width: 27%; background: #059669;" title="Cervico-trochantérienne (27 %)">27%</button>
+        <button type="button" class="dist-seg" data-jump="pertroSimple" style="width: 24%; background: #10b981;" title="Pertrochantérienne simple (24 %)">24%</button>
+        <button type="button" class="dist-seg" data-jump="pertroComplexe" style="width: 31%; background: #e11d48;" title="Pertrochantérienne complexe (31 %)">31%</button>
+        <button type="button" class="dist-seg" data-jump="trochDiaph" style="width: 10%; background: #f43f5e;" title="Trochantéro-diaphysaire (10 %)">10%</button>
+        <button type="button" class="dist-seg" data-jump="sousTroch" style="width: 5%; background: #f97316;" title="Sous-trochantérienne (5 %)">5%</button>
+        <button type="button" class="dist-seg" data-jump="interTroch" style="width: 3%; background: #f59e0b;" title="Intertrochantérienne (3 %)">3%</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation par onglets -->
+  <div class="tabs-wrapper">
+    <nav class="tabs-nav" role="tablist" aria-label="Navigation principale">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="interactive">1. Schéma Interactif</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="overview">2. Vue d'ensemble (6 types)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="quiz">3. Mini-Quiz Visuel</button>
+    </nav>
+  </div>
+
+  <!-- ========================================================================
+       CONTENU PRINCIPAL
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         ONGLET 1 : SCHÉMA INTERACTIF
+         ====================================================================== -->
+    <section id="tab-interactive" class="tab-panel active" role="tabpanel">
+      <div class="split-grid">
+
+        <!-- Colonne gauche : Schéma SVG + Interrupteurs + Sélecteur -->
+        <div class="card">
+          <div class="toggles-toolbar">
+            <button type="button" id="btnLandmarks" class="toggle-chip active" aria-pressed="true">
+              <span class="toggle-dot"></span> Repères anatomiques
+            </button>
+            <button type="button" id="btnTraitNotes" class="toggle-chip active" aria-pressed="true">
+              <span class="toggle-dot"></span> Indications des traits
+            </button>
+            <button type="button" id="btnDisplace" class="toggle-chip" aria-pressed="false">
+              <span class="toggle-dot"></span> Simuler le déplacement
+            </button>
+            <button type="button" id="btnRadio" class="toggle-chip" aria-pressed="false">
+              <span class="toggle-dot"></span> Mode Radio (Négatoscope)
+            </button>
+          </div>
+
+          <!-- Scène SVG principale -->
+          <div id="mainSvgStage" class="svg-stage">
+            <svg id="ramadierSvg" viewBox="0 0 520 430" role="img" aria-label="Schéma anatomique du massif trochantérien selon Ramadier et Decoulx">
+              <defs>
+                <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--svg-grid)" stroke-width="1"/>
+                </pattern>
+                <marker id="arrAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+                </marker>
+                <marker id="arrRose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+                </marker>
+                <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                </marker>
+              </defs>
+
+              <rect width="520" height="430" fill="url(#gridPat)"/>
+
+              <!-- ============================================================
+                   OS : FRAGMENT PROXIMAL (Tête + Col)
+                   ============================================================ -->
+              <g id="fragProximal" class="anim-frag" style="transform-origin: 245px 195px;">
+                <path class="bone-outer"
+                  d="M 185 82
+                     C 150 82, 126 108, 128 140
+                     C 130 166, 152 186, 180 188
+                     C 196 189, 212 194, 226 208
+                     L 254 170
+                     C 242 158, 234 140, 232 122
+                     C 228 96, 210 82, 185 82 Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+              </g>
+
+              <!-- ============================================================
+                   OS : MASSIF TROCHANTÉRIEN & DIAPHYSE (Fragment distal)
+                   ============================================================ -->
+              <g id="fragDistal" class="anim-frag" style="transform-origin: 295px 280px;">
+                <path class="bone-outer"
+                  d="M 254 170
+                     C 264 166, 272 156, 276 144
+                     C 280 135, 286 130, 294 128
+                     C 312 124, 336 134, 344 156
+                     C 350 174, 346 204, 338 232
+                     C 334 248, 332 266, 332 288
+                     L 335 420
+                     L 268 420
+                     L 264 316
+                     C 262 296, 256 286, 246 276
+                     C 236 266, 236 250, 248 242
+                     C 242 226, 234 216, 226 208
+                     Z"
+                  fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <!-- Encoche marquée de la fossette digitale (face interne du sommet du GT) -->
+                <path d="M 274 146 C 280 154, 287 152, 290 144" fill="none" stroke="var(--bone-stroke)" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Zone spongieuse interne légère -->
+                <path class="bone-inner"
+                  d="M 262 178 C 276 170, 284 150, 296 142 C 314 138, 330 148, 334 164 C 338 182, 332 210, 326 238 L 325 412 L 278 412 L 274 308 C 272 286, 260 272, 254 256 C 254 238, 246 220, 238 208 Z"
+                  fill="var(--bone-inner)" opacity="0.45"/>
+              </g>
+
+              <!-- ============================================================
+                   FRAGMENTS LIBRES / COMMINUTION (Dynamiques selon le type)
+                   ============================================================ -->
+              <!-- Petit trochanter détaché (Pertro complexe) -->
+              <g id="fragPT" class="anim-frag" opacity="0" style="transform-origin: 250px 260px;">
+                <path class="bone-outer" d="M 248 242 C 236 250, 236 266, 246 276 C 256 284, 262 286, 264 276 L 262 246 Z"
+                  fill="var(--bone-fill)" stroke="#f43f5e" stroke-width="2.2"/>
+              </g>
+
+              <!-- 3e fragment à base externe (Trochantéro-diaphysaire) -->
+              <g id="frag3rdExt" class="anim-frag" opacity="0" style="transform-origin: 334px 270px;">
+                <path class="bone-outer" d="M 340 220 L 306 278 L 334 328 L 344 276 Z"
+                  fill="var(--bone-fill)" stroke="#f43f5e" stroke-width="2.2"/>
+              </g>
+
+              <!-- ============================================================
+                   TRAITS DE FRACTURE (Dynamique via JS)
+                   ============================================================ -->
+              <g id="fractureLayer"></g>
+
+              <!-- ============================================================
+                   VECTEURS DE DÉPLACEMENT (Affichés si Simuler déplacement = ON)
+                   ============================================================ -->
+              <g id="displacementVectors" opacity="0" style="transition: opacity 0.35s ease;"></g>
+
+              <!-- ============================================================
+                   REPÈRES ANATOMIQUES (Interrupteur 1)
+                   ============================================================ -->
+              <g id="landmarksLayer" style="transition: opacity 0.25s ease;">
+                <!-- Tête fémorale -->
+                <line x1="150" y1="95" x2="105" y2="58" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="150" cy="95" r="3" fill="var(--accent-blue)"/>
+                <text x="16" y="54" font-size="11" font-weight="700" fill="var(--text-primary)">Tête fémorale</text>
+
+                <!-- Col fémoral -->
+                <line x1="212" y1="168" x2="122" y2="212" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="212" cy="168" r="3" fill="var(--accent-blue)"/>
+                <text x="26" y="216" font-size="11" font-weight="700" fill="var(--text-primary)">Col fémoral</text>
+
+                <!-- Fossette digitale -->
+                <line x1="282" y1="146" x2="262" y2="70" stroke="var(--accent-amber)" stroke-width="1.4" stroke-dasharray="3 2"/>
+                <circle cx="282" cy="146" r="3.5" fill="var(--accent-amber)"/>
+                <text x="210" y="62" font-size="11" font-weight="800" fill="var(--accent-amber)">Fossette digitale</text>
+
+                <!-- Grand trochanter (angle supéro-externe) -->
+                <line x1="334" y1="142" x2="378" y2="96" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="334" cy="142" r="3.5" fill="var(--accent-blue)"/>
+                <text x="382" y="92" font-size="11" font-weight="700" fill="var(--text-primary)">Grand trochanter</text>
+                <text x="382" y="106" font-size="10" font-weight="600" fill="var(--text-secondary)">(angle supéro-ext.)</text>
+
+                <!-- Massif trochantérien -->
+                <line x1="305" y1="215" x2="380" y2="205" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="305" cy="215" r="3" fill="var(--accent-blue)"/>
+                <text x="384" y="208" font-size="11" font-weight="700" fill="var(--text-primary)">Massif trochantérien</text>
+
+                <!-- Petit trochanter -->
+                <line x1="242" y1="260" x2="145" y2="285" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="242" cy="260" r="3.5" fill="var(--accent-blue)"/>
+                <text x="42" y="289" font-size="11" font-weight="700" fill="var(--text-primary)">Petit trochanter</text>
+
+                <!-- Diaphyse fémorale -->
+                <line x1="312" y1="365" x2="380" y2="365" stroke="var(--text-muted)" stroke-width="1.2"/>
+                <circle cx="312" cy="365" r="3" fill="var(--accent-blue)"/>
+                <text x="385" y="369" font-size="11" font-weight="700" fill="var(--text-primary)">Diaphyse fémorale</text>
+              </g>
+
+              <!-- ============================================================
+                   INDICATIONS DES TRAITS (Interrupteur 2 — Dynamique)
+                   ============================================================ -->
+              <g id="traitAnnotationsLayer" style="transition: opacity 0.25s ease;"></g>
+            </svg>
+          </div>
+
+          <!-- Sélecteur des états -->
+          <div class="selector-groups">
+            <div>
+              <div class="sel-grid">
+                <button type="button" class="type-btn active-blue" data-type="normal">
+                  Anatomie normale (Repères)
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sel-group-label" style="color: var(--accent-emerald);">● Groupe STABLES (51 %)</div>
+              <div class="sel-grid">
+                <button type="button" class="type-btn" data-type="cervico">
+                  Cervico-trochantérienne <span class="pct-pill">27 %</span>
+                </button>
+                <button type="button" class="type-btn" data-type="pertroSimple">
+                  Pertrochantérienne simple <span class="pct-pill">24 %</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="sel-group-label" style="color: var(--accent-rose);">● Groupe INSTABLES (49 %)</div>
+              <div class="sel-grid">
+                <button type="button" class="type-btn" data-type="pertroComplexe">
+                  Pertrochantérienne complexe <span class="pct-pill">31 %</span>
+                </button>
+                <button type="button" class="type-btn" data-type="trochDiaph">
+                  Trochantéro-diaphysaire <span class="pct-pill">10 %</span>
+                </button>
+                <button type="button" class="type-btn" data-type="sousTroch">
+                  Sous-trochantérienne <span class="pct-pill">5 %</span>
+                </button>
+                <button type="button" class="type-btn" data-type="interTroch">
+                  Intertrochantérienne <span class="pct-pill">3 %</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Fiche clinique structurée -->
+        <div class="card">
+          <div class="card-header">
+            <h2 id="infoTitle" class="card-title">Anatomie normale — Massif trochantérien</h2>
+          </div>
+
+          <div class="badges-row">
+            <span id="infoStabilityBadge" class="status-badge badge-blue">Référence anatomique</span>
+            <span id="infoFreqBadge" class="status-badge badge-blue">Total : 51 % Stables / 49 % Instables</span>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Trajet exact du trait</div>
+            <div id="infoTrajet" class="detail-text">
+              Utilisez ce mode pour mémoriser les repères essentiels de la classification de Ramadier et Decoulx : fossette digitale, angle supéro-externe du grand trochanter, petit trochanter et diaphyse.
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-label">Déplacement observé</div>
+            <div id="infoDeplacement" class="detail-text">
+              Aucun déplacement (hanche intacte). Sélectionnez l'un des 6 types puis activez « Simuler le déplacement » pour visualiser la dynamique des fragments.
+            </div>
+          </div>
+
+          <div class="trap-box">
+            <strong>💡 Point clé / Piège d'examen :</strong>
+            <div id="infoTrap" style="margin-top: 0.3rem;">
+              Ne pas confondre la <strong>cervico-trochantérienne</strong> (départ à la fossette digitale, petit trochanter indemne) avec la <strong>pertrochantérienne simple</strong> (départ à l'angle supéro-externe du grand trochanter).
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 2 : VUE D'ENSEMBLE (6 TYPES)
+         ====================================================================== -->
+    <section id="tab-overview" class="tab-panel" role="tabpanel">
+      <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 3 : MINI-QUIZ VISUEL
+         ====================================================================== -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel">
+      <div class="quiz-container">
+        <div class="card">
+          <div class="quiz-topbar">
+            <div>
+              <h2 class="card-title">Mini-Quiz Visuel &amp; Cours</h2>
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Reconnaissance des traits sans étiquettes et notions clés de Ramadier &amp; Decoulx</div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <span id="quizCounter" class="status-badge badge-blue">Question 1 / 8</span>
+              <span id="quizScoreBadge" class="status-badge badge-emerald">Score : 0</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div id="quizProgressFill" class="quiz-progress-fill" style="width: 12%;"></div>
+          </div>
+
+          <div id="quizActiveView" class="split-grid" style="grid-template-columns: 1fr 1fr;">
+            <div id="quizVisualBox" class="svg-stage" style="aspect-ratio: 360 / 320;"></div>
+
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <span id="quizCatBadge" class="status-badge badge-blue" style="margin-bottom: 0.65rem;">Schéma visuel</span>
+                <h3 id="quizQuestion" style="font-size: 1.02rem; font-weight: 700; margin-bottom: 0.45rem;"></h3>
+                <p id="quizHint" style="font-size: 0.83rem; color: var(--text-secondary);"></p>
+                <div id="quizOptions" class="quiz-options"></div>
+              </div>
+
+              <div id="quizFeedback" class="quiz-feedback">
+                <div id="quizFeedbackTitle" style="font-weight: 700; margin-bottom: 0.3rem;"></div>
+                <p id="quizFeedbackText" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;"></p>
+                <button id="quizNextBtn" type="button" class="btn-primary">Question suivante →</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quizEndView" style="display: none; text-align: center; padding: 2rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏆</div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Quiz terminé !</h3>
+            <p id="quizFinalText" style="font-size: 0.98rem; color: var(--text-secondary); margin-bottom: 1.4rem;"></p>
+            <button id="quizRestartBtn" type="button" class="btn-primary">Relancer un nouveau quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       JAVASCRIPT : DONNÉES MÉDICALES, RENDU SVG, ANIMATIONS & QUIZ
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. BASE DE DONNÉES EXACTE (RAMADIER & DECOULX)
+         ---------------------------------------------------------------------- */
+      const typesData = {
+        normal: {
+          key: 'normal',
+          name: 'Anatomie normale (Repères)',
+          group: 'Référence',
+          stable: null,
+          freq: '51 % Stables / 49 % Instables',
+          trajet: "Utilisez ce mode pour mémoriser les repères essentiels de la classification de Ramadier et Decoulx : fossette digitale, angle supéro-externe du grand trochanter, petit trochanter et diaphyse.",
+          deplacement: "Aucun déplacement (hanche intacte). Sélectionnez l'un des 6 types puis activez « Simuler le déplacement » pour visualiser la dynamique des fragments.",
+          trap: "Ne pas confondre la cervico-trochantérienne (départ à la fossette digitale, petit trochanter indemne) avec la pertrochantérienne simple (départ à l'angle supéro-externe du grand trochanter).",
+          proxTransform: 'translate(0px, 0px) rotate(0deg)',
+          distTransform: 'translate(0px, 0px) rotate(0deg)',
+          showPT: false,
+          show3rd: false,
+          fractureSvg: '',
+          annotationsSvg: '',
+          vectorsSvg: ''
+        },
+        cervico: {
+          key: 'cervico',
+          name: 'Cervico-trochantérienne',
+          group: 'STABLE',
+          stable: true,
+          freq: '27 %',
+          shortDesc: "Trait simple : haut de la fossette digitale → bord supérieur du petit trochanter (indemne).",
+          trajet: "Trait simple : part du haut de la fossette digitale, longe la base d'implantation du col, et finit au bord supérieur du petit trochanter, qui est indemne.",
+          deplacement: "Déplacement modéré en coxa vara et rotation externe.",
+          trap: "Le petit trochanter est INDEMNE (le trait s'arrête à son bord supérieur). C'est la fracture stable la plus fréquente (27 %).",
+          proxTransform: 'translate(-4px, 4px) rotate(-12deg)',
+          distTransform: 'translate(4px, -6px) rotate(3deg)',
+          showPT: false,
+          show3rd: false,
+          fractureSvg: `
+            <path class="fracture-line" d="M 282 146 Q 268 192, 246 238" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          `,
+          annotationsSvg: `
+            <line x1="282" y1="146" x2="365" y2="128" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="365" y="114" width="144" height="28" rx="6" fill="var(--callout-bg)" stroke="#10b981"/>
+            <text x="372" y="132" font-size="10.5" font-weight="700" fill="var(--callout-text)">Départ : fossette digitale</text>
+
+            <line x1="246" y1="238" x2="152" y2="242" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="14" y="228" width="140" height="28" rx="6" fill="var(--callout-bg)" stroke="#10b981"/>
+            <text x="22" y="246" font-size="10.5" font-weight="700" fill="var(--callout-text)">Petit trochanter indemne</text>
+          `,
+          vectorsSvg: `
+            <path d="M 155 150 A 38 38 0 0 0 182 198" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+            <text x="104" y="184" font-size="10.5" font-weight="800" fill="#f59e0b">Coxa vara modérée</text>
+            <path d="M 285 330 Q 305 342, 325 330" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+            <text x="332" y="335" font-size="10.5" font-weight="800" fill="#38bdf8">Rot. ext.</text>
+          `
+        },
+        pertroSimple: {
+          key: 'pertroSimple',
+          name: 'Pertrochantérienne simple',
+          group: 'STABLE',
+          stable: true,
+          freq: '24 %',
+          shortDesc: "Trait de l'angle supéro-externe du GT → traverse le massif → petit trochanter.",
+          trajet: "Trait partant de l'angle supéro-externe du grand trochanter, traversant le massif trochantérien, et finissant au niveau du petit trochanter (qui peut être fracturé).",
+          deplacement: "Déplacement en coxa vara, rotation externe et ascension du fragment distal.",
+          trap: "Contrairement à la cervico-trochantérienne, le trait part de l'angle supéro-externe du grand trochanter et descend jusqu'au petit trochanter, avec ascension du fragment distal.",
+          proxTransform: 'translate(-7px, 6px) rotate(-17deg)',
+          distTransform: 'translate(8px, -16px) rotate(4deg)',
+          showPT: false,
+          show3rd: false,
+          fractureSvg: `
+            <path class="fracture-line" d="M 336 144 Q 294 202, 248 258" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+          `,
+          annotationsSvg: `
+            <line x1="336" y1="144" x2="375" y2="144" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="375" y="130" width="136" height="28" rx="6" fill="var(--callout-bg)" stroke="#10b981"/>
+            <text x="382" y="148" font-size="10.5" font-weight="700" fill="var(--callout-text)">Angle supéro-ext. GT</text>
+
+            <line x1="248" y1="258" x2="152" y2="258" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="12" y="244" width="142" height="28" rx="6" fill="var(--callout-bg)" stroke="#10b981"/>
+            <text x="19" y="262" font-size="10.5" font-weight="700" fill="var(--callout-text)">Finit au PT (fracturable)</text>
+          `,
+          vectorsSvg: `
+            <line x1="358" y1="320" x2="358" y2="265" stroke="#f43f5e" stroke-width="2.8" marker-end="url(#arrRose)"/>
+            <text x="366" y="295" font-size="10.5" font-weight="800" fill="#f43f5e">Ascension</text>
+            <path d="M 155 150 A 38 38 0 0 0 182 198" fill="none" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrAmber)"/>
+            <text x="115" y="185" font-size="10.5" font-weight="800" fill="#f59e0b">Coxa vara</text>
+          `
+        },
+        pertroComplexe: {
+          key: 'pertroComplexe',
+          name: 'Pertrochantérienne complexe',
+          group: 'INSTABLE',
+          stable: false,
+          freq: '31 % (la plus fréquente)',
+          shortDesc: "Même trait + traits de refend (4 fragments), PT libre et comminution postéro-interne.",
+          trajet: "Même trait pertrochantérien principal + traits de refend : fracture à 4 fragments, petit trochanter libre et fragment postéro-interne → comminution postéro-interne.",
+          deplacement: "Déplacement majeur en coxa vara, rotation externe, ascension diaphysaire et arrachement/détachement du petit trochanter (traction du psoas).",
+          trap: "C'est la fracture LA PLUS FRÉQUENTE (31 % à elle seule !). La comminution postéro-interne explique son instabilité majeure.",
+          proxTransform: 'translate(-10px, 8px) rotate(-22deg)',
+          distTransform: 'translate(10px, -18px) rotate(5deg)',
+          showPT: true,
+          show3rd: false,
+          fractureSvg: `
+            <polygon class="comminution-zone" points="258,224 276,248 258,278 242,254" fill="rgba(244, 63, 94, 0.28)" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path class="fracture-line" d="M 336 144 Q 294 202, 248 258" fill="none" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+            <path class="fracture-refend" d="M 294 198 L 340 190" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-dasharray="5 3"/>
+            <path class="fracture-refend" d="M 272 228 L 264 282" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-dasharray="5 3"/>
+          `,
+          annotationsSvg: `
+            <line x1="316" y1="192" x2="365" y2="176" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="365" y="162" width="146" height="28" rx="6" fill="var(--callout-bg)" stroke="#f59e0b"/>
+            <text x="372" y="180" font-size="10.5" font-weight="700" fill="var(--callout-text)">Traits de refend (4 frag.)</text>
+
+            <line x1="252" y1="254" x2="172" y2="254" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="8" y="236" width="166" height="38" rx="6" fill="var(--callout-bg)" stroke="#f43f5e"/>
+            <text x="16" y="252" font-size="10.2" font-weight="700" fill="var(--callout-text)">PT libre + Comminution</text>
+            <text x="16" y="266" font-size="10.2" font-weight="700" fill="#f43f5e">postéro-interne</text>
+          `,
+          vectorsSvg: `
+            <line x1="242" y1="262" x2="212" y2="244" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrRose)"/>
+            <text x="150" y="236" font-size="10" font-weight="800" fill="#f43f5e">PT libre</text>
+            <line x1="358" y1="320" x2="358" y2="265" stroke="#f43f5e" stroke-width="2.8" marker-end="url(#arrRose)"/>
+            <text x="366" y="295" font-size="10.5" font-weight="800" fill="#f43f5e">Ascension</text>
+          `
+        },
+        trochDiaph: {
+          key: 'trochDiaph',
+          name: 'Trochantéro-diaphysaire',
+          group: 'INSTABLE',
+          stable: false,
+          freq: '10 %',
+          shortDesc: "Étendue du grand trochanter à la diaphyse, souvent avec refends et 3e fragment à base externe.",
+          trajet: "Fracture étendue : part du grand trochanter et descend jusqu'à la diaphyse fémorale, souvent avec traits de refend et un 3e fragment à base externe.",
+          deplacement: "Instabilité importante avec raccourcissement, coxa vara et déplacement du 3e fragment externe.",
+          trap: "Retenir le trait très long descendant sur la diaphyse et la présence classique d'un 3e fragment à base externe (aile de papillon).",
+          proxTransform: 'translate(-8px, 6px) rotate(-14deg)',
+          distTransform: 'translate(10px, -16px) rotate(4deg)',
+          showPT: false,
+          show3rd: true,
+          fractureSvg: `
+            <path class="fracture-line" d="M 336 146 Q 305 235, 268 338" fill="none" stroke="#f43f5e" stroke-width="4" stroke-linecap="round"/>
+            <path class="fracture-refend" d="M 306 238 L 336 222" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-dasharray="5 3"/>
+            <path class="fracture-refend" d="M 284 295 L 334 326" fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-dasharray="5 3"/>
+          `,
+          annotationsSvg: `
+            <line x1="326" y1="276" x2="366" y2="276" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="366" y="260" width="146" height="34" rx="6" fill="var(--callout-bg)" stroke="#f43f5e"/>
+            <text x="373" y="274" font-size="10.2" font-weight="700" fill="var(--callout-text)">3e fragment à base</text>
+            <text x="373" y="288" font-size="10.2" font-weight="700" fill="#f43f5e">externe</text>
+
+            <line x1="274" y1="330" x2="178" y2="344" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="18" y="330" width="160" height="28" rx="6" fill="var(--callout-bg)" stroke="#f59e0b"/>
+            <text x="26" y="348" font-size="10.5" font-weight="700" fill="var(--callout-text)">Irradiation diaphysaire</text>
+          `,
+          vectorsSvg: `
+            <line x1="358" y1="355" x2="358" y2="305" stroke="#f43f5e" stroke-width="2.8" marker-end="url(#arrRose)"/>
+            <text x="366" y="334" font-size="10.5" font-weight="800" fill="#f43f5e">Raccourcissement</text>
+          `
+        },
+        sousTroch: {
+          key: 'sousTroch',
+          name: 'Sous-trochantérienne',
+          group: 'INSTABLE',
+          stable: false,
+          freq: '5 %',
+          shortDesc: "Trait en règle horizontal sous le petit trochanter. La plus exposée à la pseudarthrose.",
+          trajet: "Trait en règle horizontal, situé immédiatement sous le petit trochanter (en zone corticale diaphysaire haute).",
+          deplacement: "Déplacement important : fragment proximal attiré en flexion/abduction, fragment distal en adduction et ascension.",
+          trap: "C'est la fracture LA PLUS EXPOSÉE À LA PSEUDARTHROSE car elle siège dans une zone corticale très mal vascularisée et soumise à de fortes contraintes.",
+          proxTransform: 'translate(-8px, -6px) rotate(-14deg)',
+          distTransform: 'translate(12px, -14px) rotate(6deg)',
+          showPT: false,
+          show3rd: false,
+          fractureSvg: `
+            <rect x="264" y="294" width="69" height="18" rx="4" fill="rgba(249, 115, 22, 0.25)"/>
+            <line class="fracture-line" x1="262" y1="303" x2="336" y2="303" stroke="#f97316" stroke-width="4.2" stroke-linecap="round"/>
+          `,
+          annotationsSvg: `
+            <line x1="334" y1="303" x2="364" y2="303" stroke="#f97316" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="364" y="284" width="148" height="40" rx="6" fill="var(--callout-bg)" stroke="#f97316"/>
+            <text x="371" y="300" font-size="10.2" font-weight="700" fill="var(--callout-text)">Trait horizontal sous PT</text>
+            <text x="371" y="315" font-size="10.2" font-weight="800" fill="#f97316">Zone mal vascularisée</text>
+          `,
+          vectorsSvg: `
+            <line x1="252" y1="340" x2="220" y2="325" stroke="#f43f5e" stroke-width="2.5" marker-end="url(#arrRose)"/>
+            <text x="128" y="330" font-size="10.5" font-weight="800" fill="#f43f5e">Adduction distale</text>
+          `
+        },
+        interTroch: {
+          key: 'interTroch',
+          name: 'Intertrochantérienne',
+          group: 'INSTABLE',
+          stable: false,
+          freq: '3 %',
+          shortDesc: "Trait horizontal entre les 2 trochanters sans les détacher. Très instable dans le plan transversal.",
+          trajet: "Trait horizontal passant entre le grand trochanter et le petit trochanter sans les détacher.",
+          deplacement: "Très instable, surtout dans le plan transversal (glissement/translation horizontale des fragments).",
+          trap: "Ne pas confondre avec la sous-trochantérienne : ici le trait horizontal passe ENTRE les 2 trochanters (sans les détacher) et l'instabilité prédomine dans le plan transversal.",
+          proxTransform: 'translate(-14px, 2px) rotate(-6deg)',
+          distTransform: 'translate(16px, -4px) rotate(2deg)',
+          showPT: false,
+          show3rd: false,
+          fractureSvg: `
+            <line class="fracture-line" x1="242" y1="224" x2="342" y2="224" stroke="#f59e0b" stroke-width="4.2" stroke-linecap="round"/>
+          `,
+          annotationsSvg: `
+            <line x1="342" y1="224" x2="366" y2="224" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <rect x="366" y="206" width="146" height="38" rx="6" fill="var(--callout-bg)" stroke="#f59e0b"/>
+            <text x="373" y="222" font-size="10.2" font-weight="700" fill="var(--callout-text)">Entre GT et PT sans</text>
+            <text x="373" y="236" font-size="10.2" font-weight="800" fill="#f59e0b">les détacher</text>
+          `,
+          vectorsSvg: `
+            <line x1="230" y1="208" x2="185" y2="208" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#arrAmber)"/>
+            <line x1="350" y1="240" x2="395" y2="240" stroke="#f43f5e" stroke-width="2.6" marker-end="url(#arrRose)"/>
+            <text x="122" y="198" font-size="10.2" font-weight="800" fill="#f59e0b">Instabilité transversale</text>
+          `
+        }
+      };
+
+      const sixKeys = ['cervico', 'pertroSimple', 'pertroComplexe', 'trochDiaph', 'sousTroch', 'interTroch'];
+
+      /* ----------------------------------------------------------------------
+         2. ÉTAT GLOBAL & CONTRÔLES
+         ---------------------------------------------------------------------- */
+      let currentType = 'normal';
+      let showLandmarks = true;
+      let showTraitNotes = true;
+      let simulateDisplace = false;
+      let radioMode = false;
+
+      // Éléments DOM
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      const mainSvgStage = document.getElementById('mainSvgStage');
+      const fragProximal = document.getElementById('fragProximal');
+      const fragDistal = document.getElementById('fragDistal');
+      const fragPT = document.getElementById('fragPT');
+      const frag3rdExt = document.getElementById('frag3rdExt');
+      const fractureLayer = document.getElementById('fractureLayer');
+      const displacementVectors = document.getElementById('displacementVectors');
+      const landmarksLayer = document.getElementById('landmarksLayer');
+      const traitAnnotationsLayer = document.getElementById('traitAnnotationsLayer');
+
+      const btnLandmarks = document.getElementById('btnLandmarks');
+      const btnTraitNotes = document.getElementById('btnTraitNotes');
+      const btnDisplace = document.getElementById('btnDisplace');
+      const btnRadio = document.getElementById('btnRadio');
+
+      const infoTitle = document.getElementById('infoTitle');
+      const infoStabilityBadge = document.getElementById('infoStabilityBadge');
+      const infoFreqBadge = document.getElementById('infoFreqBadge');
+      const infoTrajet = document.getElementById('infoTrajet');
+      const infoDeplacement = document.getElementById('infoDeplacement');
+      const infoTrap = document.getElementById('infoTrap');
+
+      const typeBtns = document.querySelectorAll('.type-btn');
+      const distSegs = document.querySelectorAll('.dist-seg');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      /* ----------------------------------------------------------------------
+         3. THÈME & ONGLETS
+         ---------------------------------------------------------------------- */
+      themeToggle.addEventListener('click', () => {
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeIcon.textContent = isDark ? '🌙' : '☀️';
+        themeLabel.textContent = isDark ? 'Mode sombre' : 'Mode clair';
+      });
+
+      function switchTab(tabName) {
+        tabButtons.forEach((b) => {
+          const active = b.getAttribute('data-tab') === tabName;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        tabPanels.forEach((p) => {
+          p.classList.toggle('active', p.id === 'tab-' + tabName);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      /* ----------------------------------------------------------------------
+         4. RENDU DU SCHÉMA INTERACTIF
+         ---------------------------------------------------------------------- */
+      function renderInteractive() {
+        const d = typesData[currentType];
+
+        // Traits et annotations
+        fractureLayer.innerHTML = d.fractureSvg;
+        traitAnnotationsLayer.innerHTML = d.annotationsSvg;
+        displacementVectors.innerHTML = d.vectorsSvg;
+
+        // Visibilité des calques
+        landmarksLayer.style.opacity = showLandmarks ? '1' : '0';
+        traitAnnotationsLayer.style.opacity = showTraitNotes ? '1' : '0';
+        displacementVectors.style.opacity = (simulateDisplace && currentType !== 'normal') ? '1' : '0';
+
+        // Simulation du déplacement
+        if (simulateDisplace && currentType !== 'normal') {
+          fragProximal.style.transform = d.proxTransform;
+          fragDistal.style.transform = d.distTransform;
+          fragPT.style.opacity = d.showPT ? '1' : '0';
+          fragPT.style.transform = d.showPT ? 'translate(-14px, -10px) rotate(-18deg)' : 'none';
+          frag3rdExt.style.opacity = d.show3rd ? '1' : '0';
+          frag3rdExt.style.transform = d.show3rd ? 'translate(14px, 4px) rotate(12deg)' : 'none';
+        } else {
+          fragProximal.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          fragDistal.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          fragPT.style.opacity = d.showPT ? '0.9' : '0';
+          fragPT.style.transform = 'none';
+          frag3rdExt.style.opacity = d.show3rd ? '0.9' : '0';
+          frag3rdExt.style.transform = 'none';
+        }
+
+        // Mode radio
+        mainSvgStage.classList.toggle('radio-mode', radioMode);
+
+        // Fiche clinique
+        infoTitle.textContent = d.name;
+        infoTrajet.textContent = d.trajet;
+        infoDeplacement.textContent = d.deplacement;
+        infoTrap.textContent = d.trap;
+
+        if (d.stable === null) {
+          infoStabilityBadge.textContent = 'Référence anatomique';
+          infoStabilityBadge.className = 'status-badge badge-blue';
+          infoFreqBadge.textContent = d.freq;
+          infoFreqBadge.className = 'status-badge badge-blue';
+        } else if (d.stable) {
+          infoStabilityBadge.textContent = '● Fracture STABLE';
+          infoStabilityBadge.className = 'status-badge badge-emerald';
+          infoFreqBadge.textContent = 'Fréquence : ' + d.freq;
+          infoFreqBadge.className = 'status-badge badge-emerald';
+        } else {
+          infoStabilityBadge.textContent = '● Fracture INSTABLE';
+          infoStabilityBadge.className = 'status-badge badge-rose';
+          infoFreqBadge.textContent = 'Fréquence : ' + d.freq;
+          infoFreqBadge.className = 'status-badge badge-rose';
+        }
+
+        // Boutons actifs
+        typeBtns.forEach((btn) => {
+          const k = btn.getAttribute('data-type');
+          btn.classList.remove('active-blue', 'active-emerald', 'active-rose');
+          if (k === currentType) {
+            if (k === 'normal') btn.classList.add('active-blue');
+            else if (typesData[k].stable) btn.classList.add('active-emerald');
+            else btn.classList.add('active-rose');
+          }
+        });
+
+        distSegs.forEach((seg) => {
+          seg.classList.toggle('active-seg', seg.getAttribute('data-jump') === currentType);
+        });
+      }
+
+      // Écouteurs des 4 interrupteurs
+      btnLandmarks.addEventListener('click', () => {
+        showLandmarks = !showLandmarks;
+        btnLandmarks.classList.toggle('active', showLandmarks);
+        btnLandmarks.setAttribute('aria-pressed', String(showLandmarks));
+        renderInteractive();
+      });
+
+      btnTraitNotes.addEventListener('click', () => {
+        showTraitNotes = !showTraitNotes;
+        btnTraitNotes.classList.toggle('active', showTraitNotes);
+        btnTraitNotes.setAttribute('aria-pressed', String(showTraitNotes));
+        renderInteractive();
+      });
+
+      btnDisplace.addEventListener('click', () => {
+        simulateDisplace = !simulateDisplace;
+        btnDisplace.classList.toggle('active-amber', simulateDisplace);
+        btnDisplace.setAttribute('aria-pressed', String(simulateDisplace));
+        renderInteractive();
+      });
+
+      btnRadio.addEventListener('click', () => {
+        radioMode = !radioMode;
+        btnRadio.classList.toggle('active', radioMode);
+        btnRadio.setAttribute('aria-pressed', String(radioMode));
+        renderInteractive();
+      });
+
+      // Sélection d'un type
+      typeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentType = btn.getAttribute('data-type');
+          renderInteractive();
+        });
+      });
+
+      distSegs.forEach((seg) => {
+        seg.addEventListener('click', () => {
+          currentType = seg.getAttribute('data-jump');
+          switchTab('interactive');
+          renderInteractive();
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. ONGLET 2 : VUE D'ENSEMBLE (6 TYPES)
+         ---------------------------------------------------------------------- */
+      function buildMiniSvg(typeKey) {
+        const d = typesData[typeKey];
+        return `
+          <svg viewBox="115 70 250 320">
+            <rect x="115" y="70" width="250" height="320" fill="url(#gridPat)"/>
+            <path class="bone-outer"
+              d="M 185 82 C 150 82, 126 108, 128 140 C 130 166, 152 186, 180 188 C 196 189, 212 194, 226 208 L 254 170 C 242 158, 234 140, 232 122 C 228 96, 210 82, 185 82 Z"
+              fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+            <path class="bone-outer"
+              d="M 254 170 C 264 166, 272 156, 276 144 C 280 135, 286 130, 294 128 C 312 124, 336 134, 344 156 C 350 174, 346 204, 338 232 C 334 248, 332 266, 332 288 L 335 390 L 268 390 L 264 316 C 262 296, 256 286, 246 276 C 236 266, 236 250, 248 242 C 242 226, 234 216, 226 208 Z"
+              fill="var(--bone-fill)" stroke="var(--bone-stroke)" stroke-width="2.5"/>
+            ${d.fractureSvg}
+          </svg>
+        `;
+      }
+
+      const overviewGrid = document.getElementById('overviewGrid');
+      sixKeys.forEach((key) => {
+        const d = typesData[key];
+        const card = document.createElement('div');
+        card.className = 'mini-card';
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="status-badge ${d.stable ? 'badge-emerald' : 'badge-rose'}" style="font-size:0.72rem; padding:0.22rem 0.6rem;">${d.group}</span>
+            <span class="status-badge badge-blue" style="font-size:0.72rem; padding:0.22rem 0.6rem;">${d.freq}</span>
+          </div>
+          <div class="mini-svg-box">${buildMiniSvg(key)}</div>
+          <div class="mini-title">${d.name}</div>
+          <div class="mini-desc">${d.shortDesc}</div>
+        `;
+        card.addEventListener('click', () => {
+          currentType = key;
+          switchTab('interactive');
+          renderInteractive();
+        });
+        overviewGrid.appendChild(card);
+      });
+
+      /* ----------------------------------------------------------------------
+         6. ONGLET 3 : MINI-QUIZ VISUEL & COURS
+         ---------------------------------------------------------------------- */
+      const quizBank = [
+        {
+          visualKey: 'cervico',
+          radio: false,
+          cat: 'Schéma visuel',
+          q: 'Identifiez cette fracture selon Ramadier et Decoulx :',
+          hint: "Observez le point de départ (fossette digitale) et l'intégrité du petit trochanter.",
+          options: ['Cervico-trochantérienne', 'Pertrochantérienne simple', 'Intertrochantérienne', 'Sous-trochantérienne'],
+          correct: 0,
+          explain: "Trait simple partant du haut de la fossette digitale et finissant au bord supérieur du petit trochanter (indemne) : Cervico-trochantérienne (27 %, stable)."
+        },
+        {
+          visualKey: 'pertroComplexe',
+          radio: false,
+          cat: 'Schéma visuel',
+          q: 'Quel est ce type de fracture du massif trochantérien ?',
+          hint: 'Repérez les traits de refend et la zone postéro-interne.',
+          options: ['Pertrochantérienne simple', 'Pertrochantérienne complexe', 'Trochantéro-diaphysaire', 'Cervico-trochantérienne'],
+          correct: 1,
+          explain: "Pertrochantérienne complexe (31 %, la plus fréquente) : 4 fragments, petit trochanter libre et comminution postéro-interne (instable)."
+        },
+        {
+          visualKey: 'sousTroch',
+          radio: true,
+          cat: 'Schéma visuel (Radio)',
+          q: 'Quelle est cette fracture et son risque majeur ?',
+          hint: 'Repérez le trait horizontal situé sous le petit trochanter.',
+          options: ['Intertrochantérienne — instabilité transversale', 'Sous-trochantérienne — pseudarthrose', 'Trochantéro-diaphysaire — 3e fragment', 'Pertrochantérienne simple — coxa vara'],
+          correct: 1,
+          explain: "Sous-trochantérienne (5 %, instable) : trait horizontal sous le petit trochanter, la plus exposée à la pseudarthrose (zone très mal vascularisée)."
+        },
+        {
+          visualKey: 'interTroch',
+          radio: false,
+          cat: 'Schéma visuel',
+          q: 'Identifiez ce trait horizontal particulier :',
+          hint: 'Il passe entre les deux trochanters sans les détacher.',
+          options: ['Sous-trochantérienne', 'Intertrochantérienne', 'Cervico-trochantérienne', 'Pertrochantérienne simple'],
+          correct: 1,
+          explain: "Intertrochantérienne (3 %, instable) : trait horizontal entre les 2 trochanters sans les détacher, très instable dans le plan transversal."
+        },
+        {
+          visualKey: 'trochDiaph',
+          radio: true,
+          cat: 'Schéma visuel (Radio)',
+          q: 'Quel type présente cette irradiation basse avec 3e fragment externe ?',
+          hint: 'Le trait s’étend du grand trochanter jusqu’à la diaphyse.',
+          options: ['Pertrochantérienne complexe', 'Sous-trochantérienne', 'Trochantéro-diaphysaire', 'Pertrochantérienne simple'],
+          correct: 2,
+          explain: "Trochantéro-diaphysaire (10 %, instable) : étendue du grand trochanter à la diaphyse, souvent avec refends et un 3e fragment à base externe."
+        },
+        {
+          visualKey: 'pertroSimple',
+          radio: false,
+          cat: 'Schéma visuel',
+          q: 'Identifiez cette fracture stable :',
+          hint: "Le trait part de l'angle supéro-externe du grand trochanter.",
+          options: ['Cervico-trochantérienne', 'Pertrochantérienne simple', 'Pertrochantérienne complexe', 'Intertrochantérienne'],
+          correct: 1,
+          explain: "Pertrochantérienne simple (24 %, stable) : part de l'angle supéro-externe du GT, traverse le massif et finit au niveau du petit trochanter."
+        },
+        {
+          visualKey: null,
+          cat: 'Question de cours',
+          q: 'Quelle est la répartition globale Stables / Instables dans Ramadier & Decoulx ?',
+          hint: 'Additionnez les pourcentages des deux groupes du cours.',
+          options: ['51 % Stables / 49 % Instables', '70 % Stables / 30 % Instables', '31 % Stables / 69 % Instables', '60 % Stables / 40 % Instables'],
+          correct: 0,
+          explain: "Total exact : 51 % stables (27 % + 24 %) et 49 % instables (31 % + 10 % + 5 % + 3 %)."
+        },
+        {
+          visualKey: null,
+          cat: 'Question de cours',
+          q: 'Quelle classification est la plus utilisée en pratique mais jugée compliquée (8 sous-groupes) ?',
+          hint: 'Elle est citée en introduction en comparaison avec Ramadier et Decoulx.',
+          options: ['Bombard', 'Ender', 'Garden', 'Pauwels'],
+          correct: 1,
+          explain: "La classification d'Ender est la plus utilisée mais compliquée (8 sous-groupes), d'où l'intérêt pédagogique de Ramadier et Decoulx."
+        }
+      ];
+
+      let quizOrder = [];
+      let qIdx = 0;
+      let qScore = 0;
+      let qAnswered = false;
+
+      const quizVisualBox = document.getElementById('quizVisualBox');
+      const quizCatBadge = document.getElementById('quizCatBadge');
+      const quizQuestion = document.getElementById('quizQuestion');
+      const quizHint = document.getElementById('quizHint');
+      const quizOptions = document.getElementById('quizOptions');
+      const quizFeedback = document.getElementById('quizFeedback');
+      const quizFeedbackTitle = document.getElementById('quizFeedbackTitle');
+      const quizFeedbackText = document.getElementById('quizFeedbackText');
+      const quizNextBtn = document.getElementById('quizNextBtn');
+      const quizCounter = document.getElementById('quizCounter');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const quizProgressFill = document.getElementById('quizProgressFill');
+      const quizActiveView = document.getElementById('quizActiveView');
+      const quizEndView = document.getElementById('quizEndView');
+      const quizFinalText = document.getElementById('quizFinalText');
+      const quizRestartBtn = document.getElementById('quizRestartBtn');
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function startQuiz() {
+        quizOrder = shuffle(quizBank);
+        qIdx = 0;
+        qScore = 0;
+        quizEndView.style.display = 'none';
+        quizActiveView.style.display = 'grid';
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        qAnswered = false;
+        const item = quizOrder[qIdx];
+        quizCounter.textContent = `Question ${qIdx + 1} / ${quizOrder.length}`;
+        quizScoreBadge.textContent = `Score : ${qScore}`;
+        quizProgressFill.style.width = `${((qIdx + 1) / quizOrder.length) * 100}%`;
+        quizFeedback.classList.remove('show');
+
+        quizCatBadge.textContent = item.cat;
+        quizQuestion.textContent = item.q;
+        quizHint.textContent = item.hint;
+
+        if (item.visualKey) {
+          quizVisualBox.classList.toggle('radio-mode', Boolean(item.radio));
+          quizVisualBox.innerHTML = buildMiniSvg(item.visualKey);
+        } else {
+          quizVisualBox.classList.remove('radio-mode');
+          quizVisualBox.innerHTML = `
+            <div style="text-align:center; padding:1.5rem; color:var(--text-secondary);">
+              <div style="font-size:2.6rem; margin-bottom:0.5rem;">🩺</div>
+              <div style="font-weight:700; color:var(--text-primary);">Question théorique</div>
+              <div style="font-size:0.82rem; margin-top:0.25rem;">Classification de Ramadier &amp; Decoulx</div>
+            </div>
+          `;
+        }
+
+        quizOptions.innerHTML = '';
+        item.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => handleAnswer(idx, btn));
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleAnswer(selectedIdx, btn) {
+        if (qAnswered) return;
+        qAnswered = true;
+        const item = quizOrder[qIdx];
+        const allBtns = quizOptions.querySelectorAll('.quiz-opt-btn');
+
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === item.correct) b.classList.add('correct');
+        });
+
+        if (selectedIdx === item.correct) {
+          qScore++;
+          quizScoreBadge.textContent = `Score : ${qScore}`;
+          quizFeedbackTitle.textContent = '✅ Bonne réponse !';
+          quizFeedbackTitle.style.color = 'var(--accent-emerald)';
+        } else {
+          btn.classList.add('wrong');
+          quizFeedbackTitle.textContent = '❌ Réponse incorrecte';
+          quizFeedbackTitle.style.color = 'var(--accent-rose)';
+        }
+
+        quizFeedbackText.textContent = item.explain;
+        quizNextBtn.textContent = qIdx === quizOrder.length - 1 ? 'Voir le résultat →' : 'Question suivante →';
+        quizFeedback.classList.add('show');
+      }
+
+      quizNextBtn.addEventListener('click', () => {
+        if (qIdx < quizOrder.length - 1) {
+          qIdx++;
+          renderQuiz();
+        } else {
+          quizActiveView.style.display = 'none';
+          quizEndView.style.display = 'block';
+          const pct = Math.round((qScore / quizOrder.length) * 100);
+          quizFinalText.textContent = `Score final : ${qScore} / ${quizOrder.length} (${pct} %).`;
+        }
+      });
+
+      quizRestartBtn.addEventListener('click', startQuiz);
+
+      // Initialisation
+      renderInteractive();
+      startQuiz();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mécanismes Lésionnels — Rachis Dorso-Lombaire</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Personnalisation douce du curseur */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 9999px;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+      margin-top: -7px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    .svg-label {
+      font-family: 'Inter', sans-serif;
+      user-select: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased">
+
+  <!-- En-tête -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">
+            Orthopédie — DCEM1
+          </span>
+          <span class="text-xs text-slate-500 font-medium">Coupe sagittale (profil)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          Mécanismes lésionnels du rachis dorso-lombaire
+        </h1>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 max-w-md">
+        Sélectionnez un mécanisme et faites varier l'intensité de la force pour observer la déformation des murs vertébraux (HMA / HMP), des ligaments et du canal médullaire.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Barre de sélection des 4 mécanismes -->
+    <nav aria-label="Mécanismes lésionnels" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <button id="tab-compression" onclick="selectMechanism('compression')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-xs font-semibold uppercase tracking-wide opacity-75">Mécanisme 1</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">1. Compression pure</div>
+        <div class="text-xs opacity-80 mt-0.5">Force verticale centrée</div>
+      </button>
+
+      <button id="tab-compdist" onclick="selectMechanism('compdist')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-xs font-semibold uppercase tracking-wide opacity-75">Mécanisme 2</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">2. Compression-distraction</div>
+        <div class="text-xs opacity-80 mt-0.5">Force excentrée · Pivot nucléus</div>
+      </button>
+
+      <button id="tab-distraction" onclick="selectMechanism('distraction')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-xs font-semibold uppercase tracking-wide opacity-75">Mécanisme 3</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">3. Distraction pure</div>
+        <div class="text-xs opacity-80 mt-0.5">Axe antérieur (ceinture)</div>
+      </button>
+
+      <button id="tab-translation" onclick="selectMechanism('translation')"
+        class="mech-tab text-left p-3.5 rounded-xl border-2 transition-all duration-150 focus:outline-none">
+        <div class="text-xs font-semibold uppercase tracking-wide opacity-75">Mécanisme 4</div>
+        <div class="text-sm sm:text-base font-bold mt-0.5">4. Translation</div>
+        <div class="text-xs opacity-80 mt-0.5">Cisaillement horizontal</div>
+      </button>
+    </nav>
+
+    <!-- Grille principale : Schéma à gauche, Indicateurs + Fiche à droite -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Schéma SVG + Contrôles -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- En-tête du schéma -->
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            <h2 id="diagram-title" class="text-sm sm:text-base font-bold text-slate-800">
+              1. Compression pure
+            </h2>
+          </div>
+          <div id="live-alert" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">
+            Menace médullaire
+          </div>
+        </div>
+
+        <!-- Zone SVG -->
+        <div class="p-3 sm:p-5 bg-white">
+          <svg id="spine-svg" viewBox="0 0 600 440" class="w-full h-auto rounded-xl bg-slate-50/70 border border-slate-100" role="img" aria-label="Schéma anatomique interactif du rachis dorso-lombaire en coupe sagittale">
+            <defs>
+              <!-- Marqueur flèche force -->
+              <marker id="arrow-force" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+              </marker>
+              <!-- Marqueur flèche mesure HMA/HMP -->
+              <marker id="arrow-dim" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 4 L 0 7 z" fill="#0369a1" />
+              </marker>
+              <!-- Marqueur flèche distraction -->
+              <marker id="arrow-dist" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+              <!-- Dégradé os -->
+              <linearGradient id="bone-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <!-- Dégradé disque -->
+              <linearGradient id="disc-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" />
+                <stop offset="100%" stop-color="#7dd3fc" />
+              </linearGradient>
+            </defs>
+
+            <!-- Repères d'orientation -->
+            <text x="145" y="24" text-anchor="middle" class="svg-label fill-slate-400 text-[11px] font-semibold tracking-wider">AVANT (ANTÉRIEUR)</text>
+            <text x="455" y="24" text-anchor="middle" class="svg-label fill-slate-400 text-[11px] font-semibold tracking-wider">ARRIÈRE (POSTÉRIEUR)</text>
+            <line x1="300" y1="12" x2="300" y2="30" stroke="#cbd5e1" stroke-dasharray="3 3" />
+
+            <!-- Canal rachidien (fond) -->
+            <rect x="336" y="42" width="54" height="360" rx="8" fill="#fef3c7" fill-opacity="0.45" stroke="#fde68a" stroke-width="1" />
+
+            <!-- Moelle épinière (dynamique) -->
+            <path id="spinal-cord" d="M 363 45 C 363 140, 363 240, 363 398" fill="none" stroke="#f59e0b" stroke-width="20" stroke-linecap="round" opacity="0.85" />
+            <path id="spinal-cord-core" d="M 363 45 C 363 140, 363 240, 363 398" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" opacity="0.8" />
+
+            <!-- Zone d'impact / cisaillement médullaire -->
+            <circle id="cord-impact" cx="355" cy="255" r="14" fill="#ef4444" opacity="0" />
+
+            <!-- ==================== VERTÈBRE INFÉRIEURE (V2 - Base) ==================== -->
+            <g id="v2-group">
+              <!-- Corps vertébral inférieur (forme dynamique pour tassement / compression) -->
+              <path id="v2-body" d="M 200 245 L 320 245 L 320 355 L 200 355 Z" fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Arc postérieur inférieur (pédicule + lame + épineuse) -->
+              <path id="v2-arch" d="M 320 258 L 395 258 L 415 268 L 490 310 L 480 326 L 405 292 L 395 292 L 395 280 L 320 280 Z"
+                fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" />
+
+              <!-- Traits de fracture sur V2 (Compression pure : trait vertical + comminution) -->
+              <g id="v2-fractures-comp" opacity="0">
+                <path d="M 262 246 L 256 285 L 266 318 L 258 354" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M 256 285 L 222 302 M 266 318 L 295 304 M 262 268 L 298 258" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Fragment postérieur reculant dans le canal (Compression pure) -->
+              <path id="v2-post-fragment" d="M 294 246 L 320 246 L 320 296 L 298 282 Z"
+                fill="#fecdd3" stroke="#e11d48" stroke-width="2.2" opacity="0" />
+
+              <!-- Trait de fracture verticale de l'arc postérieur (>75% Compression pure) -->
+              <path id="v2-arch-vert-fx" d="M 412 254 L 408 296" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" opacity="0" />
+
+              <!-- Trait de fracture horizontale de l'arc postérieur (Compression-distraction / Distraction) -->
+              <path id="v2-arch-horiz-fx" d="M 388 273 L 455 290" fill="none" stroke="#e11d48" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round" opacity="0" />
+            </g>
+
+            <!-- ==================== DISQUE INTERVERTÉBRAL & NUCLÉUS ==================== -->
+            <g id="disc-group">
+              <path id="disc-shape" d="M 202 208 L 318 208 L 318 243 L 202 243 Z" fill="url(#disc-grad)" stroke="#0284c7" stroke-width="1.8" rx="4" />
+              <!-- Nucléus -->
+              <ellipse id="nucleus" cx="260" cy="225" rx="26" ry="11" fill="#0284c7" fill-opacity="0.85" />
+              <!-- Déchirure discale (Translation / Distraction) -->
+              <path id="disc-tear" d="M 205 225 L 240 220 L 275 231 L 315 224" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="4 3" opacity="0" />
+            </g>
+
+            <!-- ==================== VERTÈBRE SUPÉRIEURE (V1 - Mobile) ==================== -->
+            <g id="v1-group">
+              <!-- Corps vertébral supérieur -->
+              <path id="v1-body" d="M 200 95 L 320 95 L 320 205 L 200 205 Z" fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Arc postérieur supérieur -->
+              <path id="v1-arch" d="M 320 108 L 395 108 L 415 118 L 490 160 L 480 176 L 405 142 L 395 142 L 395 130 L 320 130 Z"
+                fill="url(#bone-grad)" stroke="#64748b" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Texte discret sur corps -->
+              <text x="260" y="154" text-anchor="middle" class="svg-label fill-slate-500 text-[11px] font-semibold">Corps V1</text>
+            </g>
+
+            <!-- ==================== LIGAMENTS ==================== -->
+            <!-- LVCA (Antérieur) -->
+            <path id="lvca-line" d="M 192 85 L 192 365" fill="none" stroke="#0d9488" stroke-width="6" stroke-linecap="round" />
+            <g id="lvca-rupture-mark" opacity="0">
+              <line x1="184" y1="220" x2="200" y2="232" stroke="#e11d48" stroke-width="3" />
+              <line x1="200" y1="220" x2="184" y2="232" stroke="#e11d48" stroke-width="3" />
+            </g>
+
+            <!-- LVCP (Postérieur du corps) -->
+            <path id="lvcp-line" d="M 327 85 L 327 365" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" />
+            <g id="lvcp-rupture-mark" opacity="0">
+              <line x1="320" y1="220" x2="334" y2="232" stroke="#e11d48" stroke-width="3" />
+              <line x1="334" y1="220" x2="320" y2="232" stroke="#e11d48" stroke-width="3" />
+            </g>
+
+            <!-- Complexe ligamentaire postérieur (inter-épineux + sus-épineux) -->
+            <g id="post-lig-group">
+              <line id="lig-inter" x1="445" y1="160" x2="445" y2="286" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="6 4" stroke-linecap="round" />
+              <line id="lig-sus" x1="486" y1="168" x2="486" y2="318" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" />
+              <!-- Rupture postérieure -->
+              <g id="post-rupture-mark" opacity="0">
+                <path d="M 435 220 L 498 228" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" />
+                <text x="506" y="232" class="svg-label fill-rose-600 text-[10px] font-bold">Rupture</text>
+              </g>
+            </g>
+
+            <!-- ==================== REPÈRES HMA & HMP ==================== -->
+            <g id="hma-measure">
+              <line id="hma-line" x1="170" y1="245" x2="170" y2="355" stroke="#0369a1" stroke-width="2" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <rect x="122" y="288" width="42" height="20" rx="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1" />
+              <text id="hma-text" x="143" y="302" text-anchor="middle" class="svg-label fill-sky-800 text-[11px] font-bold">HMA</text>
+            </g>
+
+            <g id="hmp-measure">
+              <line id="hmp-line" x1="342" y1="245" x2="342" y2="355" stroke="#0369a1" stroke-width="2" marker-start="url(#arrow-dim)" marker-end="url(#arrow-dim)" />
+              <rect x="348" y="328" width="42" height="20" rx="4" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1" />
+              <text id="hmp-text" x="369" y="342" text-anchor="middle" class="svg-label fill-sky-800 text-[11px] font-bold">HMP</text>
+            </g>
+
+            <!-- ==================== INDICATEURS DE FORCE & AXES ==================== -->
+            <!-- 1. Flèche Compression pure (centrée) -->
+            <g id="force-comp">
+              <line x1="260" y1="36" x2="260" y2="86" stroke="#e11d48" stroke-width="4.5" marker-end="url(#arrow-force)" />
+              <text x="260" y="32" text-anchor="middle" class="svg-label fill-rose-600 text-[11px] font-bold">Force centrée</text>
+            </g>
+
+            <!-- 2. Flèche Compression-distraction (excentrée + pivot nucléus) -->
+            <g id="force-compdist" opacity="0">
+              <line x1="212" y1="36" x2="212" y2="86" stroke="#e11d48" stroke-width="4.5" marker-end="url(#arrow-force)" />
+              <text x="212" y="32" text-anchor="middle" class="svg-label fill-rose-600 text-[11px] font-bold">Force excentrée</text>
+              <!-- Pivot sur le nucléus -->
+              <circle cx="260" cy="225" r="9" fill="#ffffff" stroke="#d97706" stroke-width="3" />
+              <circle cx="260" cy="225" r="3" fill="#d97706" />
+              <rect x="218" y="193" width="84" height="17" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="1" />
+              <text x="260" y="205" text-anchor="middle" class="svg-label fill-amber-800 text-[10px] font-bold">Pivot (nucléus)</text>
+              <!-- Flèche de traction arrière -->
+              <path d="M 465 200 L 465 172" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-dist)" />
+              <path d="M 465 245 L 465 273" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrow-dist)" />
+            </g>
+
+            <!-- 3. Axe antérieur Distraction pure (Ceinture de sécurité) -->
+            <g id="force-distraction" opacity="0">
+              <circle cx="105" cy="225" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4 2" />
+              <circle cx="105" cy="225" r="5" fill="#d97706" />
+              <text x="105" y="257" text-anchor="middle" class="svg-label fill-amber-800 text-[10px] font-bold">Axe antérieur</text>
+              <text x="105" y="270" text-anchor="middle" class="svg-label fill-amber-700 text-[9px] font-medium">(ceinture de sécurité)</text>
+              <!-- Flèche courbe d'enroulement -->
+              <path d="M 122 185 A 90 90 0 0 1 178 118" fill="none" stroke="#e11d48" stroke-width="3" marker-end="url(#arrow-force)" />
+              <!-- Badge LVCA intact -->
+              <rect x="115" y="368" width="108" height="20" rx="5" fill="#dcfce7" stroke="#22c55e" stroke-width="1.2" />
+              <text x="169" y="382" text-anchor="middle" class="svg-label fill-emerald-800 text-[10px] font-bold">LVCA intact ✓</text>
+            </g>
+
+            <!-- 4. Flèche Translation (horizontale) -->
+            <g id="force-translation" opacity="0">
+              <line x1="515" y1="145" x2="430" y2="145" stroke="#e11d48" stroke-width="4.5" marker-end="url(#arrow-force)" />
+              <text x="485" y="133" text-anchor="middle" class="svg-label fill-rose-600 text-[11px] font-bold">Force horizontale</text>
+            </g>
+
+            <!-- ==================== LÉGENDES ANATOMIQUES FIXES ==================== -->
+            <g class="svg-label text-[10px] font-semibold">
+              <!-- LVCA -->
+              <text x="184" y="80" text-anchor="end" class="fill-teal-700">LVCA</text>
+              <!-- LVCP -->
+              <text x="327" y="78" text-anchor="middle" class="fill-indigo-700">LVCP</text>
+              <!-- Moelle -->
+              <text x="363" y="418" text-anchor="middle" class="fill-amber-700">Moelle épinière</text>
+              <!-- Complexe postérieur -->
+              <text x="502" y="346" text-anchor="middle" class="fill-violet-700">Complexe lig.</text>
+              <text x="502" y="358" text-anchor="middle" class="fill-violet-700">postérieur</text>
+              <!-- Corps V2 -->
+              <text x="260" y="372" text-anchor="middle" class="fill-slate-500">Corps V2</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Barre de contrôle (Curseur + Boutons) -->
+        <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="force-slider" class="text-sm font-semibold text-slate-700">
+              Intensité de la force
+            </label>
+            <span id="force-value" class="text-sm font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full">
+              0 %
+            </span>
+          </div>
+          <input id="force-slider" type="range" min="0" max="100" value="0" class="w-full" />
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div class="flex items-center gap-2">
+              <button id="btn-animate" onclick="toggleAnimation()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                <span id="btn-animate-label">▶ Animer</span>
+              </button>
+              <button onclick="resetSimulation()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-semibold transition-colors">
+                ↺ Réinitialiser
+              </button>
+            </div>
+            <span id="stage-hint" class="text-xs text-slate-500 font-medium">
+              État initial (rachis intact)
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Colonne Droite : Indicateurs temps réel + Fiche récapitulative -->
+      <aside class="lg:col-span-5 space-y-5">
+
+        <!-- Panneau des 4 indicateurs dynamiques -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+            Indicateurs en temps réel
+          </h3>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- HMA -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">HMA (Mur antérieur)</div>
+              <div id="badge-hma" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">
+                Normale
+              </div>
+            </div>
+
+            <!-- HMP -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">HMP (Mur postérieur)</div>
+              <div id="badge-hmp" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">
+                Normale
+              </div>
+            </div>
+
+            <!-- LVCA -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">LVCA (Lig. antérieur)</div>
+              <div id="badge-lvca" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800">
+                Intact
+              </div>
+            </div>
+
+            <!-- Instabilité -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-semibold text-slate-500">Instabilité</div>
+              <div id="badge-instab" class="mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-200 text-slate-700">
+                Aucune (0 %)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fiche récapitulative du cours -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 id="card-title" class="text-base font-bold text-slate-900">
+              Fiche : Compression pure
+            </h3>
+            <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full">
+              À retenir
+            </span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Mécanisme</div>
+              <p id="card-mecanisme" class="text-slate-700 mt-0.5 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Conséquences anatomiques</div>
+              <p id="card-anatomie" class="text-slate-700 mt-0.5 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-400">Risque neurologique</div>
+              <p id="card-neuro" class="text-slate-700 mt-0.5 leading-relaxed"></p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Type d'instabilité</div>
+              <p id="card-instab" class="text-slate-800 font-semibold mt-0.5 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // ==================== DONNÉES PÉDAGOGIQUES (COURS DCEM1) ====================
+    const MECHANISMS = {
+      compression: {
+        title: "1. Compression pure",
+        mecanisme: "Force de compression verticale centrée. Le nucléus est l'agent lésionnel du corps vertébral.",
+        anatomie: "Trait vertical (frontal ou sagittal), puis comminution périphérique isolant un fragment postérieur constant. HMA et HMP sont diminuées. Si la force est intense (> 75 %), fracture verticale de l'arc postérieur (atteinte des 3 colonnes).",
+        neuro: "Présence constante d'un fragment postérieur reculant dans le canal rachidien, pouvant entraîner des lésions neurologiques par compression directe.",
+        instab: "Instabilité transitoire, purement osseuse (disparaît après consolidation)."
+      },
+      compdist: {
+        title: "2. Compression-distraction",
+        mecanisme: "Force de compression excentrée vers l'avant par rapport au nucléus, qui se comporte comme un pivot.",
+        anatomie: "En avant du pivot : simple tassement antérieur (HMA toujours diminuée). En arrière du pivot : HMP normale ou augmentée ; si la force suffit, lésions par traction postérieure (fracture horizontale de l'arc postérieur ou lésions disco-ligamentaires).",
+        neuro: "Variable selon l'importance du recul ou de l'ouverture postérieure et du déplacement secondaire.",
+        instab: "Dépend de l'existence de lésions postérieures (fracture horizontale de l'arc postérieur ou lésions disco-ligamentaires)."
+      },
+      distraction: {
+        title: "3. Distraction pure",
+        mecanisme: "Force de traction isolée lorsque le rachis s'enroule autour d'un axe antérieur (mécanisme typique de la ceinture de sécurité).",
+        anatomie: "Les lésions en tension progressent d'arrière en avant et intéressent les 3 colonnes (ligamentaires pures, osseuses pures ou mixtes). HMP normale ou augmentée. Le LVCA reste intact.",
+        neuro: "Risque d'étirement médullaire ou de déplacement si l'ouverture postérieure est importante.",
+        instab: "Relativement stable en extension car le ligament vertébral commun antérieur (LVCA) est intact."
+      },
+      translation: {
+        title: "4. Translation",
+        mecanisme: "Force importante agissant dans le plan horizontal, créant un cisaillement et un décalage.",
+        anatomie: "Perte de l'alignement des corps vertébraux avec déplacement horizontal. Toutes les structures sont lésées : disque et/ou corps vertébral, LVCP, complexe ligamentaire ou arc postérieur.",
+        neuro: "Risque neurologique maximal par cisaillement direct du canal rachidien et de la moelle épinière.",
+        instab: "Instabilité majeure. Tout mécanisme avec translation surajoutée aboutit à une luxation ou fracture-luxation."
+      }
+    };
+
+    // ==================== ÉTAT DE L'APPLICATION ====================
+    let currentMech = 'compression';
+    let intensity = 0; // 0 à 100
+    let isAnimating = false;
+    let animFrameId = null;
+
+    // Éléments DOM
+    const slider = document.getElementById('force-slider');
+    const forceValueEl = document.getElementById('force-value');
+    const stageHintEl = document.getElementById('stage-hint');
+    const liveAlertEl = document.getElementById('live-alert');
+    const btnAnimateLabel = document.getElementById('btn-animate-label');
+
+    // Éléments SVG
+    const v1Group = document.getElementById('v1-group');
+    const v2Body = document.getElementById('v2-body');
+    const v2FracturesComp = document.getElementById('v2-fractures-comp');
+    const v2PostFragment = document.getElementById('v2-post-fragment');
+    const v2ArchVertFx = document.getElementById('v2-arch-vert-fx');
+    const v2ArchHorizFx = document.getElementById('v2-arch-horiz-fx');
+    const discShape = document.getElementById('disc-shape');
+    const nucleus = document.getElementById('nucleus');
+    const discTear = document.getElementById('disc-tear');
+    const lvcaLine = document.getElementById('lvca-line');
+    const lvcaRupture = document.getElementById('lvca-rupture-mark');
+    const lvcpLine = document.getElementById('lvcp-line');
+    const lvcpRupture = document.getElementById('lvcp-rupture-mark');
+    const ligInter = document.getElementById('lig-inter');
+    const ligSus = document.getElementById('lig-sus');
+    const postRupture = document.getElementById('post-rupture-mark');
+    const spinalCord = document.getElementById('spinal-cord');
+    const spinalCordCore = document.getElementById('spinal-cord-core');
+    const cordImpact = document.getElementById('cord-impact');
+    const hmaLine = document.getElementById('hma-line');
+    const hmpLine = document.getElementById('hmp-line');
+
+    // Groupes de forces
+    const forceGroups = {
+      compression: document.getElementById('force-comp'),
+      compdist: document.getElementById('force-compdist'),
+      distraction: document.getElementById('force-distraction'),
+      translation: document.getElementById('force-translation')
+    };
+
+    // ==================== SÉLECTION DU MÉCANISME ====================
+    function selectMechanism(mech) {
+      stopAnimation();
+      currentMech = mech;
+
+      // Mise à jour visuelle des onglets
+      document.querySelectorAll('.mech-tab').forEach(btn => {
+        btn.classList.remove('bg-sky-600', 'text-white', 'border-sky-600', 'shadow-md');
+        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-sky-300');
+      });
+      const activeBtn = document.getElementById(`tab-${mech}`);
+      activeBtn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-sky-300');
+      activeBtn.classList.add('bg-sky-600', 'text-white', 'border-sky-600', 'shadow-md');
+
+      // Mise à jour de la fiche récapitulative
+      const data = MECHANISMS[mech];
+      document.getElementById('diagram-title').textContent = data.title;
+      document.getElementById('card-title').textContent = `Fiche : ${data.title.slice(3)}`;
+      document.getElementById('card-mecanisme').textContent = data.mecanisme;
+      document.getElementById('card-anatomie').textContent = data.anatomie;
+      document.getElementById('card-neuro').textContent = data.neuro;
+      document.getElementById('card-instab').textContent = data.instab;
+
+      // Afficher uniquement les vecteurs de force du mécanisme actif
+      Object.keys(forceGroups).forEach(k => {
+        forceGroups[k].setAttribute('opacity', k === mech ? '1' : '0');
+      });
+
+      // Réinitialiser le curseur à 65% pour montrer immédiatement le mécanisme, ou garder fluide
+      intensity = 65;
+      slider.value = intensity;
+      updateVisualization();
+    }
+
+    // ==================== MISE À JOUR DU SCHÉMA & BADGES ====================
+    function updateVisualization() {
+      const t = intensity / 100; // 0.0 à 1.0
+      forceValueEl.textContent = `${Math.round(intensity)} %`;
+
+      // Réinitialisation des éléments dynamiques
+      v1Group.setAttribute('transform', '');
+      v2Body.setAttribute('d', 'M 200 245 L 320 245 L 320 355 L 200 355 Z');
+      v2FracturesComp.setAttribute('opacity', '0');
+      v2PostFragment.setAttribute('opacity', '0');
+      v2PostFragment.setAttribute('transform', '');
+      v2ArchVertFx.setAttribute('opacity', '0');
+      v2ArchHorizFx.setAttribute('opacity', '0');
+      discShape.setAttribute('d', 'M 202 208 L 318 208 L 318 243 L 202 243 Z');
+      nucleus.setAttribute('cx', '260');
+      nucleus.setAttribute('cy', '225');
+      discTear.setAttribute('opacity', '0');
+      lvcaLine.setAttribute('d', 'M 192 85 L 192 365');
+      lvcaLine.setAttribute('stroke', '#0d9488');
+      lvcaLine.setAttribute('stroke-width', '6');
+      lvcaRupture.setAttribute('opacity', '0');
+      lvcpLine.setAttribute('d', 'M 327 85 L 327 365');
+      lvcpRupture.setAttribute('opacity', '0');
+      ligInter.setAttribute('y1', '160');
+      ligInter.setAttribute('x1', '445');
+      ligSus.setAttribute('y1', '168');
+      ligSus.setAttribute('x1', '486');
+      postRupture.setAttribute('opacity', '0');
+      spinalCord.setAttribute('d', 'M 363 45 C 363 140, 363 240, 363 398');
+      spinalCordCore.setAttribute('d', 'M 363 45 C 363 140, 363 240, 363 398');
+      cordImpact.setAttribute('opacity', '0');
+      hmaLine.setAttribute('y1', '245');
+      hmaLine.setAttribute('y2', '355');
+      hmpLine.setAttribute('y1', '245');
+      hmpLine.setAttribute('y2', '355');
+      liveAlertEl.classList.add('hidden');
+
+      // 1. COMPRESSION PURE
+      if (currentMech === 'compression') {
+        const squash = t * 28; // écrasement vertical
+        v1Group.setAttribute('transform', `translate(0, ${squash})`);
+
+        // Disque et nucléus s'enfoncent dans le plateau supérieur de V2
+        const topY = 245 + squash;
+        discShape.setAttribute('d', `M 202 ${208 + squash} L 318 ${208 + squash} L 318 ${topY - 2} L 202 ${topY - 2} Z`);
+        nucleus.setAttribute('cy', `${225 + squash + t * 14}`);
+
+        // Corps V2 écrasé (HMA et HMP diminuées)
+        v2Body.setAttribute('d', `M ${200 - t * 6} ${topY} L ${320 + t * 4} ${topY} L ${320 + t * 4} 355 L ${200 - t * 6} 355 Z`);
+
+        // Repères HMA et HMP diminuent
+        hmaLine.setAttribute('y1', `${topY}`);
+        hmpLine.setAttribute('y1', `${topY}`);
+
+        // Trait vertical + comminution dès 20%
+        if (t > 0.15) {
+          v2FracturesComp.setAttribute('opacity', `${Math.min(1, (t - 0.15) * 1.5)}`);
+        }
+
+        // Recul du fragment postérieur dans le canal
+        if (t > 0.25) {
+          const retro = (t - 0.25) * 44; // recul vers la droite (canal)
+          v2PostFragment.setAttribute('opacity', '1');
+          v2PostFragment.setAttribute('transform', `translate(${retro}, ${squash * 0.7})`);
+
+          // Compression de la moelle
+          const bend = Math.min(24, retro * 0.75);
+          const cordPath = `M 363 45 C 363 180, ${363 + bend} 255, ${363 + bend} 275 C ${363 + bend} 305, 363 340, 363 398`;
+          spinalCord.setAttribute('d', cordPath);
+          spinalCordCore.setAttribute('d', cordPath);
+          cordImpact.setAttribute('cx', `${355 + bend * 0.5}`);
+          cordImpact.setAttribute('cy', `${270 + squash * 0.4}`);
+          cordImpact.setAttribute('opacity', `${Math.min(0.65, (t - 0.25) * 0.9)}`);
+
+          liveAlertEl.textContent = "Recul du fragment postérieur";
+          liveAlertEl.classList.remove('hidden');
+        }
+
+        // Fracture verticale de l'arc postérieur à forte intensité (> 75%)
+        if (t > 0.75) {
+          v2ArchVertFx.setAttribute('opacity', '1');
+          stageHintEl.textContent = "Force intense (> 75 %) : fracture verticale de l'arc postérieur (3 colonnes)";
+        } else if (t > 0.25) {
+          stageHintEl.textContent = "Comminution + recul du fragment postérieur vers le canal";
+        } else {
+          stageHintEl.textContent = "Mise en charge axiale centrée sur le nucléus";
+        }
+
+        setBadges(
+          t > 0.1 ? { text: "Diminuée ↓", style: "rose" } : { text: "Normale", style: "slate" },
+          t > 0.1 ? { text: "Diminuée ↓", style: "rose" } : { text: "Normale", style: "slate" },
+          { text: "Intact", style: "emerald" },
+          t > 0.1 ? { text: "Transitoire (osseuse)", style: "amber" } : { text: "Aucune (0 %)", style: "slate" }
+        );
+      }
+
+      // 2. COMPRESSION-DISTRACTION
+      else if (currentMech === 'compdist') {
+        const angle = -t * 18; // flexion antérieure autour du pivot (260, 225)
+        v1Group.setAttribute('transform', `rotate(${angle}, 260, 225)`);
+
+        // Écrasement antérieur de V2 (HMA diminue, HMP normale ou légèrement augmentée)
+        const antDrop = t * 34;
+        const postLift = t * 4;
+        v2Body.setAttribute('d', `M 200 ${245 + antDrop} L 320 ${245 - postLift} L 320 355 L 200 355 Z`);
+
+        // Disque en coin
+        discShape.setAttribute('d', `M 202 ${208 + antDrop * 0.6} L 318 ${208 - t * 14} L 318 ${243 - postLift} L 202 ${243 + antDrop} Z`);
+
+        // Repères HMA / HMP
+        hmaLine.setAttribute('y1', `${245 + antDrop}`);
+        hmpLine.setAttribute('y1', `${245 - postLift}`);
+
+        // Étirement des ligaments postérieurs
+        ligInter.setAttribute('y1', `${160 - t * 38}`);
+        ligSus.setAttribute('y1', `${168 - t * 46}`);
+
+        if (t > 0.45) {
+          postRupture.setAttribute('opacity', '1');
+          v2ArchHorizFx.setAttribute('opacity', `${Math.min(1, (t - 0.45) * 2)}`);
+          stageHintEl.textContent = "Tassement antérieur + lésion postérieure en traction";
+        } else if (t > 0.1) {
+          stageHintEl.textContent = "Tassement antérieur isolé en avant du pivot (nucléus)";
+        } else {
+          stageHintEl.textContent = "État initial (rachis intact)";
+        }
+
+        setBadges(
+          t > 0.1 ? { text: "Diminuée ↓", style: "rose" } : { text: "Normale", style: "slate" },
+          t > 0.3 ? { text: "Normale / Augmentée ↑", style: "sky" } : { text: "Normale", style: "slate" },
+          { text: "Intact", style: "emerald" },
+          t > 0.45 ? { text: "Selon lésions post.", style: "amber" } : (t > 0.1 ? { text: "Stable (tassement simple)", style: "emerald" } : { text: "Aucune (0 %)", style: "slate" })
+        );
+      }
+
+      // 3. DISTRACTION PURE
+      else if (currentMech === 'distraction') {
+        // Enroulement autour de l'axe antérieur (105, 225)
+        const angle = -t * 20;
+        v1Group.setAttribute('transform', `rotate(${angle}, 105, 225)`);
+
+        // Ouverture progressive d'arrière en avant
+        const openBack = t * 42;
+        const openFront = t * 10;
+        discShape.setAttribute('d', `M 202 ${208 - openFront} L 318 ${208 - openBack} L 318 243 L 202 243 Z`);
+        nucleus.setAttribute('cy', `${225 - openBack * 0.3}`);
+
+        // HMP normale ou augmentée (ouverture postérieure)
+        hmpLine.setAttribute('y1', `${245 - t * 10}`);
+
+        // LVCA mis en évidence en vert vif (intact, stabilité en extension)
+        lvcaLine.setAttribute('stroke', '#16a34a');
+        lvcaLine.setAttribute('stroke-width', '7.5');
+
+        // Progression d'arrière en avant :
+        ligInter.setAttribute('y1', `${160 - t * 55}`);
+        ligSus.setAttribute('y1', `${168 - t * 65}`);
+
+        if (t > 0.25) {
+          postRupture.setAttribute('opacity', '1');
+          v2ArchHorizFx.setAttribute('opacity', `${Math.min(1, (t - 0.25) * 1.6)}`);
+        }
+        if (t > 0.55) {
+          lvcpRupture.setAttribute('opacity', '1');
+          discTear.setAttribute('opacity', '1');
+          stageHintEl.textContent = "Progression d'arrière en avant (3 colonnes) · LVCA intact";
+        } else if (t > 0.25) {
+          stageHintEl.textContent = "Ouverture postérieure en tension (colonne postérieure)";
+        } else {
+          stageHintEl.textContent = "Enroulement autour de l'axe antérieur (ceinture)";
+        }
+
+        setBadges(
+          { text: "Normale", style: "slate" },
+          t > 0.15 ? { text: "Normale / Augmentée ↑", style: "sky" } : { text: "Normale", style: "slate" },
+          { text: "Intact (stable en ext.)", style: "emerald" },
+          t > 0.15 ? { text: "Stable en extension", style: "sky" } : { text: "Aucune (0 %)", style: "slate" }
+        );
+      }
+
+      // 4. TRANSLATION
+      else if (currentMech === 'translation') {
+        const shiftX = -t * 52; // glissement horizontal vers l'avant
+        v1Group.setAttribute('transform', `translate(${shiftX}, 0)`);
+
+        // Cisaillement du disque
+        discShape.setAttribute('d', `M ${202 + shiftX} 208 L ${318 + shiftX} 208 L 318 243 L 202 243 Z`);
+        nucleus.setAttribute('cx', `${260 + shiftX * 0.5}`);
+
+        // Décalage des ligaments et ruptures complètes
+        lvcaLine.setAttribute('d', `M ${192 + shiftX} 85 L ${192 + shiftX} 215 M 192 238 L 192 365`);
+        lvcpLine.setAttribute('d', `M ${327 + shiftX} 85 L ${327 + shiftX} 215 M 327 238 L 327 365`);
+        ligInter.setAttribute('x1', `${445 + shiftX}`);
+        ligSus.setAttribute('x1', `${486 + shiftX}`);
+
+        if (t > 0.2) {
+          lvcaRupture.setAttribute('opacity', '1');
+          lvcpRupture.setAttribute('opacity', '1');
+          postRupture.setAttribute('opacity', '1');
+          discTear.setAttribute('opacity', '1');
+
+          // Cisaillement de la moelle épinière
+          const cordPath = `M ${363 + shiftX * 0.85} 45 L ${363 + shiftX * 0.85} 210 C ${363 + shiftX * 0.85} 230, 363 230, 363 250 L 363 398`;
+          spinalCord.setAttribute('d', cordPath);
+          spinalCordCore.setAttribute('d', cordPath);
+          cordImpact.setAttribute('cx', `${363 + shiftX * 0.45}`);
+          cordImpact.setAttribute('cy', '228');
+          cordImpact.setAttribute('opacity', `${Math.min(0.75, t * 0.85)}`);
+
+          liveAlertEl.textContent = "Cisaillement médullaire majeur";
+          liveAlertEl.classList.remove('hidden');
+          stageHintEl.textContent = "Perte d'alignement horizontal · Rupture de toutes les structures";
+        } else {
+          stageHintEl.textContent = "Cisaillement dans le plan horizontal";
+        }
+
+        setBadges(
+          t > 0.2 ? { text: "Perte d'alignement", style: "rose" } : { text: "Normale", style: "slate" },
+          t > 0.2 ? { text: "Perte d'alignement", style: "rose" } : { text: "Normale", style: "slate" },
+          t > 0.2 ? { text: "Rompu ✕", style: "rose" } : { text: "Intact", style: "emerald" },
+          t > 0.15 ? { text: "Majeure (luxation)", style: "rose" } : { text: "Aucune (0 %)", style: "slate" }
+        );
+      }
+    }
+
+    // Utilitaire de style des badges
+    function setBadges(hma, hmp, lvca, instab) {
+      applyBadge('badge-hma', hma);
+      applyBadge('badge-hmp', hmp);
+      applyBadge('badge-lvca', lvca);
+      applyBadge('badge-instab', instab);
+    }
+
+    function applyBadge(id, cfg) {
+      const el = document.getElementById(id);
+      const styles = {
+        slate: "bg-slate-200 text-slate-700",
+        sky: "bg-sky-100 text-sky-800",
+        emerald: "bg-emerald-100 text-emerald-800",
+        amber: "bg-amber-100 text-amber-800",
+        rose: "bg-rose-100 text-rose-800"
+      };
+      el.className = `mt-1.5 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold ${styles[cfg.style] || styles.slate}`;
+      el.textContent = cfg.text;
+    }
+
+    // ==================== ANIMATION & CONTRÔLES ====================
+    slider.addEventListener('input', (e) => {
+      stopAnimation();
+      intensity = Number(e.target.value);
+      updateVisualization();
+    });
+
+    function toggleAnimation() {
+      if (isAnimating) {
+        stopAnimation();
+      } else {
+        if (intensity >= 100) intensity = 0;
+        isAnimating = true;
+        btnAnimateLabel.textContent = "⏸ Pause";
+        stepAnimation();
+      }
+    }
+
+    function stepAnimation() {
+      if (!isAnimating) return;
+      intensity += 0.85;
+      if (intensity >= 100) {
+        intensity = 100;
+        slider.value = 100;
+        updateVisualization();
+        stopAnimation();
+        return;
+      }
+      slider.value = intensity;
+      updateVisualization();
+      animFrameId = requestAnimationFrame(stepAnimation);
+    }
+
+    function stopAnimation() {
+      isAnimating = false;
+      btnAnimateLabel.textContent = "▶ Animer";
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+    }
+
+    function resetSimulation() {
+      stopAnimation();
+      intensity = 0;
+      slider.value = 0;
+      updateVisualization();
+    }
+
+    // Initialisation au chargement
+    selectMechanism('compression');
+  </script>
+</body>
+</html>
