@@ -7,8 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script data-goatcounter="https://orgems.goatcounter.com/count" async src="//gc.zgo.at/count.js">
-  </script>
+  <script data-goatcounter="https://orgems.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
     /* ==========================================================================
        DESIGN TOKENS & THÈMES (SOMBRE PAR DÉFAUT / CLAIR)
@@ -36,6 +35,8 @@
       --accent-indigo-soft: rgba(129, 140, 248, 0.15);
       --accent-amber: #f59e0b;
       --accent-amber-soft: rgba(245, 158, 11, 0.15);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.15);
 
       --bone-stroke: #38bdf8;
       --bone-fill: rgba(56, 189, 248, 0.14);
@@ -72,6 +73,8 @@
       --accent-indigo-soft: rgba(79, 70, 229, 0.12);
       --accent-amber: #d97706;
       --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
 
       --bone-stroke: #0284c7;
       --bone-fill: rgba(2, 132, 199, 0.1);
@@ -496,6 +499,8 @@
     .tag-meca { background: var(--accent-blue-soft); color: var(--accent-blue); }
     .tag-classif { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
     .tag-schema { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .tag-physio { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .tag-clinique { background: var(--accent-rose-soft); color: var(--accent-rose); }
 
     .module-title {
       font-size: 0.86rem;
@@ -596,7 +601,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="search-input" class="search-input" type="search" placeholder="Rechercher un os, une classification (Tile, Magerl, Garden, Duparc, FEIR...)" />
+        <input id="search-input" class="search-input" type="search" placeholder="Rechercher un os, une classification (Tile, Magerl, Garden, Duparc, Lachman, FEIR...)" />
       </div>
 
       <div class="filter-group" id="region-filters">
@@ -811,8 +816,8 @@
           },
           {
             id: "genou",
-            name: "Genou — Plateaux Tibiaux",
-            subtitle: "Plateaux tibiaux, extrémité inférieure du fémur & rotule",
+            name: "Genou",
+            subtitle: "Plateaux tibiaux & entorses graves (ligaments)",
             icon: "genou",
             status: "ready",
             modules: [
@@ -824,11 +829,39 @@
                 file: "m_canismes_l_sionnels_des_fractures_des_plateaux_tibiaux (2).html"
               },
               {
-                title: "Classification de Duparc et Ficat",
+                title: "Classification de Duparc et Ficat — Plateaux Tibiaux",
                 desc: "Unitubérositaires, bitubérositaires, spino-tubérositaires & fractures postérieures (5 groupes)",
                 tag: "Classification",
                 tagType: "tag-classif",
                 file: "classification_de_duparc_et_ficat_plateaux_tibiaux.html"
+              },
+              {
+                title: "Stabilité passive du genou — 3 plans de l'espace",
+                desc: "Plans sagittal, frontal et rotatoire + stabilité active (entorses graves)",
+                tag: "Physiologie",
+                tagType: "tag-physio",
+                file: "stabilit_passive_du_genou_3_plans_de_l_espace (1).html"
+              },
+              {
+                title: "Physiologie de la stabilité du genou selon la position",
+                desc: "Interaction entre pivot central (LCA / LCP) et points d'angle (PAPI / PAPE)",
+                tag: "Physiologie",
+                tagType: "tag-physio",
+                file: "physiologie_de_la_stabilit_du_genou_selon_la_position.html"
+              },
+              {
+                title: "Mécanismes & classification — Entorses graves du genou",
+                desc: "Choc direct/indirect, positions extrêmes, pivot central, triades, pentades & luxation",
+                tag: "Classification",
+                tagType: "tag-classif",
+                file: "m_canismes_et_classification_des_entorses_graves_du_genou.html"
+              },
+              {
+                title: "Tests cliniques de laxité du genou",
+                desc: "Lachman, laxité frontale (varus/valgus), tiroirs & manœuvres diagnostiques interactives",
+                tag: "Clinique",
+                tagType: "tag-clinique",
+                file: "tests_cliniques_de_laxit_du_genou.html"
               }
             ]
           },
