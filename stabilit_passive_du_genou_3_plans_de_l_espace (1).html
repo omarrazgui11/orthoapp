@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stabilité Passive du Genou — 3 Plans de l'Espace</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Styles personnalisés pour les curseurs et les interactions SVG */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0d9488 0%, #4f46e5 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #0d9488;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #0f172a;
+      border-color: #2dd4bf;
+    }
+    .interactive-part {
+      cursor: pointer;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .interactive-part:hover {
+      filter: drop-shadow(0 0 6px rgba(13, 148, 136, 0.55));
+    }
+    @keyframes tensionPulse {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.55; }
+    }
+    .taut-ligament {
+      animation: tensionPulse 1s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+  <!-- En-tête fixe -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-teal-600 dark:bg-teal-500 text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Stabilité Passive du Genou
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Schémas anatomiques interactifs dans les 3 plans de l'espace (Sagittal, Frontal, Rotatoire)
+          </p>
+        </div>
+      </div>
+
+      <!-- Boutons d'action de l'en-tête -->
+      <div class="flex items-center gap-2.5">
+        <!-- Bouton d'ouverture de la fenêtre 1.2 Stabilité active -->
+        <button id="openActiveBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-sm transition-all"
+          aria-label="Ouvrir la fenêtre de la stabilité active du genou">
+          <span>💪</span>
+          <span>1.2 Stabilité active</span>
+        </button>
+
+        <!-- Bouton Mode Sombre / Clair -->
+        <button id="themeToggle" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all shadow-sm"
+          aria-label="Basculer entre le mode clair et le mode sombre">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Mode Sombre</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Sélecteur des 3 plans de l'espace -->
+    <section aria-label="Sélection du plan anatomique">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <!-- Plan 1 : Sagittal -->
+        <button data-plane="sagittal" type="button"
+          class="plane-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-base">1. Plan Sagittal</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">
+              Pivot central
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            LCA (horizontal, isométrique) &amp; LCP (vertical, très puissant)
+          </p>
+        </button>
+
+        <!-- Plan 2 : Frontal -->
+        <button data-plane="frontal" type="button"
+          class="plane-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-base">2. Plan Frontal</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+              Collatéraux
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            LLI (sup./prof.) &amp; Capsule préligamentaire + LLE (Valgus / Varus)
+          </p>
+        </button>
+
+        <!-- Plan 3 : Rotatoire -->
+        <button data-plane="rotatoire" type="button"
+          class="plane-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-extrabold text-base">3. Plan Rotatoire</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">
+              Points d'angle
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            PAPI (4 éléments) &amp; PAPE (4 éléments) — Contrôle rotation externe
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Zone principale : Schéma SVG interactif (Gauche) + Fiche détaillée cliquable (Droite) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Schéma Anatomique & Contrôles Biomécaniques -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <!-- En-tête du schéma -->
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="viewDot" class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+            <span id="viewHeaderTitle" class="text-sm font-bold text-slate-700 dark:text-slate-200">
+              Plan Sagittal — Coupe médiane du genou droit
+            </span>
+          </div>
+          <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
+            Cliquez sur une structure pour la cibler
+          </span>
+        </div>
+
+        <!-- Conteneur des 3 SVGs -->
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-slate-900 dark:to-slate-950 p-3 sm:p-5 flex justify-center">
+
+          <!-- ===============================================================
+               SVG 1 : PLAN SAGITTAL (LCA + LCP + Isométrie en flexion)
+               =============================================================== -->
+          <svg id="svgSagittal" viewBox="0 0 500 420" class="w-full max-w-[510px] h-auto select-none" role="img" aria-label="Schéma interactif du plan sagittal : LCA et LCP">
+            <defs>
+              <linearGradient id="boneSag" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <filter id="shSag" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Repères d'orientation -->
+            <rect x="14" y="10" width="124" height="24" rx="8" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="76" y="26" text-anchor="middle" class="text-[11px] font-bold fill-sky-800 dark:fill-sky-300">AVANT (Antérieur)</text>
+            <rect x="362" y="10" width="124" height="24" rx="8" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="424" y="26" text-anchor="middle" class="text-[11px] font-bold fill-indigo-800 dark:fill-indigo-300">ARRIÈRE (Postérieur)</text>
+
+            <!-- Fémur (fixe en haut) -->
+            <g filter="url(#shSag)">
+              <path d="M 196 34 L 284 34 L 288 100 C 318 112, 342 134, 336 170 C 330 202, 292 212, 246 210 C 198 208, 174 188, 180 158 C 184 138, 194 122, 196 100 Z"
+                fill="url(#boneSag)" stroke="#475569" stroke-width="2.2" />
+              <!-- Échancrure intercondylienne -->
+              <path d="M 204 146 C 228 126, 286 128, 308 158 C 316 178, 304 198, 274 200 C 238 202, 206 190, 204 146 Z"
+                fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.75" />
+              <text x="242" y="68" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- Rotule (Patella) -->
+            <path id="sagPatella" d="M 116 128 C 134 122, 144 142, 140 170 C 136 190, 120 198, 110 186 C 102 174, 102 138, 116 128 Z"
+              fill="url(#boneSag)" stroke="#64748b" stroke-width="2" />
+
+            <!-- Groupe Tibia qui pivote selon le curseur de flexion -->
+            <g id="sagTibiaGroup" filter="url(#shSag)">
+              <path d="M 170 236 C 188 230, 220 230, 238 228 L 250 218 L 260 228 C 288 230, 316 232, 322 240 C 326 254, 310 278, 298 300 L 296 396 L 210 396 L 208 302 C 192 288, 172 274, 166 258 C 162 248, 164 240, 170 236 Z"
+                fill="url(#boneSag)" stroke="#475569" stroke-width="2.2" />
+              <text x="252" y="356" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+            </g>
+
+            <!-- LCP (Ligament Croisé Postérieur — très puissant, trajet presque vertical) -->
+            <g id="svgPartLcp" data-item="lcp" class="interactive-part">
+              <line id="lcpLine" x1="252" y1="162" x2="300" y2="236" stroke="#4f46e5" stroke-width="14" stroke-linecap="round" opacity="0.92" />
+              <line id="lcpCore" x1="252" y1="162" x2="300" y2="236" stroke="#c7d2fe" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4" />
+              <!-- Points d'insertion LCP -->
+              <circle id="lcpInsFem" cx="252" cy="162" r="5" fill="#312e81" stroke="#fff" stroke-width="1.5" />
+              <circle id="lcpInsTib" cx="300" cy="236" r="5" fill="#312e81" stroke="#fff" stroke-width="1.5" />
+            </g>
+
+            <!-- LCA (Ligament Croisé Antérieur — trajet presque horizontal en position de fonction, isométrique) -->
+            <g id="svgPartLca" data-item="lca" class="interactive-part">
+              <line id="lcaLine" x1="292" y1="172" x2="212" y2="231" stroke="#0d9488" stroke-width="11" stroke-linecap="round" opacity="0.95" />
+              <line id="lcaCore" x1="292" y1="172" x2="212" y2="231" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 3" />
+              <!-- Points d'insertion LCA -->
+              <circle id="lcaInsFem" cx="292" cy="172" r="5" fill="#134e4a" stroke="#fff" stroke-width="1.5" />
+              <circle id="lcaInsTib" cx="212" cy="231" r="5" fill="#134e4a" stroke="#fff" stroke-width="1.5" />
+            </g>
+
+            <!-- Étiquettes flottantes fixes (lisibles) -->
+            <g class="pointer-events-none">
+              <!-- Badge LCA -->
+              <rect x="14" y="252" width="144" height="54" rx="10" class="fill-teal-50/95 dark:fill-teal-950/90 stroke-teal-500" stroke-width="1.5" />
+              <text x="86" y="269" text-anchor="middle" class="text-[11px] font-extrabold fill-teal-800 dark:fill-teal-300">LCA — Pivot central</text>
+              <text x="86" y="283" text-anchor="middle" class="text-[9.5px] font-semibold fill-teal-700 dark:fill-teal-400">Quasi horizontal • Isométrique</text>
+              <text x="86" y="297" text-anchor="middle" class="text-[9px] font-bold fill-rose-600 dark:fill-rose-400">Vascularisation précaire</text>
+
+              <!-- Badge LCP -->
+              <rect x="346" y="146" width="140" height="44" rx="10" class="fill-indigo-50/95 dark:fill-indigo-950/90 stroke-indigo-500" stroke-width="1.5" />
+              <text x="416" y="164" text-anchor="middle" class="text-[11px] font-extrabold fill-indigo-800 dark:fill-indigo-300">LCP (Très puissant)</text>
+              <text x="416" y="179" text-anchor="middle" class="text-[9.5px] font-semibold fill-indigo-700 dark:fill-indigo-400">Trajet presque vertical</text>
+
+              <!-- Indicateur d'isométrie dynamique -->
+              <rect x="14" y="366" width="184" height="36" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.2" />
+              <text x="106" y="381" text-anchor="middle" class="text-[9.5px] font-bold fill-slate-500 dark:fill-slate-400 uppercase">Propriété mécanique LCA</text>
+              <text id="isoBadgeText" x="106" y="395" text-anchor="middle" class="text-[10.5px] font-extrabold fill-teal-700 dark:fill-teal-400">Longueur constante (Isométrie)</text>
+            </g>
+          </svg>
+
+          <!-- ===============================================================
+               SVG 2 : PLAN FRONTAL (LLI sup./prof. + Capsule prélig. + LLE)
+               =============================================================== -->
+          <svg id="svgFrontal" viewBox="0 0 500 420" class="w-full max-w-[510px] h-auto select-none hidden" role="img" aria-label="Schéma interactif du plan frontal : LLI, LLE et capsule préligamentaire">
+            <defs>
+              <linearGradient id="boneFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrFront" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <filter id="shFront" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Repères Externe / Interne -->
+            <rect x="14" y="10" width="136" height="24" rx="8" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="82" y="26" text-anchor="middle" class="text-[11px] font-bold fill-sky-800 dark:fill-sky-300">EXTERNE (Latéral)</text>
+            <rect x="350" y="10" width="136" height="24" rx="8" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="418" y="26" text-anchor="middle" class="text-[11px] font-bold fill-indigo-800 dark:fill-indigo-300">INTERNE (Médial)</text>
+
+            <!-- Fibula (côté externe) -->
+            <g filter="url(#shFront)">
+              <path d="M 122 238 C 110 238, 106 252, 110 268 L 118 286 L 116 398 L 138 398 L 140 282 C 144 268, 144 246, 134 240 Z"
+                fill="url(#boneFront)" stroke="#64748b" stroke-width="2" />
+              <text x="80" y="328" text-anchor="middle" class="text-[10px] font-semibold fill-slate-500">Fibula</text>
+            </g>
+
+            <!-- Tibia -->
+            <g filter="url(#shFront)">
+              <path d="M 156 218 C 156 208, 180 206, 222 208 L 240 208 L 250 198 L 260 208 C 302 206, 344 208, 344 218 C 348 236, 334 260, 314 276 C 300 288, 294 306, 292 334 L 290 398 L 210 398 L 208 334 C 206 306, 200 288, 186 276 C 166 260, 152 236, 156 218 Z"
+                fill="url(#boneFront)" stroke="#475569" stroke-width="2.2" />
+              <text x="250" y="360" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+            </g>
+
+            <!-- Ménisques (Externe & Médial amarré au LLI profond) -->
+            <path d="M 160 208 L 206 210 L 164 195 Z" fill="#38bdf8" opacity="0.72" stroke="#0284c7" stroke-width="1.3" />
+            <path id="frontMeniscusMed" d="M 340 208 L 294 210 L 336 195 Z" fill="#818cf8" opacity="0.88" stroke="#4f46e5" stroke-width="1.6" />
+
+            <!-- Fémur (inclinable en Varus / Valgus) -->
+            <g id="frontFemurGroup" filter="url(#shFront)">
+              <path d="M 206 42 L 294 42 L 296 106 C 300 128, 326 142, 332 166 C 338 190, 316 200, 290 199 C 272 198, 260 186, 250 186 C 240 186, 228 198, 210 199 C 184 200, 162 190, 168 166 C 174 142, 200 128, 204 106 Z"
+                fill="url(#boneFront)" stroke="#475569" stroke-width="2.2" />
+              <text x="250" y="78" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- PLAN LATÉRAL (Externe) : Capsule préligamentaire (TFL + Vaste latéral) + LLE -->
+            <g id="svgPartCapLat" data-item="cap_lat" class="interactive-part">
+              <!-- Capsule préligamentaire renforcée -->
+              <path id="frontCapLatPath" d="M 164 134 Q 140 176 158 216" fill="none" stroke="#0ea5e9" stroke-width="14" stroke-linecap="round" opacity="0.38" />
+              <path d="M 156 96 L 146 158" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="4 3" opacity="0.7" />
+              <text x="122" y="128" text-anchor="end" class="text-[10px] font-extrabold fill-sky-700 dark:fill-sky-400">Capsule préligamentaire</text>
+              <text x="122" y="141" text-anchor="end" class="text-[9px] font-semibold fill-slate-500">(TFL + Vaste latéral)</text>
+            </g>
+
+            <g id="svgPartLle" data-item="lle" class="interactive-part">
+              <!-- LLE -->
+              <path id="frontLlePath" d="M 168 168 Q 142 204 126 242" fill="none" stroke="#0284c7" stroke-width="7.5" stroke-linecap="round" />
+              <text x="112" y="210" text-anchor="end" class="text-[11px] font-extrabold fill-sky-800 dark:fill-sky-300">LLE</text>
+            </g>
+
+            <!-- PLAN MÉDIAL (Interne) : LLI profond (amarré au ménisque médial) + LLI superficiel -->
+            <g id="svgPartLliProf" data-item="lli_prof" class="interactive-part">
+              <path id="frontLliProfPath" d="M 332 174 Q 340 196 336 216" fill="none" stroke="#818cf8" stroke-width="6.5" stroke-linecap="round" />
+              <!-- Point d'amarrage au ménisque médial -->
+              <circle cx="337" cy="202" r="4" fill="#4f46e5" stroke="#fff" stroke-width="1.2" />
+            </g>
+
+            <g id="svgPartLliSup" data-item="lli_sup" class="interactive-part">
+              <path id="frontLliSupPath" d="M 334 164 Q 360 226 312 296" fill="none" stroke="#4f46e5" stroke-width="9" stroke-linecap="round" />
+              <text x="364" y="182" text-anchor="start" class="text-[11px] font-extrabold fill-indigo-800 dark:fill-indigo-300">LLI superficiel</text>
+              <text x="364" y="198" text-anchor="start" class="text-[9.5px] font-bold fill-indigo-600 dark:fill-indigo-400">+ LLI profond</text>
+              <text x="364" y="211" text-anchor="start" class="text-[9px] font-semibold fill-slate-500">(amarré au ménisque)</text>
+            </g>
+
+            <!-- Vecteurs de contrainte Valgus / Varus -->
+            <g id="frontArrowValgus" style="display: none;">
+              <line x1="22" y1="186" x2="114" y2="186" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrFront)" />
+              <text x="68" y="172" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VALGUS</text>
+              <rect x="356" y="242" width="130" height="32" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4" />
+              <text x="421" y="262" text-anchor="middle" class="text-[10.5px] font-extrabold fill-red-700">LLI s'oppose au valgus</text>
+            </g>
+
+            <g id="frontArrowVarus" style="display: none;">
+              <line x1="478" y1="186" x2="386" y2="186" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrFront)" />
+              <text x="432" y="172" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VARUS</text>
+              <rect x="14" y="252" width="134" height="32" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.4" />
+              <text x="81" y="272" text-anchor="middle" class="text-[10px] font-extrabold fill-red-700">LLE + Capsule résistent</text>
+            </g>
+          </svg>
+
+          <!-- ===============================================================
+               SVG 3 : PLAN ROTATOIRE (Vue supérieure axiale : PAPI & PAPE)
+               =============================================================== -->
+          <svg id="svgRotatoire" viewBox="0 0 500 420" class="w-full max-w-[510px] h-auto select-none hidden" role="img" aria-label="Schéma interactif du plan rotatoire : PAPI et PAPE en vue axiale">
+            <defs>
+              <marker id="arrRot" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+              </marker>
+            </defs>
+
+            <!-- Repères d'orientation (Vue supérieure du plateau tibial droit) -->
+            <text x="250" y="22" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-500 uppercase tracking-wider">AVANT (TTA)</text>
+            <text x="250" y="408" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-500 uppercase tracking-wider">ARRIÈRE (Creux Poplité)</text>
+            <text x="16" y="198" text-anchor="start" class="text-[11px] font-bold fill-sky-700 dark:fill-sky-400">EXTERNE</text>
+            <text x="484" y="198" text-anchor="end" class="text-[11px] font-bold fill-indigo-700 dark:fill-indigo-400">INTERNE</text>
+
+            <!-- Groupe rotatif du plateau tibial -->
+            <g id="rotPlateauGroup">
+              <!-- Plateau tibial (vue supérieure) -->
+              <path d="M 116 190 C 114 120, 174 92, 250 94 C 326 92, 386 120, 384 190 C 382 260, 336 298, 286 294 C 264 292, 260 276, 250 276 C 240 276, 236 292, 214 294 C 164 298, 118 260, 116 190 Z"
+                fill="#f1f5f9" stroke="#475569" stroke-width="2.5" />
+              <!-- TTA -->
+              <ellipse cx="250" cy="94" rx="22" ry="9" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+
+              <!-- Ménisque Externe (corne postérieure mise en valeur pour PAPE) -->
+              <path d="M 200 144 C 152 130, 130 174, 142 222 C 152 258, 192 270, 214 246 C 184 240, 170 212, 174 184 C 178 164, 188 154, 200 144 Z"
+                fill="#bae6fd" stroke="#0284c7" stroke-width="1.8" />
+              <!-- Corne postérieure Ménisque Externe -->
+              <path id="rotMePost" d="M 152 246 C 172 264, 198 264, 214 246 C 194 242, 178 232, 170 218 Z"
+                fill="#0284c7" opacity="0.8" />
+
+              <!-- Ménisque Interne (corne postérieure mise en valeur pour PAPI) -->
+              <path d="M 288 132 C 344 130, 372 174, 360 228 C 350 264, 308 278, 278 260 C 314 254, 334 224, 330 190 C 326 162, 308 146, 288 132 Z"
+                fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.8" />
+              <!-- Corne postérieure Ménisque Interne -->
+              <path id="rotMiPost" d="M 348 248 C 328 268, 298 272, 278 260 C 302 254, 320 242, 328 224 Z"
+                fill="#4f46e5" opacity="0.8" />
+
+              <!-- Pivot central (repère) -->
+              <circle cx="248" cy="176" r="10" fill="#0d9488" opacity="0.75" />
+              <text x="248" y="179" text-anchor="middle" class="text-[8px] font-bold fill-white">LCA</text>
+              <circle cx="252" cy="242" r="11" fill="#4f46e5" opacity="0.75" />
+              <text x="252" y="245" text-anchor="middle" class="text-[8px] font-bold fill-white">LCP</text>
+
+              <!-- Repères LLE & LLI -->
+              <circle cx="104" cy="202" r="9.5" fill="#0284c7" />
+              <text x="104" y="205" text-anchor="middle" class="text-[8px] font-bold fill-white">LLE</text>
+              <rect x="384" y="178" width="12" height="46" rx="5" fill="#4f46e5" />
+              <text x="404" y="205" text-anchor="start" class="text-[9.5px] font-bold fill-indigo-700 dark:fill-indigo-400">LLI</text>
+
+              <!-- =========================================================
+                   PAPE (En arrière du LLE) : 4 éléments représentés
+                   ========================================================= -->
+              <g id="svgPartPape" data-item="pape" class="interactive-part">
+                <!-- Coque condylienne externe + Ligament poplité arqué -->
+                <path id="papeArc" d="M 110 222 C 118 282, 162 312, 224 312" fill="none" stroke="#0284c7" stroke-width="14" stroke-linecap="round" opacity="0.85" />
+                <!-- Tendon du poplité (point vert/cyan en arrière du LLE) -->
+                <circle cx="122" cy="246" r="7" fill="#0d9488" stroke="#fff" stroke-width="1.5" />
+                <!-- Fibres du ligament poplité arqué -->
+                <path d="M 122 254 Q 156 296 206 300" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-dasharray="4 3" />
+              </g>
+
+              <!-- =========================================================
+                   PAPI (Postéro-interne) : 4 éléments représentés
+                   ========================================================= -->
+              <g id="svgPartPapi" data-item="papi" class="interactive-part">
+                <!-- Coque condylienne médiale + Partie postérieure du LLI + POL de Hughston -->
+                <path id="papiArc" d="M 390 226 C 380 284, 336 312, 276 312" fill="none" stroke="#4f46e5" stroke-width="14" stroke-linecap="round" opacity="0.85" />
+                <!-- Ligament oblique poplité (POL de Hughston) -->
+                <path d="M 378 242 Q 344 294 292 300" fill="none" stroke="#e0e7ff" stroke-width="2.5" stroke-dasharray="4 3" />
+                <!-- Partie postérieure du LLI -->
+                <circle cx="384" cy="232" r="6.5" fill="#312e81" stroke="#fff" stroke-width="1.5" />
+              </g>
+            </g>
+
+            <!-- Étiquettes fixes PAPE / PAPI -->
+            <g class="pointer-events-none">
+              <rect x="16" y="326" width="186" height="54" rx="10" class="fill-sky-50/95 dark:fill-sky-950/90 stroke-sky-500" stroke-width="1.6" />
+              <text x="109" y="344" text-anchor="middle" class="text-[11px] font-extrabold fill-sky-900 dark:fill-sky-300">PAPE (en arrière du LLE)</text>
+              <text x="109" y="358" text-anchor="middle" class="text-[9px] font-semibold fill-sky-700 dark:fill-sky-400">Tendon poplité • Coque ext.</text>
+              <text x="109" y="371" text-anchor="middle" class="text-[9px] font-semibold fill-sky-700 dark:fill-sky-400">Lig. poplité arqué • Corne post. ME</text>
+
+              <rect x="298" y="326" width="186" height="54" rx="10" class="fill-indigo-50/95 dark:fill-indigo-950/90 stroke-indigo-500" stroke-width="1.6" />
+              <text x="391" y="344" text-anchor="middle" class="text-[11px] font-extrabold fill-indigo-900 dark:fill-indigo-300">PAPI (Postéro-interne)</text>
+              <text x="391" y="358" text-anchor="middle" class="text-[9px] font-semibold fill-indigo-700 dark:fill-indigo-400">POL (Hughston) • LLI post.</text>
+              <text x="391" y="371" text-anchor="middle" class="text-[9px] font-semibold fill-indigo-700 dark:fill-indigo-400">Coque médiale • Corne post. MI</text>
+            </g>
+
+            <!-- Flèche de Rotation Externe -->
+            <g id="rotExtArrowGroup">
+              <path d="M 294 56 A 145 145 0 0 0 186 64" fill="none" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" marker-end="url(#arrRot)" />
+              <text x="242" y="48" text-anchor="middle" class="text-[10.5px] font-extrabold fill-indigo-700 dark:fill-indigo-300">Rotation Externe (RE)</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Barre de simulation interactive (adaptée au plan sélectionné) -->
+        <div id="simControlBar" class="p-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
+          <!-- Injecté dynamiquement selon le plan -->
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Panneau Explicatif Détaillé -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-5">
+          <div>
+            <span id="panelTag" class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Stabilité passive • Plan 1 / 3
+            </span>
+            <h2 id="panelTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+              Plan Sagittal — Pivot central
+            </h2>
+            <p id="panelSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Assurée par le ligament croisé antérieur (LCA) et le très puissant ligament croisé postérieur (LCP).
+            </p>
+          </div>
+
+          <!-- Cartes anatomiques interactives -->
+          <div id="panelCards" class="space-y-3">
+            <!-- Rempli dynamiquement -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau récapitulatif exact du cours (cliquable) -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          Tableau récapitulatif — Stabilité passive (3 plans de l'espace)
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Cliquez sur une ligne pour basculer immédiatement vers le schéma interactif correspondant.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-3.5 px-5 font-bold">Plan</th>
+              <th class="py-3.5 px-5 font-bold">Éléments</th>
+              <th class="py-3.5 px-5 font-bold">Points à retenir</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr data-plane="sagittal" class="recap-row cursor-pointer transition-colors hover:bg-teal-50/70 dark:hover:bg-teal-950/30">
+              <td class="py-4 px-5 font-bold text-teal-700 dark:text-teal-400 whitespace-nowrap">Sagittal</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Pivot central : LCA + LCP (très puissant)</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">
+                <strong>LCA :</strong> trajet presque horizontal en position de fonction, de la face médiale et postérieure du condyle latéral fémoral à la surface préspinale du tibia ; isométrique quelle que soit la position ; vascularisation précaire → ne cicatrise pas.
+                <strong>LCP :</strong> trajet presque vertical, de la face latérale du condyle médial fémoral à l'arrière de la surface rétrospinale du tibia.
+              </td>
+            </tr>
+            <tr data-plane="frontal" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-4 px-5 font-bold text-sky-700 dark:text-sky-400 whitespace-nowrap">Frontal</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">Collatéraux médial et latéral</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">
+                S'opposent au valgus et au varus, surtout en légère flexion.
+                <strong>Médial :</strong> LLI superficiel et profond (renforcement capsulaire amarré au ménisque médial).
+                <strong>Latéral :</strong> puissante capsule préligamentaire renforcée par le tenseur du fascia lata et le vaste latéral, puis le LLE.
+              </td>
+            </tr>
+            <tr data-plane="rotatoire" class="recap-row cursor-pointer transition-colors hover:bg-indigo-50/70 dark:hover:bg-indigo-950/30">
+              <td class="py-4 px-5 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Rotatoire</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white whitespace-nowrap">PAPI et PAPE</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">
+                Contrôlent à eux seuls la rotation externe.
+                <strong>PAPI :</strong> ligament oblique poplité (POL de Hughston), partie postérieure du LLI, coque condylienne médiale, corne postérieure du ménisque interne.
+                <strong>PAPE :</strong> tendon du poplité, coque condylienne externe, ligament poplité arqué, corne postérieure du ménisque externe (éléments situés en arrière du LLE).
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fenêtre modale interactive : 1.2 Stabilité active (Muscles péri-articulaires) -->
+  <div id="activeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="activeModalTitle">
+    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <!-- En-tête de la modale -->
+      <div class="sticky top-0 z-10 px-6 py-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+            1.2 Stabilité active • Muscles péri-articulaires
+          </span>
+          <h2 id="activeModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            Stabilisation active du genou (avec nouvelle nomenclature)
+          </h2>
+        </div>
+        <button id="closeActiveBtn" type="button"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+          aria-label="Fermer la fenêtre">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Sélecteur rapide des 4 régions -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button data-region="avant" type="button" class="active-reg-tab text-left p-3 rounded-2xl border-2 transition-all">
+            <div class="text-xs font-extrabold text-sky-700 dark:text-sky-400">Avant</div>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">Quadriceps</div>
+          </button>
+          <button data-region="dedans" type="button" class="active-reg-tab text-left p-3 rounded-2xl border-2 transition-all">
+            <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400">Dedans (Médial)</div>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">Patte-d'oie</div>
+          </button>
+          <button data-region="dehors" type="button" class="active-reg-tab text-left p-3 rounded-2xl border-2 transition-all">
+            <div class="text-xs font-extrabold text-teal-700 dark:text-teal-400">Dehors (Latéral)</div>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">Biceps, fascia lata</div>
+          </button>
+          <button data-region="arriere" type="button" class="active-reg-tab text-left p-3 rounded-2xl border-2 transition-all">
+            <div class="text-xs font-extrabold text-amber-700 dark:text-amber-400">Arrière</div>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">Jumeaux, poplité</div>
+          </button>
+        </div>
+
+        <!-- Schéma interactif (Coupe horizontale du genou droit) + Fiche explicative -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Schéma SVG -->
+          <div class="lg:col-span-7 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 border border-slate-200 dark:border-slate-800 p-4 flex flex-col items-center">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+              Coupe axiale du genou droit — Cliquez sur un cadran musculaire
+            </span>
+            <svg viewBox="0 0 480 410" class="w-full max-w-[440px] h-auto select-none" role="img" aria-label="Schéma interactif des muscles de la stabilité active du genou">
+              <!-- Axes de repère -->
+              <line x1="240" y1="24" x2="240" y2="386" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
+              <line x1="30" y1="205" x2="450" y2="205" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />
+
+              <!-- Os centraux (Condyles fémoraux + Patella) -->
+              <path d="M 164 205 C 164 162, 200 150, 240 158 C 280 150, 316 162, 316 205 C 316 248, 286 268, 256 262 C 246 260, 244 246, 240 246 C 236 246, 234 260, 224 262 C 194 268, 164 248, 164 205 Z"
+                fill="#e2e8f0" stroke="#64748b" stroke-width="2" />
+              <ellipse cx="240" cy="130" rx="28" ry="12" fill="#f8fafc" stroke="#64748b" stroke-width="2" />
+              <text x="240" y="134" text-anchor="middle" class="text-[9px] font-bold fill-slate-600">Patella</text>
+              <text x="240" y="209" text-anchor="middle" class="text-[10px] font-bold fill-slate-500">Genou</text>
+
+              <!-- 1. AVANT : Quadriceps (quadriceps fémoral) -->
+              <g data-region="avant" class="active-svg-quad interactive-part">
+                <path id="actPath-avant" d="M 148 92 C 192 44, 288 44, 332 92 L 298 118 C 266 96, 214 96, 182 118 Z"
+                  fill="#0ea5e9" fill-opacity="0.22" stroke="#0284c7" stroke-width="2.5" />
+                <text x="240" y="76" text-anchor="middle" class="text-[11.5px] font-extrabold fill-sky-900 dark:fill-sky-300">AVANT</text>
+                <text x="240" y="91" text-anchor="middle" class="text-[10px] font-bold fill-sky-700 dark:fill-sky-400">Quadriceps (fémoral)</text>
+              </g>
+
+              <!-- 2. DEDANS : Patte-d'oie -->
+              <g data-region="dedans" class="active-svg-quad interactive-part">
+                <path id="actPath-dedans" d="M 350 124 C 418 168, 418 244, 350 288 L 324 256 C 352 228, 352 184, 324 156 Z"
+                  fill="#6366f1" fill-opacity="0.22" stroke="#4f46e5" stroke-width="2.5" />
+                <text x="394" y="192" text-anchor="middle" class="text-[11px] font-extrabold fill-indigo-900 dark:fill-indigo-300">DEDANS</text>
+                <text x="394" y="207" text-anchor="middle" class="text-[10px] font-bold fill-indigo-700 dark:fill-indigo-400">Patte-d'oie</text>
+                <text x="394" y="220" text-anchor="middle" class="text-[8.5px] font-semibold fill-indigo-600 dark:fill-indigo-400">ST, Gracile, Sartorius</text>
+              </g>
+
+              <!-- 3. DEHORS : Biceps (biceps fémoral), fascia lata (tractus ilio-tibial) -->
+              <g data-region="dehors" class="active-svg-quad interactive-part">
+                <path id="actPath-dehors" d="M 130 124 C 62 168, 62 244, 130 288 L 156 256 C 128 228, 128 184, 156 156 Z"
+                  fill="#14b8a6" fill-opacity="0.22" stroke="#0d9488" stroke-width="2.5" />
+                <text x="86" y="192" text-anchor="middle" class="text-[11px] font-extrabold fill-teal-900 dark:fill-teal-300">DEHORS</text>
+                <text x="86" y="207" text-anchor="middle" class="text-[9.5px] font-bold fill-teal-700 dark:fill-teal-400">Biceps fémoral</text>
+                <text x="86" y="220" text-anchor="middle" class="text-[8.5px] font-semibold fill-teal-600 dark:fill-teal-400">&amp; Fascia lata</text>
+              </g>
+
+              <!-- 4. ARRIÈRE : Jumeaux (gastrocnémiens médial et latéral), poplité -->
+              <g data-region="arriere" class="active-svg-quad interactive-part">
+                <path id="actPath-arriere" d="M 148 318 C 192 368, 288 368, 332 318 L 298 288 C 266 310, 214 310, 182 288 Z"
+                  fill="#f59e0b" fill-opacity="0.22" stroke="#d97706" stroke-width="2.5" />
+                <text x="240" y="324" text-anchor="middle" class="text-[11.5px] font-extrabold fill-amber-900 dark:fill-amber-300">ARRIÈRE</text>
+                <text x="240" y="339" text-anchor="middle" class="text-[9.5px] font-bold fill-amber-700 dark:fill-amber-400">Jumeaux (Gastrocnémiens)</text>
+                <text x="240" y="352" text-anchor="middle" class="text-[9.5px] font-bold fill-amber-700 dark:fill-amber-400">&amp; Poplité</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Panneau de détail du cadran sélectionné -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
+              <span id="actDetailRegion" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                Région : Avant
+              </span>
+              <h3 id="actDetailMuscles" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-1">
+                Quadriceps (quadriceps fémoral)
+              </h3>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Correspondance anatomique &amp; Rôle
+              </div>
+              <ul id="actDetailBullets" class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <!-- Rempli dynamiquement -->
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau récapitulatif complet (avec nouvelles nominations entre parenthèses) -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-3 px-4 font-bold">Région</th>
+                  <th class="py-3 px-4 font-bold">Muscles (nouvelle nomination entre parenthèses)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr data-region="avant" class="active-reg-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+                  <td class="py-3 px-4 font-bold text-sky-700 dark:text-sky-400 whitespace-nowrap">Avant</td>
+                  <td class="py-3 px-4 text-slate-700 dark:text-slate-200">
+                    <strong>Quadriceps</strong> <span class="text-slate-500 dark:text-slate-400">(quadriceps fémoral)</span>
+                  </td>
+                </tr>
+                <tr data-region="dedans" class="active-reg-row cursor-pointer transition-colors hover:bg-indigo-50/70 dark:hover:bg-indigo-950/30">
+                  <td class="py-3 px-4 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Dedans</td>
+                  <td class="py-3 px-4 text-slate-700 dark:text-slate-200">
+                    <strong>Patte-d'oie :</strong> semi-tendineux <span class="text-slate-500 dark:text-slate-400">(semi-tendineux)</span>, droit interne <span class="text-slate-500 dark:text-slate-400">(gracile)</span>, couturier <span class="text-slate-500 dark:text-slate-400">(sartorius)</span>
+                  </td>
+                </tr>
+                <tr data-region="dehors" class="active-reg-row cursor-pointer transition-colors hover:bg-teal-50/70 dark:hover:bg-teal-950/30">
+                  <td class="py-3 px-4 font-bold text-teal-700 dark:text-teal-400 whitespace-nowrap">Dehors</td>
+                  <td class="py-3 px-4 text-slate-700 dark:text-slate-200">
+                    <strong>Biceps</strong> <span class="text-slate-500 dark:text-slate-400">(biceps fémoral)</span>, <strong>fascia lata</strong> <span class="text-slate-500 dark:text-slate-400">(tenseur du fascia lata / tractus ilio-tibial)</span>
+                  </td>
+                </tr>
+                <tr data-region="arriere" class="active-reg-row cursor-pointer transition-colors hover:bg-amber-50/70 dark:hover:bg-amber-950/30">
+                  <td class="py-3 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">Arrière</td>
+                  <td class="py-3 px-4 text-slate-700 dark:text-slate-200">
+                    <strong>Jumeaux interne et externe</strong> <span class="text-slate-500 dark:text-slate-400">(gastrocnémiens médial et latéral)</span>, <strong>poplité</strong> <span class="text-slate-500 dark:text-slate-400">(poplité)</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Données anatomiques structurées pour les 3 plans de la stabilité passive
+     */
+    const PLANES_DATA = {
+      sagittal: {
+        tag: 'Stabilité passive • Plan 1 / 3',
+        dotClass: 'bg-teal-500',
+        viewTitle: 'Plan Sagittal — Pivot central (LCA & LCP)',
+        title: 'Plan Sagittal — Pivot central',
+        subtitle: 'Assure le contrôle antéro-postérieur grâce au ligament croisé antérieur (LCA) et au très puissant ligament croisé postérieur (LCP).',
+        cards: [
+          {
+            id: 'lca',
+            badge: 'LCA',
+            badgeClass: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300',
+            title: 'Ligament Croisé Antérieur (LCA)',
+            bullets: [
+              '<strong>Trajet :</strong> presque horizontal en position de fonction du genou.',
+              '<strong>Insertions :</strong> face médiale et postérieure du condyle latéral fémoral → surface préspinale du tibia.',
+              '<strong>Isométrie :</strong> conserve une longueur constante quelle que soit la position du genou.',
+              '<strong>Vascularisation :</strong> très précaire → <em>ne cicatrise pas spontanément</em> en cas de rupture.'
+            ]
+          },
+          {
+            id: 'lcp',
+            badge: 'LCP',
+            badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300',
+            title: 'Ligament Croisé Postérieur (LCP)',
+            bullets: [
+              '<strong>Résistance :</strong> ligament très puissant (le plus solide du genou).',
+              '<strong>Trajet :</strong> presque vertical en position de fonction du genou.',
+              '<strong>Insertions :</strong> face latérale du condyle médial fémoral → en arrière de la surface rétrospinale du tibia.'
+            ]
+          }
+        ]
+      },
+      frontal: {
+        tag: 'Stabilité passive • Plan 2 / 3',
+        dotClass: 'bg-sky-500',
+        viewTitle: 'Plan Frontal — Formations collatérales médiale et latérale',
+        title: 'Plan Frontal — Collatéraux',
+        subtitle: 'S’opposent aux sollicitations en valgus et en varus, surtout en légère flexion (10–20°).',
+        cards: [
+          {
+            id: 'lli_sup',
+            badge: 'Médial',
+            badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300',
+            title: 'LLI superficiel & LLI profond',
+            bullets: [
+              '<strong>Rôle :</strong> s’oppose principalement au <strong>valgus</strong>.',
+              '<strong>LLI superficiel :</strong> faisceau principal rubané, long et résistant.',
+              '<strong>LLI profond :</strong> renforcement capsulaire solidement <strong>amarré au ménisque médial</strong>.'
+            ]
+          },
+          {
+            id: 'cap_lat',
+            badge: 'Latéral',
+            badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
+            title: 'Capsule préligamentaire + LLE',
+            bullets: [
+              '<strong>Rôle :</strong> s’oppose principalement au <strong>varus</strong>.',
+              '<strong>Capsule préligamentaire :</strong> puissante, renforcée par les fibres du <strong>tenseur du fascia lata (TFL)</strong> et du <strong>vaste latéral</strong>.',
+              '<strong>LLE :</strong> cordon fibreux latéral tendu du condyle externe à la tête de la fibula.'
+            ]
+          }
+        ]
+      },
+      rotatoire: {
+        tag: 'Stabilité passive • Plan 3 / 3',
+        dotClass: 'bg-indigo-500',
+        viewTitle: 'Plan Rotatoire — Vue supérieure axiale (PAPI & PAPE)',
+        title: 'Plan Rotatoire — Points d’angle',
+        subtitle: 'Les points d’angle postéro-interne (PAPI) et postéro-externe (PAPE) contrôlent à eux seuls le mouvement fondamental de rotation externe.',
+        cards: [
+          {
+            id: 'papi',
+            badge: 'PAPI',
+            badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300',
+            title: 'Point d’Angle Postéro-Interne (4 éléments)',
+            bullets: [
+              '1. <strong>Ligament oblique poplité</strong> (POL de Hughston).',
+              '2. <strong>Partie postérieure du LLI</strong>.',
+              '3. <strong>Coque condylienne médiale</strong>.',
+              '4. <strong>Corne postérieure du ménisque interne</strong>.'
+            ]
+          },
+          {
+            id: 'pape',
+            badge: 'PAPE',
+            badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
+            title: 'Point d’Angle Postéro-Externe (en arrière du LLE)',
+            bullets: [
+              '1. <strong>Tendon du muscle poplité</strong>.',
+              '2. <strong>Coque condylienne externe</strong>.',
+              '3. <strong>Ligament poplité arqué</strong>.',
+              '4. <strong>Corne postérieure du ménisque externe</strong>.'
+            ]
+          }
+        ]
+      }
+    };
+
+    // Références DOM
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const planeTabs = document.querySelectorAll('.plane-tab');
+    const recapRows = document.querySelectorAll('.recap-row');
+    const viewDot = document.getElementById('viewDot');
+    const viewHeaderTitle = document.getElementById('viewHeaderTitle');
+    const simControlBar = document.getElementById('simControlBar');
+
+    const panelTag = document.getElementById('panelTag');
+    const panelTitle = document.getElementById('panelTitle');
+    const panelSubtitle = document.getElementById('panelSubtitle');
+    const panelCards = document.getElementById('panelCards');
+
+    const svgSagittal = document.getElementById('svgSagittal');
+    const svgFrontal = document.getElementById('svgFrontal');
+    const svgRotatoire = document.getElementById('svgRotatoire');
+
+    // Éléments SVG animés
+    const sagTibiaGroup = document.getElementById('sagTibiaGroup');
+    const lcaLine = document.getElementById('lcaLine');
+    const lcaCore = document.getElementById('lcaCore');
+    const lcaInsTib = document.getElementById('lcaInsTib');
+    const lcpLine = document.getElementById('lcpLine');
+    const lcpCore = document.getElementById('lcpCore');
+    const lcpInsTib = document.getElementById('lcpInsTib');
+    const isoBadgeText = document.getElementById('isoBadgeText');
+
+    const frontFemurGroup = document.getElementById('frontFemurGroup');
+    const frontLliSupPath = document.getElementById('frontLliSupPath');
+    const frontLliProfPath = document.getElementById('frontLliProfPath');
+    const frontLlePath = document.getElementById('frontLlePath');
+    const frontCapLatPath = document.getElementById('frontCapLatPath');
+    const frontArrowValgus = document.getElementById('frontArrowValgus');
+    const frontArrowVarus = document.getElementById('frontArrowVarus');
+
+    const rotPlateauGroup = document.getElementById('rotPlateauGroup');
+    const papiArc = document.getElementById('papiArc');
+    const papeArc = document.getElementById('papeArc');
+
+    let currentPlane = 'sagittal';
+    let focusedItem = null;
+
+    // =========================================================================
+    // SIMULATIONS BIOMÉCANIQUES PAR PLAN
+    // =========================================================================
+
+    /**
+     * Plan Sagittal : fait pivoter le tibia (0° -> 45°) pour illustrer l'isométrie du LCA
+     */
+    function updateSagittalFlexion(deg) {
+      const angle = Number(deg); // 0 à 45°
+      const rad = (-angle * Math.PI) / 180;
+      const cx = 252;
+      const cy = 185;
+
+      // Rotation douce du tibia autour du centre articulaire
+      sagTibiaGroup.setAttribute('transform', `rotate(${(-angle).toFixed(1)} ${cx} ${cy})`);
+
+      // Recalcul des coordonnées des points d'insertion tibiaux après rotation
+      function rotPt(x, y) {
+        const dx = x - cx;
+        const dy = y - cy;
+        return {
+          x: cx + dx * Math.cos(rad) - dy * Math.sin(rad),
+          y: cy + dx * Math.sin(rad) + dy * Math.cos(rad)
+        };
+      }
+
+      const newLcaTib = rotPt(212, 231);
+      lcaLine.setAttribute('x2', newLcaTib.x.toFixed(1));
+      lcaLine.setAttribute('y2', newLcaTib.y.toFixed(1));
+      lcaCore.setAttribute('x2', newLcaTib.x.toFixed(1));
+      lcaCore.setAttribute('y2', newLcaTib.y.toFixed(1));
+      lcaInsTib.setAttribute('cx', newLcaTib.x.toFixed(1));
+      lcaInsTib.setAttribute('cy', newLcaTib.y.toFixed(1));
+
+      const newLcpTib = rotPt(300, 236);
+      lcpLine.setAttribute('x2', newLcpTib.x.toFixed(1));
+      lcpLine.setAttribute('y2', newLcpTib.y.toFixed(1));
+      lcpCore.setAttribute('x2', newLcpTib.x.toFixed(1));
+      lcpCore.setAttribute('y2', newLcpTib.y.toFixed(1));
+      lcpInsTib.setAttribute('cx', newLcpTib.x.toFixed(1));
+      lcpInsTib.setAttribute('cy', newLcpTib.y.toFixed(1));
+
+      isoBadgeText.textContent = `Flexion ${angle}° : LCA isométrique`;
+    }
+
+    /**
+     * Plan Frontal : sollicitation Varus (-100) <-> Valgus (+100)
+     */
+    function updateFrontalStress(val) {
+      const n = Number(val);
+      const rot = -(n / 100) * 8;
+      frontFemurGroup.setAttribute('transform', `rotate(${rot.toFixed(1)} 250 198)`);
+
+      const isValgus = n > 20;
+      const isVarus = n < -20;
+
+      frontArrowValgus.style.display = isValgus ? 'block' : 'none';
+      frontArrowVarus.style.display = isVarus ? 'block' : 'none';
+
+      // Mise en tension du LLI en Valgus
+      frontLliSupPath.setAttribute('stroke', isValgus ? '#ef4444' : '#4f46e5');
+      frontLliProfPath.setAttribute('stroke', isValgus ? '#ef4444' : '#818cf8');
+      frontLliSupPath.classList.toggle('taut-ligament', isValgus);
+
+      // Mise en tension du LLE + Capsule latérale en Varus
+      frontLlePath.setAttribute('stroke', isVarus ? '#ef4444' : '#0284c7');
+      frontCapLatPath.setAttribute('stroke', isVarus ? '#ef4444' : '#0ea5e9');
+      frontLlePath.classList.toggle('taut-ligament', isVarus);
+    }
+
+    /**
+     * Plan Rotatoire : Rotation Externe (0° -> 25°) tendant PAPI + PAPE
+     */
+    function updateRotatoireStress(val) {
+      const n = Number(val); // 0 à 100
+      const deg = -(n / 100) * 16;
+      rotPlateauGroup.setAttribute('transform', `rotate(${deg.toFixed(1)} 250 205)`);
+
+      const taut = n > 25;
+      papiArc.setAttribute('stroke', taut ? '#ef4444' : '#4f46e5');
+      papeArc.setAttribute('stroke', taut ? '#ef4444' : '#0284c7');
+      papiArc.classList.toggle('taut-ligament', taut);
+      papeArc.classList.toggle('taut-ligament', taut);
+    }
+
+    /**
+     * Met en surbrillance une carte dans le panneau de droite lors d'un clic sur le SVG
+     */
+    function highlightCard(itemId) {
+      // Regrouper les clics LLI prof -> carte lli_sup, LLE -> carte cap_lat
+      const normalized = itemId === 'lli_prof' ? 'lli_sup' : itemId === 'lle' ? 'cap_lat' : itemId;
+      focusedItem = normalized;
+      document.querySelectorAll('.detail-card').forEach((card) => {
+        const isMatch = card.dataset.cardId === normalized;
+        card.classList.toggle('ring-2', isMatch);
+        card.classList.toggle('ring-teal-500', isMatch);
+        card.classList.toggle('border-teal-500', isMatch);
+      });
+    }
+
+    /**
+     * Change de plan anatomique et met à jour l'ensemble de l'interface
+     */
+    function selectPlane(planeKey) {
+      const data = PLANES_DATA[planeKey];
+      if (!data) return;
+      currentPlane = planeKey;
+      focusedItem = null;
+
+      // Onglets supérieurs
+      planeTabs.forEach((tab) => {
+        const active = tab.dataset.plane === planeKey;
+        tab.classList.toggle('border-teal-600', active);
+        tab.classList.toggle('dark:border-teal-400', active);
+        tab.classList.toggle('bg-teal-50', active);
+        tab.classList.toggle('dark:bg-teal-950/50', active);
+        tab.classList.toggle('ring-2', active);
+        tab.classList.toggle('ring-teal-500/20', active);
+
+        tab.classList.toggle('border-slate-200', !active);
+        tab.classList.toggle('dark:border-slate-800', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('dark:bg-slate-900', !active);
+      });
+
+      // Lignes du tableau récapitulatif
+      recapRows.forEach((row) => {
+        const active = row.dataset.plane === planeKey;
+        row.classList.toggle('bg-teal-50/90', active);
+        row.classList.toggle('dark:bg-teal-950/50', active);
+      });
+
+      // Affichage du SVG correspondant
+      svgSagittal.classList.toggle('hidden', planeKey !== 'sagittal');
+      svgFrontal.classList.toggle('hidden', planeKey !== 'frontal');
+      svgRotatoire.classList.toggle('hidden', planeKey !== 'rotatoire');
+
+      viewDot.className = `w-2.5 h-2.5 rounded-full ${data.dotClass}`;
+      viewHeaderTitle.textContent = data.viewTitle;
+
+      // Panneau explicatif
+      panelTag.textContent = data.tag;
+      panelTitle.textContent = data.title;
+      panelSubtitle.textContent = data.subtitle;
+
+      panelCards.innerHTML = data.cards
+        .map(
+          (c) => `
+          <div data-card-id="${c.id}" class="detail-card p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 transition-all space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${c.badgeClass}">${c.badge}</span>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white">${c.title}</h3>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${c.bullets
+                .map(
+                  (b) => `
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-teal-500 shrink-0"></span>
+                    <span>${b}</span>
+                  </li>`
+                )
+                .join('')}
+            </ul>
+          </div>`
+        )
+        .join('');
+
+      // Contrôles interactifs spécifiques sous le schéma
+      if (planeKey === 'sagittal') {
+        simControlBar.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-600 dark:text-slate-300">Tester la flexion (position de fonction)</span>
+              <span id="sagDegVal" class="text-teal-600 dark:text-teal-400">15°</span>
+            </div>
+            <input id="sagFlexSlider" type="range" min="0" max="45" value="15" class="w-full" aria-label="Curseur de flexion du genou" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>0° (Extension)</span>
+              <span>15–20° (Position de fonction)</span>
+              <span>45° (Flexion)</span>
+            </div>
+          </div>`;
+        const sagSlider = document.getElementById('sagFlexSlider');
+        const sagDegVal = document.getElementById('sagDegVal');
+        updateSagittalFlexion(15);
+        sagSlider.addEventListener('input', (e) => {
+          sagDegVal.textContent = `${e.target.value}°`;
+          updateSagittalFlexion(e.target.value);
+        });
+      } else if (planeKey === 'frontal') {
+        simControlBar.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-sky-600 dark:text-sky-400">← Contrainte en VARUS (tend LLE + Capsule)</span>
+              <span class="text-indigo-600 dark:text-indigo-400">Contrainte en VALGUS (tend LLI) →</span>
+            </div>
+            <input id="frontStressSlider" type="range" min="-100" max="100" value="0" class="w-full" aria-label="Curseur Varus ou Valgus" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>Varus maximal</span>
+              <span>Neutre (surtout efficace en légère flexion)</span>
+              <span>Valgus maximal</span>
+            </div>
+          </div>`;
+        const frontSlider = document.getElementById('frontStressSlider');
+        updateFrontalStress(0);
+        frontSlider.addEventListener('input', (e) => updateFrontalStress(e.target.value));
+      } else if (planeKey === 'rotatoire') {
+        simControlBar.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-600 dark:text-slate-300">Sollicitation en Rotation Externe (RE)</span>
+              <span id="rotPctVal" class="text-indigo-600 dark:text-indigo-400">0 %</span>
+            </div>
+            <input id="rotStressSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="Curseur de rotation externe" />
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>Position neutre</span>
+              <span>Mise en tension simultanée PAPI + PAPE</span>
+              <span>RE maximale</span>
+            </div>
+          </div>`;
+        const rotSlider = document.getElementById('rotStressSlider');
+        const rotPctVal = document.getElementById('rotPctVal');
+        updateRotatoireStress(0);
+        rotSlider.addEventListener('input', (e) => {
+          rotPctVal.textContent = `${e.target.value} %`;
+          updateRotatoireStress(e.target.value);
+        });
+      }
+    }
+
+    // Écouteurs d'événements
+    planeTabs.forEach((tab) => tab.addEventListener('click', () => selectPlane(tab.dataset.plane)));
+    recapRows.forEach((row) =>
+      row.addEventListener('click', () => {
+        selectPlane(row.dataset.plane);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+    );
+
+    // Clic sur les éléments SVG pour surligner la fiche correspondante
+    document.querySelectorAll('.interactive-part').forEach((part) => {
+      part.addEventListener('click', () => highlightCard(part.dataset.item));
+    });
+
+    // Basculer le thème Clair / Sombre
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+    });
+
+    // =========================================================================
+    // FENÊTRE MODALE : 1.2 STABILITÉ ACTIVE (MUSCLES PÉRI-ARTICULAIRES)
+    // =========================================================================
+    const ACTIVE_REGIONS = {
+      avant: {
+        region: 'Région : Avant (Antérieure)',
+        muscles: 'Quadriceps (quadriceps fémoral)',
+        bullets: [
+          '<strong>Nouvelle nomination :</strong> muscle <em>quadriceps fémoral</em> (droit fémoral, vaste latéral, vaste médial et vaste intermédiaire).',
+          '<strong>Rôle stabilisateur :</strong> puissant extenseur qui verrouille activement le compartiment antérieur du genou.',
+          '<strong>Lien clinique :</strong> une violente contraction quadricipitale isolée (ex. shoot dans le vide) peut provoquer une rupture isolée du LCA.'
+        ]
+      },
+      dedans: {
+        region: 'Région : Dedans (Médiale)',
+        muscles: "Patte-d'oie : semi-tendineux, droit interne (gracile), couturier (sartorius)",
+        bullets: [
+          '<strong>Semi-tendineux :</strong> nom inchangé (<em>semi-tendineux</em>).',
+          '<strong>Droit interne :</strong> nouvelle nomination = <em>gracile</em>.',
+          '<strong>Couturier :</strong> nouvelle nomination = <em>sartorius</em>.',
+          '<strong>Rôle stabilisateur :</strong> hauban actif interne s’opposant au valgus et à la rotation externe du tibia (protège le LLI et le PAPI).'
+        ]
+      },
+      dehors: {
+        region: 'Région : Dehors (Latérale)',
+        muscles: 'Biceps (biceps fémoral) & Fascia lata (tenseur du fascia lata / tractus ilio-tibial)',
+        bullets: [
+          '<strong>Biceps :</strong> nouvelle nomination = <em>biceps fémoral</em> (s’insère sur la tête de la fibula avec le LLE).',
+          '<strong>Fascia lata :</strong> nouvelle nomination = <em>tenseur du fascia lata</em> prolongé par le <em>tractus ilio-tibial</em> (bandelette de Maissiat).',
+          '<strong>Rôle stabilisateur :</strong> renforcent dynamiquement le plan externe contre les sollicitations en varus.'
+        ]
+      },
+      arriere: {
+        region: 'Région : Arrière (Postérieure)',
+        muscles: 'Jumeaux interne et externe (gastrocnémiens médial et latéral), poplité',
+        bullets: [
+          '<strong>Jumeaux interne et externe :</strong> nouvelle nomination = <em>gastrocnémiens médial et latéral</em>.',
+          '<strong>Poplité :</strong> nom inchangé (<em>muscle poplité</em>).',
+          '<strong>Rôle stabilisateur :</strong> renforcent les coques condyliennes postérieures ; le tendon du poplité est un élément clé du PAPE.'
+        ]
+      }
+    };
+
+    const activeModal = document.getElementById('activeModal');
+    const openActiveBtn = document.getElementById('openActiveBtn');
+    const closeActiveBtn = document.getElementById('closeActiveBtn');
+    const activeRegTabs = document.querySelectorAll('.active-reg-tab');
+    const activeRegRows = document.querySelectorAll('.active-reg-row');
+    const activeSvgQuads = document.querySelectorAll('.active-svg-quad');
+    const actDetailRegion = document.getElementById('actDetailRegion');
+    const actDetailMuscles = document.getElementById('actDetailMuscles');
+    const actDetailBullets = document.getElementById('actDetailBullets');
+
+    let currentActiveReg = 'avant';
+
+    /**
+     * Met en surbrillance la région musculaire sélectionnée dans la fenêtre modale
+     */
+    function selectActiveRegion(regKey) {
+      const info = ACTIVE_REGIONS[regKey];
+      if (!info) return;
+      currentActiveReg = regKey;
+
+      // Mise à jour du SVG
+      ['avant', 'dedans', 'dehors', 'arriere'].forEach((k) => {
+        const path = document.getElementById(`actPath-${k}`);
+        if (path) {
+          path.setAttribute('fill-opacity', k === regKey ? '0.45' : '0.16');
+          path.setAttribute('stroke-width', k === regKey ? '4' : '2');
+        }
+      });
+
+      // Onglets supérieurs
+      activeRegTabs.forEach((tab) => {
+        const active = tab.dataset.region === regKey;
+        tab.classList.toggle('border-amber-500', active);
+        tab.classList.toggle('bg-amber-50', active);
+        tab.classList.toggle('dark:bg-amber-950/40', active);
+        tab.classList.toggle('border-slate-200', !active);
+        tab.classList.toggle('dark:border-slate-800', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('dark:bg-slate-900', !active);
+      });
+
+      // Lignes du tableau
+      activeRegRows.forEach((row) => {
+        const active = row.dataset.region === regKey;
+        row.classList.toggle('bg-amber-50/90', active);
+        row.classList.toggle('dark:bg-amber-950/40', active);
+      });
+
+      // Panneau explicatif
+      actDetailRegion.textContent = info.region;
+      actDetailMuscles.textContent = info.muscles;
+      actDetailBullets.innerHTML = info.bullets
+        .map(
+          (b) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0"></span>
+            <span>${b}</span>
+          </li>`
+        )
+        .join('');
+    }
+
+    function openActiveModal() {
+      activeModal.classList.remove('hidden');
+      activeModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      selectActiveRegion(currentActiveReg);
+    }
+
+    function closeActiveModal() {
+      activeModal.classList.add('hidden');
+      activeModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    openActiveBtn.addEventListener('click', openActiveModal);
+    closeActiveBtn.addEventListener('click', closeActiveModal);
+    activeModal.addEventListener('click', (e) => {
+      if (e.target === activeModal) closeActiveModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !activeModal.classList.contains('hidden')) {
+        closeActiveModal();
+      }
+    });
+
+    activeRegTabs.forEach((t) => t.addEventListener('click', () => selectActiveRegion(t.dataset.region)));
+    activeRegRows.forEach((r) => r.addEventListener('click', () => selectActiveRegion(r.dataset.region)));
+    activeSvgQuads.forEach((q) => q.addEventListener('click', () => selectActiveRegion(q.dataset.region)));
+
+    // Initialisation sur le plan sagittal
+    selectPlane('sagittal');
+  </script>
+</body>
+</html>

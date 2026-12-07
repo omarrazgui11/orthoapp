@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mécanismes et Classification Anatomopathologique — Entorses Graves du Genou</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Curseur d'intensité traumatique */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #f59e0b 55%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #e11d48;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #0f172a;
+      border-color: #fb7185;
+    }
+    @keyframes tearPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .torn-pulse {
+      animation: tearPulse 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+  <!-- En-tête fixe -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-600 dark:bg-rose-500 text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Mécanismes &amp; Classification Anatomopathologique
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Entorses graves du genou : positions extrêmes, pivot central, triades, pentades et luxation
+          </p>
+        </div>
+      </div>
+
+      <!-- Bouton Mode Sombre / Clair -->
+      <button id="themeToggle" type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all shadow-sm">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Mode Sombre</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =====================================================================
+         SECTION 4.1 : PRINCIPES MÉCANIQUES (Direct vs Indirect + 2 Positions)
+         ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Choc direct vs indirect -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">4.1 Mécanismes</span>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">Mode d'application de la force</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-slate-900 dark:text-white mb-1">💥 Choc direct</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Traumatisme appuyé</strong> : impact appliqué directement sur le genou (ex. tableau de bord, choc latéral appuyé).
+            </p>
+          </div>
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="font-extrabold text-slate-900 dark:text-white mb-1">🌀 Mécanisme indirect</div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              <strong>Traumatisme non appuyé</strong> : force vulnérante à distance du genou (ex. pied bloqué au sol, shoot dans le vide).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Les 2 positions de stabilité extrême -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white">
+            Les 2 positions de stabilité extrême du genou <span class="font-normal text-slate-500 dark:text-slate-400">(dès qu'elles sont dépassées → entorse)</span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button data-jump="triade_ai" type="button"
+            class="jump-btn text-left p-3.5 rounded-2xl bg-rose-50/80 hover:bg-rose-100/80 dark:bg-rose-950/35 dark:hover:bg-rose-950/55 border border-rose-200 dark:border-rose-900/60 transition flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-rose-700 dark:text-rose-400 uppercase tracking-wider">Position extrême 1</div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Valgus — Flexion — Rotation Externe (VFRE)</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Exposé aux lésions médiales et à la <strong>triade antéro-interne (40 %)</strong>.</p>
+            </div>
+            <span class="text-rose-500 font-bold text-sm shrink-0">→</span>
+          </button>
+
+          <button data-jump="triade_ae" type="button"
+            class="jump-btn text-left p-3.5 rounded-2xl bg-indigo-50/80 hover:bg-indigo-100/80 dark:bg-indigo-950/35 dark:hover:bg-indigo-950/55 border border-indigo-200 dark:border-indigo-900/60 transition flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider">Position extrême 2</div>
+              <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Varus — Rotation Interne (VRI)</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-1">Exposé aux lésions latérales, à la <strong>triade antéro-externe</strong> et au <strong>LCA isolé</strong>.</p>
+            </div>
+            <span class="text-indigo-500 font-bold text-sm shrink-0">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4.2 : SÉLECTEUR DE LA CLASSIFICATION ANATOMOPATHOLOGIQUE
+         ===================================================================== -->
+    <section aria-label="Classification anatomopathologique">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          4.2 Classification anatomopathologique — Choisissez un regroupement lésionnel
+        </h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="lesionTabs">
+        <!-- 1. Périphériques -->
+        <button data-lesion="periph" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">1. Périphériques</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">LLI / LLE purs</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">LLI très fréq. • LLE excep.</span>
+        </button>
+
+        <!-- 2A. Isolée LCA -->
+        <button data-lesion="lca_isole" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">2. Pivot</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">45 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Isolée du LCA</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">Shoot dans le vide / VRI</span>
+        </button>
+
+        <!-- 2B. Isolée LCP -->
+        <button data-lesion="lcp_isole" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">2. Pivot</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">5 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Isolée du LCP</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">Tableau de bord (>80% os)</span>
+        </button>
+
+        <!-- 3A. Triade antéro-interne -->
+        <button data-lesion="triade_ai" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">3. Triade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">40 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Antéro-interne</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">VFRE : PAPI + LLI → LCA</span>
+        </button>
+
+        <!-- 3B. Triade antéro-externe -->
+        <button data-lesion="triade_ae" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">3. Triade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">2 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Antéro-externe</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">VRI : Caps. AE + LCA</span>
+        </button>
+
+        <!-- 3C. Triade postéro-interne -->
+        <button data-lesion="triade_pi" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">3. Triade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-300">4 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Postéro-interne</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">Ext-Valgus : LCP + PAPI</span>
+        </button>
+
+        <!-- 3D. Triade postéro-externe -->
+        <button data-lesion="triade_pe" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">3. Triade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">0,4 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Postéro-externe</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">Ext-Varus : LCP + PAPE</span>
+        </button>
+
+        <!-- 3E. Pentade interne -->
+        <button data-lesion="pentade_int" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">3. Pentade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300">4,5 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Pentade interne</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">PAPI + LLI + LCA + LCP</span>
+        </button>
+
+        <!-- 3F. Pentade externe -->
+        <button data-lesion="pentade_ext" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-600 dark:text-red-400">3. Pentade</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300">0,6 %</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Pentade externe</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">PAPE + LCA + LCP</span>
+        </button>
+
+        <!-- 3G. Luxation traumatique -->
+        <button data-lesion="luxation" type="button" class="lesion-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400">Urgence</span>
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">Rare</span>
+          </div>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white block">Luxation du genou</span>
+          <span class="text-[10px] text-slate-500 dark:text-slate-400">Rupture quasi totale</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ZONE PRINCIPALE : SCHÉMA SIMULATEUR (GAUCHE) + FICHE ANALYTIQUE (DROITE)
+         ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Schéma Biomécanique Interactif -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <!-- En-tête du simulateur -->
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="simDot" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span id="simViewTitle" class="text-sm font-bold text-slate-700 dark:text-slate-200">
+              Triade antéro-interne — Valgus-Flexion-Rotation Externe
+            </span>
+          </div>
+          <span id="simFreqBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">
+            Fréquence : 40 %
+          </span>
+        </div>
+
+        <!-- Barre d'options secondaires (ex: LLI vs LLE pour Lésions périphériques) -->
+        <div id="subOptBar" class="hidden px-5 py-2.5 bg-slate-50/90 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+          <!-- Injecté dynamiquement si besoin -->
+        </div>
+
+        <!-- Zone SVG (2 vues automatiques : Vue Frontale+Axiale pour Triades/Pentades/Périph/Luxation ; Vue Sagittale pour LCA/LCP isolés) -->
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-slate-900 dark:to-slate-950 p-3 sm:p-5 flex justify-center">
+
+          <!-- ===============================================================
+               SVG A : VUE DE FACE + PLAN DES STRUCTURES (Périph, Triades, Pentades, Luxation)
+               =============================================================== -->
+          <svg id="svgFrontal" viewBox="0 0 520 430" class="w-full max-w-[520px] h-auto select-none" role="img" aria-label="Schéma frontal des lésions ligamentaires du genou">
+            <defs>
+              <linearGradient id="boneF" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrRedF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <marker id="arrIndigoF" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5" />
+              </marker>
+              <filter id="shF" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Orientation Genou Droit -->
+            <rect x="14" y="10" width="132" height="22" rx="7" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="80" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-sky-800 dark:fill-sky-300">EXTERNE (Latéral)</text>
+            <rect x="374" y="10" width="132" height="22" rx="7" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="440" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-indigo-800 dark:fill-indigo-300">INTERNE (Médial)</text>
+
+            <!-- Badge Mécanisme en haut au centre -->
+            <rect x="160" y="10" width="200" height="22" rx="7" class="fill-rose-100 dark:fill-rose-900/50" />
+            <text id="fMechBadge" x="260" y="25" text-anchor="middle" class="text-[10px] font-extrabold fill-rose-800 dark:fill-rose-300">Valgus • Flexion • RE</text>
+
+            <!-- Points d'angle postérieurs en arrière-plan (PAPE à gauche, PAPI à droite) -->
+            <g id="fPapeGroup">
+              <ellipse id="fPapeZone" cx="176" cy="212" rx="22" ry="26" fill="#0284c7" fill-opacity="0.18" stroke="#0284c7" stroke-width="2" stroke-dasharray="4 3" />
+              <text id="fPapeLbl" x="122" y="152" text-anchor="end" class="text-[10px] font-extrabold fill-sky-700 dark:fill-sky-400">PAPE</text>
+              <line x1="126" y1="152" x2="160" y2="196" stroke="#0284c7" stroke-width="1" stroke-dasharray="2 2" />
+            </g>
+
+            <g id="fPapiGroup">
+              <ellipse id="fPapiZone" cx="344" cy="212" rx="22" ry="26" fill="#4f46e5" fill-opacity="0.18" stroke="#4f46e5" stroke-width="2" stroke-dasharray="4 3" />
+              <text id="fPapiLbl" x="398" y="152" text-anchor="start" class="text-[10px] font-extrabold fill-indigo-700 dark:fill-indigo-400">PAPI</text>
+              <line x1="394" y1="152" x2="360" y2="196" stroke="#4f46e5" stroke-width="1" stroke-dasharray="2 2" />
+            </g>
+
+            <!-- Groupe TIBIA + FIBULA (peut se déplacer en luxation ou rotation) -->
+            <g id="fTibiaGroup" filter="url(#shF)">
+              <!-- Fibula -->
+              <path d="M 128 242 C 116 242, 112 256, 116 272 L 124 288 L 122 372 L 144 372 L 146 284 C 150 270, 150 250, 140 244 Z"
+                fill="url(#boneF)" stroke="#64748b" stroke-width="2" />
+              <!-- Tibia -->
+              <path d="M 164 222 C 164 212, 190 210, 230 212 L 250 212 L 260 202 L 270 212 C 310 210, 356 212, 356 222 C 360 240, 344 264, 324 278 C 310 290, 304 306, 302 334 L 300 372 L 220 372 L 218 334 C 216 306, 210 290, 196 278 C 176 264, 160 240, 164 222 Z"
+                fill="url(#boneF)" stroke="#475569" stroke-width="2.2" />
+              <text x="260" y="346" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+            </g>
+
+            <!-- Pivot central : LCP puis LCA -->
+            <g id="fLcpGroup">
+              <path id="fLcpPath" d="M 282 178 L 246 210" stroke="#4f46e5" stroke-width="7.5" stroke-linecap="round" />
+              <text x="282" y="236" text-anchor="middle" class="text-[9.5px] font-extrabold fill-indigo-700 dark:fill-indigo-400">LCP</text>
+            </g>
+            <g id="fLcaGroup">
+              <path id="fLcaPath" d="M 238 178 L 274 210" stroke="#0d9488" stroke-width="7.5" stroke-linecap="round" />
+              <text x="238" y="236" text-anchor="middle" class="text-[9.5px] font-extrabold fill-teal-700 dark:fill-teal-400">LCA</text>
+            </g>
+
+            <!-- FÉMUR (animé selon valgus / varus / luxation) -->
+            <g id="fFemurGroup" filter="url(#shF)">
+              <path d="M 216 44 L 304 44 L 306 106 C 310 128, 336 142, 342 166 C 348 188, 326 198, 300 197 C 282 196, 270 184, 260 184 C 250 184, 238 196, 220 197 C 194 198, 172 188, 178 166 C 184 142, 210 128, 214 106 Z"
+                fill="url(#boneF)" stroke="#475569" stroke-width="2.2" />
+              <text x="260" y="78" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- Capsule antéro-externe (pour Triade antéro-externe) -->
+            <path id="fCapAePath" d="M 180 156 Q 158 186 168 220" fill="none" stroke="#0ea5e9" stroke-width="11" stroke-linecap="round" opacity="0.35" />
+
+            <!-- LLE (gauche) & LLI (droite) -->
+            <path id="fLlePath" d="M 176 168 Q 148 204 134 246" fill="none" stroke="#0284c7" stroke-width="7.5" stroke-linecap="round" />
+            <text x="116" y="212" text-anchor="end" class="text-[10.5px] font-extrabold fill-sky-700 dark:fill-sky-400">LLE</text>
+            <text id="fCapAeLbl" x="116" y="226" text-anchor="end" class="text-[9px] font-semibold fill-slate-500">+ Caps. AE</text>
+
+            <path id="fLliPath" d="M 344 168 Q 370 226 322 294" fill="none" stroke="#4f46e5" stroke-width="8.5" stroke-linecap="round" />
+            <text x="378" y="218" text-anchor="start" class="text-[10.5px] font-extrabold fill-indigo-700 dark:fill-indigo-400">LLI</text>
+
+            <!-- Symboles de rupture (croix rouges placées dynamiquement sur les structures rompues) -->
+            <g id="tearMarksGroup"></g>
+
+            <!-- Flèches de force (strictement celles du mécanisme sélectionné) -->
+            <g id="fArrValgus" style="display: none;">
+              <line x1="22" y1="184" x2="112" y2="184" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedF)" />
+              <text x="66" y="170" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VALGUS</text>
+            </g>
+            <g id="fArrVarus" style="display: none;">
+              <line x1="498" y1="184" x2="408" y2="184" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedF)" />
+              <text x="454" y="170" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VARUS</text>
+            </g>
+            <g id="fArrRotRe" style="display: none;">
+              <path d="M 294 316 Q 260 330 224 316" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrIndigoF)" />
+              <text x="260" y="308" text-anchor="middle" class="text-[9.5px] font-extrabold fill-indigo-700">Rotation Externe (RE)</text>
+            </g>
+            <g id="fArrRotRi" style="display: none;">
+              <path d="M 224 316 Q 260 330 294 316" fill="none" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrIndigoF)" />
+              <text x="260" y="308" text-anchor="middle" class="text-[9.5px] font-extrabold fill-indigo-700">Rotation Interne (RI)</text>
+            </g>
+
+            <!-- Alerte Vasculo-nerveuse (Pentades & Luxation) -->
+            <g id="fVascAlert" style="display: none;">
+              <rect x="336" y="308" width="170" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+              <text x="421" y="326" text-anchor="middle" class="text-[10px] font-extrabold fill-red-700">⚠ Risque vasculo-nerveux</text>
+              <text x="421" y="341" text-anchor="middle" class="text-[9px] font-semibold fill-red-600">Artère poplitée &amp; Nerf SPE</text>
+            </g>
+
+            <!-- Bandeau résultat en bas -->
+            <rect x="14" y="384" width="492" height="34" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.3" />
+            <text id="fBannerText" x="260" y="405" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-800 dark:fill-slate-100">
+              Triade antéro-interne : rupture des plans internes (PAPI + LLI), puis LCA secondairement.
+            </text>
+          </svg>
+
+          <!-- ===============================================================
+               SVG B : VUE SAGITTALE (Lésions isolées du LCA & du LCP)
+               =============================================================== -->
+          <svg id="svgSagittal" viewBox="0 0 520 430" class="w-full max-w-[520px] h-auto select-none hidden" role="img" aria-label="Schéma sagittal des ruptures isolées du LCA et du LCP">
+            <defs>
+              <linearGradient id="boneS" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrRedS" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <filter id="shS" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <rect x="14" y="10" width="120" height="22" rx="7" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="74" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-sky-800 dark:fill-sky-300">AVANT (Antérieur)</text>
+            <rect x="386" y="10" width="120" height="22" rx="7" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="446" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-indigo-800 dark:fill-indigo-300">ARRIÈRE (Postérieur)</text>
+
+            <!-- FÉMUR -->
+            <g filter="url(#shS)">
+              <path d="M 206 24 L 276 24 L 280 98 C 306 110, 322 134, 314 168 C 306 196, 274 204, 240 202 C 204 200, 182 184, 188 154 C 192 134, 202 118, 206 98 Z"
+                fill="url(#boneS)" stroke="#475569" stroke-width="2.2" />
+              <text x="241" y="66" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- QUADRICEPS + ROTULE (Flèche violente contraction pour LCA isolé) -->
+            <g id="sQuadGroup">
+              <path d="M 136 116 C 152 110, 162 130, 158 156 C 154 176, 140 184, 130 172 C 122 160, 122 126, 136 116 Z"
+                fill="url(#boneS)" stroke="#64748b" stroke-width="2" />
+              <line x1="142" y1="178" x2="188" y2="248" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+              <!-- Flèche contraction quadricipitale (LCA isolé) -->
+              <g id="sArrQuad" style="display: none;">
+                <line x1="144" y1="110" x2="144" y2="42" stroke="#ef4444" stroke-width="6" stroke-linecap="round" marker-end="url(#arrRedS)" />
+                <text x="78" y="72" text-anchor="middle" class="text-[10.5px] font-extrabold fill-red-600">Violente contraction</text>
+                <text x="78" y="86" text-anchor="middle" class="text-[10.5px] font-extrabold fill-red-600">quadricipitale</text>
+                <text x="78" y="100" text-anchor="middle" class="text-[9.5px] font-semibold fill-slate-500">(Shoot dans le vide)</text>
+              </g>
+            </g>
+
+            <!-- TIBIA (pivote à 0° pour LCA, à -80° pour LCP tableau de bord) -->
+            <g id="sTibiaPivot" filter="url(#shS)">
+              <g id="sTibiaSlide">
+                <path d="M 188 214 C 214 208, 270 208, 298 218 C 302 234, 288 256, 280 278 L 278 366 L 212 366 L 210 280 C 196 266, 182 250, 182 232 C 182 222, 184 216, 188 214 Z"
+                  fill="url(#boneS)" stroke="#475569" stroke-width="2.2" />
+                <!-- TTA -->
+                <ellipse cx="192" cy="254" rx="6.5" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+                <text x="245" y="330" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+
+                <!-- Fragment d'arrachement osseux tibial du LCP (>80 % des cas) -->
+                <polygon id="sLcpAvulsion" points="282,216 298,218 292,232 278,226" fill="#fecaca" stroke="#dc2626" stroke-width="2" style="display: none;" />
+
+                <!-- Choc direct du TABLEAU DE BORD sur la TTA (LCP isolé) -->
+                <g id="sArrDashboard" style="display: none;">
+                  <rect x="52" y="218" width="44" height="72" rx="8" fill="#334155" stroke="#0f172a" stroke-width="2" />
+                  <text x="74" y="250" text-anchor="middle" class="text-[8.5px] font-extrabold fill-white">TABLEAU</text>
+                  <text x="74" y="262" text-anchor="middle" class="text-[8.5px] font-extrabold fill-white">DE BORD</text>
+                  <line x1="100" y1="254" x2="178" y2="254" stroke="#ef4444" stroke-width="6" stroke-linecap="round" marker-end="url(#arrRedS)" />
+                  <text x="138" y="236" text-anchor="middle" class="text-[10px] font-extrabold fill-red-600">Choc direct TTA</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Ligaments LCA & LCP en vue sagittale -->
+            <line id="sLcpLine" x1="250" y1="162" x2="288" y2="218" stroke="#4f46e5" stroke-width="10" stroke-linecap="round" />
+            <line id="sLcaLine" x1="280" y1="168" x2="214" y2="214" stroke="#0d9488" stroke-width="9" stroke-linecap="round" />
+
+            <!-- Badge Arrachement osseux LCP -->
+            <g id="sAvulsionBadge" style="display: none;">
+              <rect x="330" y="64" width="176" height="44" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6" />
+              <text x="418" y="82" text-anchor="middle" class="text-[10.5px] font-extrabold fill-indigo-800">Arrachement osseux tibial</text>
+              <text x="418" y="97" text-anchor="middle" class="text-[9.5px] font-bold fill-indigo-600">Dans plus de 80 % des cas !</text>
+            </g>
+
+            <!-- Bandeau résultat sagittal -->
+            <rect x="14" y="384" width="492" height="34" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.3" />
+            <text id="sBannerText" x="260" y="405" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-800 dark:fill-slate-100">
+              Rupture isolée du LCA par violente contraction quadricipitale (shoot dans le vide).
+            </text>
+          </svg>
+        </div>
+
+        <!-- Contrôles de simulation (Curseur + Simuler / Réinitialiser) -->
+        <div class="p-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="playBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-600/20 transition-all">
+                <span>▶</span>
+                <span>Simuler le traumatisme</span>
+              </button>
+              <button id="resetBtn" type="button"
+                class="px-3.5 py-2.5 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Réinitialiser
+              </button>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Énergie traumatique</span>
+              <span id="sliderPctText" class="text-lg font-extrabold text-rose-600 dark:text-rose-400">85 %</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <input id="traumaSlider" type="range" min="0" max="100" value="85" class="w-full" aria-label="Curseur d'énergie traumatique" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span>0 % — Genou intact</span>
+              <span>45 % — Dépassement position extrême</span>
+              <span>100 % — Lésion constituée</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Fiche Anatomopathologique Détaillée -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="infoCat" class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                Regroupement lésionnel
+              </span>
+              <h2 id="infoTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+                Triade antéro-interne
+              </h2>
+            </div>
+            <span id="infoFreqPill" class="shrink-0 text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">
+              40 %
+            </span>
+          </div>
+
+          <!-- Mécanisme -->
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-900/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1">
+              Mécanisme lésionnel
+            </div>
+            <p id="infoMech" class="text-sm font-bold text-sky-950 dark:text-sky-100 leading-relaxed"></p>
+          </div>
+
+          <!-- Structures atteintes (badges visuels) -->
+          <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/35 border border-red-200 dark:border-red-900/60 space-y-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-red-700 dark:text-red-400">
+              Structures atteintes
+            </div>
+            <div id="infoStructBadges" class="flex flex-wrap gap-1.5">
+              <!-- Badges générés dynamiquement -->
+            </div>
+            <p id="infoStructText" class="text-xs sm:text-sm text-red-900 dark:text-red-200 leading-relaxed"></p>
+          </div>
+
+          <!-- Points clés à retenir -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              Points clés anatomopathologiques
+            </h3>
+            <ul id="infoBullets" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <!-- Rempli dynamiquement -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION FRÉQUENCES (SÉRIE DE PATIENTS OPÉRÉS) + TABLEAU RÉCAPITULATIF
+         ===================================================================== -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Graphique interactif des fréquences (Série de patients opérés) -->
+      <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Fréquences (série de patients opérés)
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Cliquez sur une barre pour visualiser la lésion dans le simulateur.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-xs" id="freqBars">
+          <!-- Barres interactives -->
+          <button data-lesion="lca_isole" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-teal-600">Isolée du LCA (hyperext.-varus-RI)</span>
+              <span class="text-teal-700 dark:text-teal-400">45 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-teal-500" style="width: 90%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="triade_ai" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-rose-600">Triade antéro-interne</span>
+              <span class="text-rose-700 dark:text-rose-400">40 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-rose-500" style="width: 80%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="lcp_isole" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-indigo-600">Isolée du LCP (choc antérieur)</span>
+              <span class="text-indigo-700 dark:text-indigo-400">5 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-indigo-500" style="width: 14%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="pentade_int" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-red-600">Pentade interne</span>
+              <span class="text-red-700 dark:text-red-400">4,5 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-red-500" style="width: 12%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="triade_pi" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-violet-600">Triade postéro-interne</span>
+              <span class="text-violet-700 dark:text-violet-400">4 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-violet-500" style="width: 11%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="triade_ae" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-sky-600">Triade antéro-externe</span>
+              <span class="text-sky-700 dark:text-sky-400">2 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-sky-500" style="width: 7%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="pentade_ext" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-red-600">Pentade externe</span>
+              <span class="text-red-700 dark:text-red-400">0,6 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-red-400" style="width: 4%"></div>
+            </div>
+          </button>
+
+          <button data-lesion="triade_pe" type="button" class="freq-bar-btn w-full text-left group space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-slate-700 dark:text-slate-200 group-hover:text-amber-600">Triade postéro-externe</span>
+              <span class="text-amber-700 dark:text-amber-400">0,4 %</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-amber-500" style="width: 3%"></div>
+            </div>
+          </button>
+
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+            <div class="flex justify-between">
+              <button data-lesion="periph" type="button" class="freq-bar-btn font-semibold hover:text-sky-600 underline decoration-dotted">Lésions périphériques pures</button>
+              <span class="font-bold text-sky-700 dark:text-sky-400">LLI très fréq. • LLE excep.</span>
+            </div>
+            <div class="flex justify-between">
+              <button data-lesion="luxation" type="button" class="freq-bar-btn font-semibold hover:text-rose-600 underline decoration-dotted">LCP + coques post. (hyperext.) &amp; Luxation</button>
+              <span class="font-bold text-slate-500">Rares</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tableau récapitulatif des regroupements lésionnels -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Tableau des regroupements lésionnels les plus fréquents
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Cliquez sur une ligne pour animer immédiatement le mécanisme correspondant.
+          </p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/70 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <th class="py-3 px-4 font-bold">Lésion</th>
+                <th class="py-3 px-4 font-bold">Mécanisme</th>
+                <th class="py-3 px-4 font-bold">Structures atteintes</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr data-lesion="triade_ai" class="recap-row cursor-pointer transition-colors hover:bg-rose-50/70 dark:hover:bg-rose-950/30">
+                <td class="py-3 px-4 font-bold text-rose-700 dark:text-rose-400 whitespace-nowrap">Triade antéro-interne</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Valgus-flexion-rotation externe</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">Plans périphériques internes (PAPI + LLI), puis LCA secondairement</td>
+              </tr>
+              <tr data-lesion="triade_ae" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+                <td class="py-3 px-4 font-bold text-sky-700 dark:text-sky-400 whitespace-nowrap">Triade antéro-externe</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Varus-rotation interne, proche de l'extension</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">Plans périphériques latéraux (capsule antéro-externe) + LCA</td>
+              </tr>
+              <tr data-lesion="triade_pi" class="recap-row cursor-pointer transition-colors hover:bg-violet-50/70 dark:hover:bg-violet-950/30">
+                <td class="py-3 px-4 font-bold text-violet-700 dark:text-violet-400 whitespace-nowrap">Triade postéro-interne</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Extension-valgus appuyé</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">LCP + PAPI (+ LLI)</td>
+              </tr>
+              <tr data-lesion="triade_pe" class="recap-row cursor-pointer transition-colors hover:bg-amber-50/70 dark:hover:bg-amber-950/30">
+                <td class="py-3 px-4 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">Triade postéro-externe</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Extension-varus appuyé (traumatisme grave)</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">LCP + PAPE</td>
+              </tr>
+              <tr data-lesion="pentade_int" class="recap-row cursor-pointer transition-colors hover:bg-red-50/70 dark:hover:bg-red-950/30">
+                <td class="py-3 px-4 font-bold text-red-700 dark:text-red-400 whitespace-nowrap">Pentades (int. &amp; ext.)</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Mêmes forces, plus violentes, genou plus proche de l'extension</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">Formations périphériques + les deux croisés (LCA + LCP)</td>
+              </tr>
+              <tr data-lesion="luxation" class="recap-row cursor-pointer transition-colors hover:bg-slate-100 dark:hover:bg-slate-800/60">
+                <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Luxation traumatique</td>
+                <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Traumatisme grave (AVP, sport violent)</td>
+                <td class="py-3 px-4 text-slate-700 dark:text-slate-200">Rupture quasi totale des ligaments</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Base de données complète de la classification anatomopathologique
+     */
+    const LESIONS = {
+      periph: {
+        view: 'frontal',
+        dotClass: 'bg-sky-500',
+        cat: '1. Lésions périphériques pures',
+        title: 'Lésions périphériques (médiales ou latérales)',
+        freq: 'LLI très fréq. • LLE excep.',
+        freqClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
+        mech: 'Valgus forcé (pour le LLI médial) ou Varus forcé (pour le LLE latéral), sans atteinte du pivot central.',
+        structText: 'Atteinte isolée des formations collatérales : LLI (très fréquent) ou LLE (exceptionnel).',
+        badges: ['LLI (très fréquent)', 'LLE (exceptionnel)'],
+        bullets: [
+          'Le pivot central (LCA et LCP) reste totalement intact.',
+          '<strong>LLI (médial) :</strong> rupture très fréquente, répondant excellemment au traitement orthopédique.',
+          '<strong>LLE (latéral) :</strong> lésion pure exceptionnelle.'
+        ],
+        subOptions: [
+          { id: 'lli', label: 'Médiale : LLI (Très fréquent)' },
+          { id: 'lle', label: 'Latérale : LLE (Exceptionnel)' }
+        ]
+      },
+
+      lca_isole: {
+        view: 'sagittal',
+        dotClass: 'bg-teal-500',
+        cat: '2. Lésion isolée du pivot central',
+        title: 'Rupture isolée du LCA',
+        freq: '45 % (opérés)',
+        freqClass: 'bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300',
+        mech: 'Violente contraction quadricipitale (exemple typique : shoot dans le vide au football) ou hyperextension-varus-rotation interne.',
+        structText: 'Rupture isolée du ligament croisé antérieur (LCA) avec formations périphériques intactes.',
+        badges: ['LCA rompu', 'Périphérie intacte'],
+        bullets: [
+          'Représente <strong>45 %</strong> des cas dans les séries de patients opérés.',
+          'Exemple typique : <strong>shoot dans le vide au football</strong> (contraction brutale du quadriceps tirant le tibia en avant).',
+          'Vascularisation précaire du LCA → ne cicatrise pas spontanément.'
+        ]
+      },
+
+      lcp_isole: {
+        view: 'sagittal',
+        dotClass: 'bg-indigo-500',
+        cat: '2. Lésion isolée du pivot central',
+        title: 'Rupture isolée du LCP',
+        freq: '5 % (opérés)',
+        freqClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300',
+        mech: 'Traumatisme du « tableau de bord » : choc direct antérieur sur la tubérosité tibiale antérieure (TTA), genou fléchi (AVP, chute de moto).',
+        structText: 'Rupture isolée du ligament croisé postérieur (LCP) avec arrachement de l’insertion osseuse tibiale dans plus de 80 % des cas.',
+        badges: ['LCP rompu', 'Arrachement osseux > 80 %'],
+        bullets: [
+          'Représente <strong>5 %</strong> des séries opérées.',
+          'Mécanisme appuyé classique : <strong>choc antérieur sur la TTA genou fléchi à 90°</strong>.',
+          '<strong>Point majeur :</strong> comporte un <strong>arrachement osseux tibial dans > 80 % des cas</strong> (visible sur les radiographies).'
+        ]
+      },
+
+      triade_ai: {
+        view: 'frontal',
+        dotClass: 'bg-rose-500',
+        cat: '3. Regroupement lésionnel (Triade)',
+        title: 'Triade antéro-interne',
+        freq: '40 % (opérés)',
+        freqClass: 'bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300',
+        mech: 'Valgus — Flexion — Rotation Externe du tibia (VFRE) : dépassement de la 1re position de stabilité extrême.',
+        structText: 'Rupture des plans périphériques internes (PAPI + LLI), suivie secondairement de la rupture du LCA.',
+        badges: ['1. PAPI', '2. LLI', '3. LCA (secondaire)'],
+        bullets: [
+          'Regroupement lésionnel le plus fréquent : <strong>40 %</strong> des séries opérées.',
+          '<strong>Chronologie :</strong> les plans internes (LLI + PAPI) cèdent d’abord, puis le LCA rompt secondairement.',
+          'Mécanisme classique des sports de pivot (football, ski, handball).'
+        ]
+      },
+
+      triade_ae: {
+        view: 'frontal',
+        dotClass: 'bg-sky-500',
+        cat: '3. Regroupement lésionnel (Triade)',
+        title: 'Triade antéro-externe',
+        freq: '2 % (opérés)',
+        freqClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
+        mech: 'Varus — Rotation Interne (VRI) en position proche de l’extension.',
+        structText: 'Rupture des plans périphériques latéraux (essentiellement la puissante capsule antéro-externe) + LCA.',
+        badges: ['Capsule antéro-externe', 'LCA'],
+        bullets: [
+          'Représente <strong>2 %</strong> des séries opérées.',
+          'Dépassement de la 2e position de stabilité extrême (varus + rotation interne) proche de l’extension.',
+          'Souvent associée à une fracture de Segond (arrachement marginal antéro-externe du tibia).'
+        ]
+      },
+
+      triade_pi: {
+        view: 'frontal',
+        dotClass: 'bg-violet-500',
+        cat: '3. Regroupement lésionnel (Triade)',
+        title: 'Triade postéro-interne',
+        freq: '4 % (opérés)',
+        freqClass: 'bg-violet-100 text-violet-800 dark:bg-violet-900/60 dark:text-violet-300',
+        mech: 'Traumatisme en position d’extension — valgus appuyé.',
+        structText: 'Lésion du ligament croisé postérieur (LCP) et des formations médiales : PAPI (+ LLI).',
+        badges: ['LCP', 'PAPI', '(+ LLI)'],
+        bullets: [
+          'Représente <strong>4 %</strong> des séries opérées.',
+          'Le traumatisme survient genou en <strong>extension</strong> avec contrainte en valgus appuyé.'
+        ]
+      },
+
+      triade_pe: {
+        view: 'frontal',
+        dotClass: 'bg-amber-500',
+        cat: '3. Regroupement lésionnel (Triade grave)',
+        title: 'Triade postéro-externe',
+        freq: '0,4 % (opérés)',
+        freqClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
+        mech: 'Extension — Varus appuyé (témoigne d’un traumatisme grave).',
+        structText: 'Associe une rupture du ligament croisé postérieur (LCP) et du point d’angle postéro-externe (PAPE).',
+        badges: ['LCP', 'PAPE (Grave)'],
+        bullets: [
+          'Rare (<strong>0,4 %</strong> des séries opérées) mais <strong>très grave fonctionnellement</strong>.',
+          'Se traduit cliniquement par le test de Hughston (récurvatum-varus-hyperrotation externe).',
+          'Expose aux lésions associées du nerf fibulaire commun (SPE).'
+        ]
+      },
+
+      pentade_int: {
+        view: 'frontal',
+        dotClass: 'bg-red-600',
+        cat: '3. Pentade (Traumatisme violent)',
+        title: 'Pentade interne',
+        freq: '4,5 % (opérés)',
+        freqClass: 'bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300',
+        mech: 'Mêmes forces en valgus, mais plus violentes et sur un genou plus proche de l’extension.',
+        structText: 'Formations périphériques internes (PAPI + LLI) + les DEUX ligaments croisés (LCA + LCP).',
+        badges: ['PAPI', 'LLI', 'LCA', 'LCP'],
+        bullets: [
+          'Représente <strong>4,5 %</strong> des séries opérées.',
+          'Rupture simultanée du plan interne et de l’ensemble du pivot central.',
+          'Risque accru de complications vasculo-nerveuses (artère poplitée, SPE).'
+        ]
+      },
+
+      pentade_ext: {
+        view: 'frontal',
+        dotClass: 'bg-red-600',
+        cat: '3. Pentade (Traumatisme violent)',
+        title: 'Pentade externe',
+        freq: '0,6 % (opérés)',
+        freqClass: 'bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300',
+        mech: 'Mêmes forces en varus, plus violentes, sur un genou plus proche de l’extension.',
+        structText: 'Formations périphériques externes (PAPE / LLE) + les DEUX ligaments croisés (LCA + LCP).',
+        badges: ['PAPE (+ LLE)', 'LCA', 'LCP'],
+        bullets: [
+          'Représente <strong>0,6 %</strong> des séries opérées.',
+          'Association extrêmement grave exposant au risque de lésion du nerf SPE et de l’artère poplitée.'
+        ]
+      },
+
+      luxation: {
+        view: 'frontal',
+        dotClass: 'bg-slate-800',
+        cat: 'Urgence traumatologique majeure',
+        title: 'Luxation traumatique du genou',
+        freq: 'Rare',
+        freqClass: 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200',
+        mech: 'Traumatisme très violent (accident de la circulation / AVP ou accident sportif violent).',
+        structText: 'Rupture quasi totale de tous les ligaments du genou (LCA + LCP + formations périphériques).',
+        badges: ['LCA', 'LCP', 'Plans périphériques', '⚠ Artère poplitée'],
+        bullets: [
+          'Perte complète des rapports articulaires fémoro-tibiaux.',
+          '<strong>Urgence absolue :</strong> lésion de l’artère poplitée dans ~50 % des cas → Doppler ou artériographie systématique !',
+          'Rechercher également une atteinte du nerf sciatique poplité externe (SPE).'
+        ]
+      }
+    };
+
+    // État global
+    let currentKey = 'triade_ai';
+    let currentSubOpt = 'lli'; // pour 'periph'
+    let currentPct = 85;
+    let animId = null;
+
+    // Références DOM
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const lesionTabs = document.querySelectorAll('.lesion-tab');
+    const recapRows = document.querySelectorAll('.recap-row');
+    const freqBarBtns = document.querySelectorAll('.freq-bar-btn');
+    const jumpBtns = document.querySelectorAll('.jump-btn');
+
+    const simDot = document.getElementById('simDot');
+    const simViewTitle = document.getElementById('simViewTitle');
+    const simFreqBadge = document.getElementById('simFreqBadge');
+    const subOptBar = document.getElementById('subOptBar');
+
+    const svgFrontal = document.getElementById('svgFrontal');
+    const svgSagittal = document.getElementById('svgSagittal');
+
+    const traumaSlider = document.getElementById('traumaSlider');
+    const sliderPctText = document.getElementById('sliderPctText');
+    const playBtn = document.getElementById('playBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Panneau droit
+    const infoCat = document.getElementById('infoCat');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoFreqPill = document.getElementById('infoFreqPill');
+    const infoMech = document.getElementById('infoMech');
+    const infoStructBadges = document.getElementById('infoStructBadges');
+    const infoStructText = document.getElementById('infoStructText');
+    const infoBullets = document.getElementById('infoBullets');
+
+    // Éléments SVG Frontal
+    const fMechBadge = document.getElementById('fMechBadge');
+    const fFemurGroup = document.getElementById('fFemurGroup');
+    const fTibiaGroup = document.getElementById('fTibiaGroup');
+    const fLcaPath = document.getElementById('fLcaPath');
+    const fLcpPath = document.getElementById('fLcpPath');
+    const fLliPath = document.getElementById('fLliPath');
+    const fLlePath = document.getElementById('fLlePath');
+    const fCapAePath = document.getElementById('fCapAePath');
+    const fPapiZone = document.getElementById('fPapiZone');
+    const fPapeZone = document.getElementById('fPapeZone');
+    const tearMarksGroup = document.getElementById('tearMarksGroup');
+    const fArrValgus = document.getElementById('fArrValgus');
+    const fArrVarus = document.getElementById('fArrVarus');
+    const fArrRotRe = document.getElementById('fArrRotRe');
+    const fArrRotRi = document.getElementById('fArrRotRi');
+    const fVascAlert = document.getElementById('fVascAlert');
+    const fBannerText = document.getElementById('fBannerText');
+
+    // Éléments SVG Sagittal
+    const sTibiaPivot = document.getElementById('sTibiaPivot');
+    const sTibiaSlide = document.getElementById('sTibiaSlide');
+    const sLcaLine = document.getElementById('sLcaLine');
+    const sLcpLine = document.getElementById('sLcpLine');
+    const sArrQuad = document.getElementById('sArrQuad');
+    const sArrDashboard = document.getElementById('sArrDashboard');
+    const sLcpAvulsion = document.getElementById('sLcpAvulsion');
+    const sAvulsionBadge = document.getElementById('sAvulsionBadge');
+    const sBannerText = document.getElementById('sBannerText');
+
+    // Pivot sagittal (242, 177)
+    const SPX = 242;
+    const SPY = 177;
+    function rotSag(pt, dx, deg) {
+      const sx = pt.x + dx;
+      const sy = pt.y;
+      const rad = (deg * Math.PI) / 180;
+      const rx = sx - SPX;
+      const ry = sy - SPY;
+      return {
+        x: SPX + rx * Math.cos(rad) - ry * Math.sin(rad),
+        y: SPY + rx * Math.sin(rad) + ry * Math.cos(rad)
+      };
+    }
+
+    function stopAnim() {
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    /**
+     * Crée un marqueur de rupture SVG (croix rouge) à la position (x, y)
+     */
+    function addTearCross(x, y) {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'torn-pulse');
+      g.innerHTML = `
+        <circle cx="${x}" cy="${y}" r="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+        <path d="M ${x - 4.5} ${y - 4.5} L ${x + 4.5} ${y + 4.5} M ${x + 4.5} ${y - 4.5} L ${x - 4.5} ${y + 4.5}" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" />
+      `;
+      tearMarksGroup.appendChild(g);
+    }
+
+    /**
+     * Style un ligament frontal (intact vs rompu)
+     */
+    function styleLig(el, isTorn, defaultColor) {
+      el.setAttribute('stroke', isTorn ? '#ef4444' : defaultColor);
+      el.setAttribute('stroke-dasharray', isTorn ? '5 6' : '');
+      el.setAttribute('opacity', isTorn ? '0.65' : '0.95');
+    }
+
+    /**
+     * Met à jour le schéma SVG actif selon la lésion et le niveau d'énergie (0..100)
+     */
+    function renderLesion(pct) {
+      currentPct = Math.max(0, Math.min(100, Number(pct) || 0));
+      const t = currentPct / 100;
+      traumaSlider.value = Math.round(currentPct);
+      sliderPctText.textContent = `${Math.round(currentPct)} %`;
+
+      const data = LESIONS[currentKey];
+
+      // =====================================================================
+      // VUE SAGITTALE (Isolée LCA & Isolée LCP)
+      // =====================================================================
+      if (data.view === 'sagittal') {
+        sArrQuad.style.display = 'none';
+        sArrDashboard.style.display = 'none';
+        sLcpAvulsion.style.display = 'none';
+        sAvulsionBadge.style.display = 'none';
+
+        if (currentKey === 'lca_isole') {
+          const deg = -10;
+          const dx = -24 * t;
+          const torn = t > 0.45;
+          sArrQuad.style.display = currentPct > 5 ? 'block' : 'none';
+          sTibiaPivot.setAttribute('transform', `rotate(${deg} ${SPX} ${SPY})`);
+          sTibiaSlide.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+
+          const lcaTib = rotSag({ x: 214, y: 214 }, dx, deg);
+          const lcpTib = rotSag({ x: 288, y: 218 }, dx, deg);
+          sLcaLine.setAttribute('x2', lcaTib.x.toFixed(1));
+          sLcaLine.setAttribute('y2', lcaTib.y.toFixed(1));
+          styleLig(sLcaLine, torn, '#0d9488');
+
+          sLcpLine.setAttribute('x2', lcpTib.x.toFixed(1));
+          sLcpLine.setAttribute('y2', lcpTib.y.toFixed(1));
+          styleLig(sLcpLine, false, '#4f46e5');
+
+          sBannerText.textContent = torn
+            ? 'RUPTURE ISOLÉE DU LCA (45 %) : traction antérieure brutale du quadriceps (shoot dans le vide).'
+            : 'Contraction quadricipitale brutale mettant le LCA en tension extrême…';
+        } else {
+          // LCP isolé : Tableau de bord genou fléchi à 90° (-78° visuel)
+          const deg = -78;
+          const dx = 26 * t;
+          const torn = t > 0.45;
+          sArrDashboard.style.display = currentPct > 5 ? 'block' : 'none';
+          sTibiaPivot.setAttribute('transform', `rotate(${deg} ${SPX} ${SPY})`);
+          sTibiaSlide.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+
+          const lcaTib = rotSag({ x: 214, y: 214 }, dx, deg);
+          const lcpTib = rotSag({ x: 288, y: 218 }, dx, deg);
+          sLcaLine.setAttribute('x2', lcaTib.x.toFixed(1));
+          sLcaLine.setAttribute('y2', lcaTib.y.toFixed(1));
+          styleLig(sLcaLine, false, '#0d9488');
+
+          sLcpLine.setAttribute('x2', lcpTib.x.toFixed(1));
+          sLcpLine.setAttribute('y2', lcpTib.y.toFixed(1));
+          styleLig(sLcpLine, torn, '#4f46e5');
+
+          if (torn) {
+            sLcpAvulsion.style.display = 'block';
+            sAvulsionBadge.style.display = 'block';
+          }
+          sBannerText.textContent = torn
+            ? 'RUPTURE ISOLÉE DU LCP (5 %) : choc tableau de bord sur TTA → arrachement osseux > 80 % !'
+            : 'Choc direct antérieur sur la TTA, genou fléchi à 90°…';
+        }
+        return;
+      }
+
+      // =====================================================================
+      // VUE FRONTALE (Périph, Triades, Pentades, Luxation)
+      // =====================================================================
+      // Réinitialisation complète
+      fFemurGroup.setAttribute('transform', '');
+      fTibiaGroup.setAttribute('transform', '');
+      tearMarksGroup.innerHTML = '';
+      fArrValgus.style.display = 'none';
+      fArrVarus.style.display = 'none';
+      fArrRotRe.style.display = 'none';
+      fArrRotRi.style.display = 'none';
+      fVascAlert.style.display = 'none';
+
+      styleLig(fLcaPath, false, '#0d9488');
+      styleLig(fLcpPath, false, '#4f46e5');
+      styleLig(fLliPath, false, '#4f46e5');
+      styleLig(fLlePath, false, '#0284c7');
+      fCapAePath.setAttribute('stroke', '#0ea5e9');
+      fCapAePath.setAttribute('opacity', '0.35');
+      fCapAePath.setAttribute('stroke-dasharray', '');
+
+      fPapiZone.setAttribute('fill', '#4f46e5');
+      fPapiZone.setAttribute('fill-opacity', '0.16');
+      fPapiZone.setAttribute('stroke', '#4f46e5');
+      fPapeZone.setAttribute('fill', '#0284c7');
+      fPapeZone.setAttribute('fill-opacity', '0.16');
+      fPapeZone.setAttribute('stroke', '#0284c7');
+
+      const step1 = t > 0.35; // 1er temps (périphérique)
+      const step2 = t > 0.65; // 2e temps (croisé secondaire)
+
+      if (currentKey === 'periph') {
+        const isLli = currentSubOpt === 'lli';
+        fMechBadge.textContent = isLli ? 'Valgus forcé (LLI pur)' : 'Varus forcé (LLE pur)';
+        if (isLli) {
+          fArrValgus.style.display = currentPct > 5 ? 'block' : 'none';
+          fFemurGroup.setAttribute('transform', `rotate(${(-8 * t).toFixed(1)} 200 198)`);
+          if (step1) {
+            styleLig(fLliPath, true, '#4f46e5');
+            addTearCross(354, 224);
+          }
+          fBannerText.textContent = 'LÉSION PÉRIPHÉRIQUE PURE (LLI) : très fréquente ; pivot central intact.';
+        } else {
+          fArrVarus.style.display = currentPct > 5 ? 'block' : 'none';
+          fFemurGroup.setAttribute('transform', `rotate(${(8 * t).toFixed(1)} 320 198)`);
+          if (step1) {
+            styleLig(fLlePath, true, '#0284c7');
+            addTearCross(150, 210);
+          }
+          fBannerText.textContent = 'LÉSION PÉRIPHÉRIQUE PURE (LLE) : exceptionnelle ; pivot central intact.';
+        }
+      } else if (currentKey === 'triade_ai') {
+        fMechBadge.textContent = 'Valgus • Flexion • RE (VFRE)';
+        fArrValgus.style.display = currentPct > 5 ? 'block' : 'none';
+        fArrRotRe.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(-11 * t).toFixed(1)} 198 198)`);
+
+        if (step1) {
+          styleLig(fLliPath, true, '#4f46e5');
+          fPapiZone.setAttribute('fill', '#ef4444');
+          fPapiZone.setAttribute('fill-opacity', '0.35');
+          fPapiZone.setAttribute('stroke', '#dc2626');
+          addTearCross(354, 226);
+          addTearCross(344, 200);
+        }
+        if (step2) {
+          styleLig(fLcaPath, true, '#0d9488');
+          addTearCross(254, 194);
+        }
+        fBannerText.textContent = step2
+          ? 'TRIADE ANTÉRO-INTERNE (40 %) : PAPI + LLI rompus d’abord, puis LCA secondairement !'
+          : step1
+          ? '1er temps : rupture des plans périphériques internes (PAPI + LLI)…'
+          : 'Valgus-Flexion-Rotation Externe : dépassement de la position extrême.';
+      } else if (currentKey === 'triade_ae') {
+        fMechBadge.textContent = 'Varus • RI (proche extension)';
+        fArrVarus.style.display = currentPct > 5 ? 'block' : 'none';
+        fArrRotRi.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(10 * t).toFixed(1)} 322 198)`);
+
+        if (step1) {
+          fCapAePath.setAttribute('stroke', '#ef4444');
+          fCapAePath.setAttribute('opacity', '0.85');
+          fCapAePath.setAttribute('stroke-dasharray', '5 5');
+          addTearCross(166, 188);
+        }
+        if (step2) {
+          styleLig(fLcaPath, true, '#0d9488');
+          addTearCross(254, 194);
+        }
+        fBannerText.textContent = 'TRIADE ANTÉRO-EXTERNE (2 %) : capsule antéro-externe + LCA rompus (VRI).';
+      } else if (currentKey === 'triade_pi') {
+        fMechBadge.textContent = 'Extension • Valgus appuyé';
+        fArrValgus.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(-11 * t).toFixed(1)} 198 198)`);
+
+        if (step1) {
+          styleLig(fLliPath, true, '#4f46e5');
+          fPapiZone.setAttribute('fill', '#ef4444');
+          fPapiZone.setAttribute('fill-opacity', '0.35');
+          fPapiZone.setAttribute('stroke', '#dc2626');
+          addTearCross(344, 206);
+          addTearCross(354, 234);
+        }
+        if (step2) {
+          styleLig(fLcpPath, true, '#4f46e5');
+          addTearCross(266, 194);
+        }
+        fBannerText.textContent = 'TRIADE POSTÉRO-INTERNE (4 %) : LCP + PAPI (+ LLI) en extension-valgus appuyé.';
+      } else if (currentKey === 'triade_pe') {
+        fMechBadge.textContent = 'Extension • Varus appuyé (Grave)';
+        fArrVarus.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(12 * t).toFixed(1)} 322 198)`);
+
+        if (step1) {
+          fPapeZone.setAttribute('fill', '#ef4444');
+          fPapeZone.setAttribute('fill-opacity', '0.38');
+          fPapeZone.setAttribute('stroke', '#dc2626');
+          addTearCross(176, 208);
+        }
+        if (step2) {
+          styleLig(fLcpPath, true, '#4f46e5');
+          addTearCross(266, 194);
+        }
+        fBannerText.textContent = 'TRIADE POSTÉRO-EXTERNE (0,4 %) : LCP + PAPE — traumatisme grave !';
+      } else if (currentKey === 'pentade_int') {
+        fMechBadge.textContent = 'Valgus violent (proche extension)';
+        fArrValgus.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(-14 * t).toFixed(1)} 196 198)`);
+        fVascAlert.style.display = step2 ? 'block' : 'none';
+
+        if (step1) {
+          styleLig(fLliPath, true, '#4f46e5');
+          fPapiZone.setAttribute('fill', '#ef4444');
+          fPapiZone.setAttribute('fill-opacity', '0.4');
+          fPapiZone.setAttribute('stroke', '#dc2626');
+          addTearCross(350, 218);
+        }
+        if (step2) {
+          styleLig(fLcaPath, true, '#0d9488');
+          styleLig(fLcpPath, true, '#4f46e5');
+          addTearCross(246, 192);
+          addTearCross(274, 192);
+        }
+        fBannerText.textContent = 'PENTADE INTERNE (4,5 %) : PAPI + LLI + LES DEUX CROISÉS (LCA + LCP) !';
+      } else if (currentKey === 'pentade_ext') {
+        fMechBadge.textContent = 'Varus violent (proche extension)';
+        fArrVarus.style.display = currentPct > 5 ? 'block' : 'none';
+        fFemurGroup.setAttribute('transform', `rotate(${(14 * t).toFixed(1)} 324 198)`);
+        fVascAlert.style.display = step2 ? 'block' : 'none';
+
+        if (step1) {
+          styleLig(fLlePath, true, '#0284c7');
+          fPapeZone.setAttribute('fill', '#ef4444');
+          fPapeZone.setAttribute('fill-opacity', '0.4');
+          fPapeZone.setAttribute('stroke', '#dc2626');
+          addTearCross(164, 210);
+        }
+        if (step2) {
+          styleLig(fLcaPath, true, '#0d9488');
+          styleLig(fLcpPath, true, '#4f46e5');
+          addTearCross(246, 192);
+          addTearCross(274, 192);
+        }
+        fBannerText.textContent = 'PENTADE EXTERNE (0,6 %) : PAPE (+ LLE) + LES DEUX CROISÉS (LCA + LCP) !';
+      } else if (currentKey === 'luxation') {
+        fMechBadge.textContent = 'AVP / Sport très violent';
+        fTibiaGroup.setAttribute('transform', `translate(${(34 * t).toFixed(1)}, ${(-18 * t).toFixed(1)})`);
+        fFemurGroup.setAttribute('transform', `translate(${(-14 * t).toFixed(1)}, 0) rotate(${(-7 * t).toFixed(1)} 260 150)`);
+        fVascAlert.style.display = step1 ? 'block' : 'none';
+
+        if (step1) {
+          styleLig(fLcaPath, true, '#0d9488');
+          styleLig(fLcpPath, true, '#4f46e5');
+          styleLig(fLliPath, true, '#4f46e5');
+          styleLig(fLlePath, true, '#0284c7');
+          fPapiZone.setAttribute('fill', '#ef4444');
+          fPapiZone.setAttribute('fill-opacity', '0.4');
+          fPapeZone.setAttribute('fill', '#ef4444');
+          fPapeZone.setAttribute('fill-opacity', '0.4');
+          addTearCross(246, 192);
+          addTearCross(274, 192);
+          addTearCross(164, 210);
+          addTearCross(350, 218);
+        }
+        fBannerText.textContent = 'LUXATION TRAUMATIQUE : rupture quasi totale des ligaments → URGENCE VASCULAIRE !';
+      }
+    }
+
+    /**
+     * Sélectionne une lésion et met à jour l'interface
+     */
+    function selectLesion(key, autoPlay = false) {
+      const data = LESIONS[key];
+      if (!data) return;
+      stopAnim();
+      currentKey = key;
+
+      // Onglets
+      lesionTabs.forEach((tab) => {
+        const active = tab.dataset.lesion === key;
+        tab.classList.toggle('border-rose-600', active);
+        tab.classList.toggle('dark:border-rose-400', active);
+        tab.classList.toggle('bg-rose-50', active);
+        tab.classList.toggle('dark:bg-rose-950/45', active);
+        tab.classList.toggle('ring-2', active);
+        tab.classList.toggle('ring-rose-500/20', active);
+
+        tab.classList.toggle('border-slate-200', !active);
+        tab.classList.toggle('dark:border-slate-800', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('dark:bg-slate-900', !active);
+      });
+
+      // Lignes du tableau
+      recapRows.forEach((row) => {
+        const match = row.dataset.lesion === key || (row.dataset.lesion === 'pentade_int' && key === 'pentade_ext');
+        row.classList.toggle('bg-rose-50/90', match);
+        row.classList.toggle('dark:bg-rose-950/40', match);
+      });
+
+      // Basculer SVG Frontal vs Sagittal
+      svgFrontal.classList.toggle('hidden', data.view !== 'frontal');
+      svgSagittal.classList.toggle('hidden', data.view !== 'sagittal');
+
+      // Sous-options (uniquement pour Lésions périphériques pures)
+      if (data.subOptions) {
+        subOptBar.classList.remove('hidden');
+        subOptBar.innerHTML = '<span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Côté :</span>';
+        data.subOptions.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const act = opt.id === currentSubOpt;
+          btn.className = act
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => {
+            currentSubOpt = opt.id;
+            selectLesion('periph', true);
+          });
+          subOptBar.appendChild(btn);
+        });
+      } else {
+        subOptBar.classList.add('hidden');
+      }
+
+      // En-tête & fiche droite
+      simDot.className = `w-2.5 h-2.5 rounded-full ${data.dotClass}`;
+      simViewTitle.textContent = `${data.title} — ${data.view === 'sagittal' ? 'Vue sagittale' : 'Vue frontale'}`;
+      simFreqBadge.textContent = `Fréquence : ${data.freq}`;
+      simFreqBadge.className = `text-xs font-extrabold px-3 py-1 rounded-full ${data.freqClass}`;
+
+      infoCat.textContent = data.cat;
+      infoTitle.textContent = data.title;
+      infoFreqPill.textContent = data.freq;
+      infoFreqPill.className = `shrink-0 text-xs font-extrabold px-3 py-1 rounded-full ${data.freqClass}`;
+      infoMech.textContent = data.mech;
+      infoStructText.textContent = data.structText;
+
+      infoStructBadges.innerHTML = data.badges
+        .map((b) => `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-white/90 dark:bg-slate-900/80 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">${b}</span>`)
+        .join('');
+
+      infoBullets.innerHTML = data.bullets
+        .map(
+          (b) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
+            <span>${b}</span>
+          </li>`
+        )
+        .join('');
+
+      if (autoPlay) {
+        runAnimation();
+      } else {
+        renderLesion(85);
+      }
+    }
+
+    /**
+     * Anime progressivement l'énergie traumatique de 0 % à 100 %
+     */
+    function runAnimation() {
+      stopAnim();
+      const startTime = performance.now();
+      const duration = 1200;
+
+      function step(now) {
+        const ratio = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        renderLesion(100 * eased);
+        if (ratio < 1) {
+          animId = requestAnimationFrame(step);
+        } else {
+          animId = null;
+        }
+      }
+
+      animId = requestAnimationFrame(step);
+    }
+
+    // Écouteurs d'événements
+    lesionTabs.forEach((tab) => tab.addEventListener('click', () => selectLesion(tab.dataset.lesion, true)));
+    recapRows.forEach((row) =>
+      row.addEventListener('click', () => {
+        selectLesion(row.dataset.lesion, true);
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      })
+    );
+    freqBarBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        selectLesion(btn.dataset.lesion, true);
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      })
+    );
+    jumpBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        selectLesion(btn.dataset.jump, true);
+      })
+    );
+
+    traumaSlider.addEventListener('input', (e) => {
+      stopAnim();
+      renderLesion(e.target.value);
+    });
+
+    playBtn.addEventListener('click', runAnimation);
+    resetBtn.addEventListener('click', () => {
+      stopAnim();
+      renderLesion(0);
+    });
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+    });
+
+    // Initialisation sur la triade antéro-interne (40 %)
+    selectLesion('triade_ai', false);
+  </script>
+</body>
+</html>

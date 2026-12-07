@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physiologie du Genou — Rôle de chaque élément selon la position</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Curseur de force personnalisé */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0d9488 0%, #f59e0b 55%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #0d9488;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #0f172a;
+      border-color: #2dd4bf;
+    }
+    @keyframes tautPulse {
+      0%, 100% { stroke-opacity: 1; filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.7)); }
+      50% { stroke-opacity: 0.65; filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.2)); }
+    }
+    .ligament-blocking {
+      animation: tautPulse 0.9s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+  <!-- En-tête fixe -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-600 dark:bg-rose-500 text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Physiologie du Genou selon la Position
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Simulateur interactif : interaction entre pivot central (LCA / LCP) et points d'angle (PAPI / PAPE)
+          </p>
+        </div>
+      </div>
+
+      <!-- Bouton Mode Sombre / Clair -->
+      <button id="themeToggle" type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all shadow-sm"
+        aria-label="Basculer entre le mode clair et le mode sombre">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Mode Sombre</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Sélecteur des 4 situations physiologiques du cours -->
+    <section aria-label="Sélection des 4 situations physiologiques">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Cas 1 : Extension (Subluxation antérieure) -->
+        <button data-case="ext_ant" type="button"
+          class="case-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400">1. Extension</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">Sublux. Ant.</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-white">LCA seul s'oppose</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Laxité maximale si LCA rompu</p>
+        </button>
+
+        <!-- Cas 2 : Flexion (Subluxation antérieure) -->
+        <button data-case="flex_ant" type="button"
+          class="case-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">2. Flexion</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">Sublux. Ant.</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-white">PAPI et PAPE contrôlent</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pas de tiroir si LCA isolé</p>
+        </button>
+
+        <!-- Cas 3 : Flexion à 90° (Subluxation postérieure) -->
+        <button data-case="flex_post" type="button"
+          class="case-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">3. Flexion à 90°</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">Sublux. Post.</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-white">LCP seul s'oppose</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Vulnérabilité maximale du LCP</p>
+        </button>
+
+        <!-- Cas 4 : Extension côté postérieur (Subluxation postérieure) -->
+        <button data-case="ext_post" type="button"
+          class="case-tab text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">4. Extension (post.)</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Sublux. Post.</span>
+          </div>
+          <div class="font-bold text-sm text-slate-900 dark:text-white">Points d'angle en 1er</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masquent une rupture du LCP</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Zone Principale : Schéma Simulateur (Gauche) + Explication & Test clinique (Droite) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Simulateur Biomécanique SVG -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+
+        <!-- Barre d'état du schéma -->
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="simDot" class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+            <span id="simHeaderTitle" class="text-sm font-bold text-slate-700 dark:text-slate-200">
+              Vue sagittale — Extension (Subluxation antérieure)
+            </span>
+          </div>
+          <span id="liveStatusBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+            Genou stable
+          </span>
+        </div>
+
+        <!-- Sélecteur d'état du pivot central (pour tester les conséquences cliniques !) -->
+        <div class="px-5 py-3 bg-slate-50/90 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            Tester l'état du pivot central :
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <button data-lig="sain" type="button" class="lig-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              ✅ Genou sain
+            </button>
+            <button data-lig="lca_rompu" type="button" class="lig-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              ⚡ Rupture isolée LCA
+            </button>
+            <button data-lig="lcp_rompu" type="button" class="lig-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition">
+              ⚡ Rupture isolée LCP
+            </button>
+          </div>
+        </div>
+
+        <!-- Conteneur SVG -->
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-slate-900 dark:to-slate-950 p-3 sm:p-5 flex justify-center">
+          <svg id="physioSvg" viewBox="0 0 520 420" class="w-full max-w-[520px] h-auto select-none" role="img" aria-label="Schéma interactif de la physiologie du genou selon la position">
+            <defs>
+              <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <filter id="boneShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Repères d'orientation -->
+            <rect x="14" y="10" width="124" height="24" rx="8" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="76" y="26" text-anchor="middle" class="text-[11px] font-bold fill-sky-800 dark:fill-sky-300">AVANT (Antérieur)</text>
+
+            <rect x="382" y="10" width="124" height="24" rx="8" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="444" y="26" text-anchor="middle" class="text-[11px] font-bold fill-indigo-800 dark:fill-indigo-300">ARRIÈRE (Postérieur)</text>
+
+            <!-- Indicateur d'angle de flexion -->
+            <g id="angleArcGroup">
+              <circle cx="240" cy="175" r="46" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5" />
+              <rect x="14" y="42" width="124" height="24" rx="8" class="fill-white/90 dark:fill-slate-800/90 stroke-slate-200 dark:stroke-slate-700" stroke-width="1" />
+              <text id="angleLabelText" x="76" y="58" text-anchor="middle" class="text-[10.5px] font-extrabold fill-slate-700 dark:fill-slate-200">Angle : Extension (0°)</text>
+            </g>
+
+            <!-- FÉMUR (Fixe en haut) -->
+            <g filter="url(#boneShadow)">
+              <path d="M 204 22 L 276 22 L 280 96 C 306 108, 322 132, 314 166 C 306 194, 274 202, 238 200 C 202 198, 180 182, 186 152 C 190 132, 200 116, 204 96 Z"
+                fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" />
+              <!-- Cartilage condylien -->
+              <path d="M 192 178 C 214 202, 282 204, 308 176" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.7" />
+              <text x="240" y="64" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- ROTULE (Patella) -->
+            <path id="patellaPath" d="M 134 114 C 150 108, 160 128, 156 154 C 152 174, 138 182, 128 170 C 120 158, 120 124, 134 114 Z"
+              fill="url(#boneGrad)" stroke="#64748b" stroke-width="2" />
+
+            <!-- GROUPE TIBIA (Pivote autour de (240, 175) et coulisse en tiroir antérieur/postérieur) -->
+            <g id="tibiaPivotGroup" filter="url(#boneShadow)">
+              <g id="tibiaSlideGroup">
+                <!-- Os tibial -->
+                <path d="M 186 212 C 212 206, 268 206, 296 216 C 300 232, 286 254, 278 276 L 276 370 L 210 370 L 208 278 C 194 264, 180 248, 180 230 C 180 220, 182 214, 186 212 Z"
+                  fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" />
+                <!-- Repère TTA (face antérieure du tibia) -->
+                <ellipse cx="190" cy="252" rx="6" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4" />
+                <text x="243" y="332" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+
+                <!-- Vecteur de subluxation ANTÉRIEURE (tire le tibia vers la face antérieure / TTA) -->
+                <g id="arrowAntGroup" style="display: none;">
+                  <line x1="176" y1="258" x2="104" y2="258" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRed)" />
+                  <text x="138" y="242" text-anchor="middle" class="text-[10.5px] font-extrabold fill-red-600">Sublux. antérieure</text>
+                </g>
+
+                <!-- Vecteur de subluxation POSTÉRIEURE (pousse le tibia vers l'arrière) -->
+                <g id="arrowPostGroup" style="display: none;">
+                  <line x1="104" y1="258" x2="176" y2="258" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRed)" />
+                  <text x="138" y="242" text-anchor="middle" class="text-[10.5px] font-extrabold fill-red-600">Sublux. postérieure</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- ===============================================================
+                 STRUCTURES STABILISATRICES DYNAMIQUES (Coordonnées recalculées)
+                 =============================================================== -->
+
+            <!-- 1. Points d'angle (PAPI & PAPE — coque postérieure) -->
+            <g id="papGroup">
+              <path id="papLine" d="M 304 166 Q 318 192 292 222" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" opacity="0.5" />
+              <circle id="papFemDot" cx="304" cy="166" r="4" fill="#047857" stroke="#fff" stroke-width="1.2" />
+              <circle id="papTibDot" cx="292" cy="222" r="4" fill="#047857" stroke="#fff" stroke-width="1.2" />
+            </g>
+
+            <!-- 2. LCP (Ligament Croisé Postérieur) -->
+            <g id="lcpGroup">
+              <line id="lcpLine" x1="248" y1="160" x2="286" y2="216" stroke="#4f46e5" stroke-width="10" stroke-linecap="round" />
+              <!-- Moignons en cas de rupture du LCP -->
+              <line id="lcpStump1" x1="248" y1="160" x2="262" y2="180" stroke="#ef4444" stroke-width="7" stroke-linecap="round" style="display: none;" />
+              <line id="lcpStump2" x1="286" y1="216" x2="274" y2="198" stroke="#ef4444" stroke-width="7" stroke-linecap="round" style="display: none;" />
+              <circle id="lcpFemDot" cx="248" cy="160" r="4" fill="#312e81" stroke="#fff" stroke-width="1.2" />
+              <circle id="lcpTibDot" cx="286" cy="216" r="4" fill="#312e81" stroke="#fff" stroke-width="1.2" />
+            </g>
+
+            <!-- 3. LCA (Ligament Croisé Antérieur) -->
+            <g id="lcaGroup">
+              <line id="lcaLine" x1="278" y1="166" x2="212" y2="212" stroke="#0d9488" stroke-width="9" stroke-linecap="round" />
+              <!-- Moignons en cas de rupture du LCA -->
+              <line id="lcaStump1" x1="278" y1="166" x2="258" y2="180" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" style="display: none;" />
+              <line id="lcaStump2" x1="212" y1="212" x2="230" y2="199" stroke="#ef4444" stroke-width="6.5" stroke-linecap="round" style="display: none;" />
+              <circle id="lcaFemDot" cx="278" cy="166" r="4" fill="#134e4a" stroke="#fff" stroke-width="1.2" />
+              <circle id="lcaTibDot" cx="212" cy="212" r="4" fill="#134e4a" stroke="#fff" stroke-width="1.2" />
+            </g>
+
+            <!-- Légende couleur compacte en haut à droite -->
+            <g class="pointer-events-none">
+              <rect x="370" y="42" width="136" height="66" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.2" />
+              <circle cx="384" cy="57" r="4.5" fill="#0d9488" />
+              <text x="395" y="61" class="text-[10px] font-bold fill-slate-700 dark:fill-slate-200">LCA (Pivot ant.)</text>
+              <circle cx="384" cy="75" r="4.5" fill="#4f46e5" />
+              <text x="395" y="79" class="text-[10px] font-bold fill-slate-700 dark:fill-slate-200">LCP (Pivot post.)</text>
+              <circle cx="384" cy="93" r="4.5" fill="#10b981" />
+              <text x="395" y="97" class="text-[10px] font-bold fill-slate-700 dark:fill-slate-200">PAPI &amp; PAPE</text>
+            </g>
+
+            <!-- Bandeau dynamique de résultat en bas du SVG -->
+            <g class="pointer-events-none">
+              <rect id="svgBannerRect" x="16" y="376" width="488" height="34" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.4" />
+              <text id="svgBannerText" x="260" y="397" text-anchor="middle" class="text-[11.5px] font-extrabold fill-slate-800 dark:fill-slate-100">
+                Appliquez la force pour observer quel élément bloque la subluxation.
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Barre de simulation interactive -->
+        <div class="p-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="simulateBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-rose-600 hover:bg-rose-700 active:scale-[0.98] text-white shadow-md shadow-rose-600/20 transition-all">
+                <span>▶</span>
+                <span>Simuler la subluxation</span>
+              </button>
+              <button id="resetBtn" type="button"
+                class="px-3.5 py-2.5 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Relâcher
+              </button>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Force appliquée</span>
+              <span id="forceValText" class="text-lg font-extrabold text-rose-600 dark:text-rose-400">0 %</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <input id="forceSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="Curseur d'intensité de la force de subluxation" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span>0 % — Repos</span>
+              <span>50 % — Mise en tension</span>
+              <span>100 % — Contrainte maximale</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Panneau Explicatif & Résultat Clinique en Direct -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-5">
+          <div>
+            <span id="infoStepTag" class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Situation 1 / 4
+            </span>
+            <h2 id="infoTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+              Extension — Subluxation antérieure
+            </h2>
+          </div>
+
+          <!-- Ce qui s'oppose à la subluxation -->
+          <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-900/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400 mb-1">
+              Ce qui s'oppose à la subluxation
+            </div>
+            <div id="infoRestraint" class="text-sm sm:text-base font-extrabold text-teal-950 dark:text-teal-100">
+              LCA seul s'oppose à la subluxation antérieure du tibia.
+            </div>
+          </div>
+
+          <!-- Conséquence -->
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+              Conséquence clinique
+            </div>
+            <p id="infoConsequence" class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed">
+              C'est dans cette position que le LCA est lésé ; laxité maximale après rupture.
+            </p>
+          </div>
+
+          <!-- Encadré dynamique : Interprétation de la simulation en cours -->
+          <div id="liveResultBox" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-slate-200 dark:border-slate-700 space-y-1.5 transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Résultat du test simulé
+              </span>
+              <span id="liveResultPill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200">
+                En attente
+              </span>
+            </div>
+            <p id="liveResultDesc" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              Cliquez sur « Simuler la subluxation » ou changez l'état du ligament (ex. Rupture isolée LCA) pour observer la conséquence clinique.
+            </p>
+          </div>
+
+          <!-- Bouton raccourci pédagogique pour tester le paradoxe clé -->
+          <button id="quickDemoBtn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">
+            ⚡ Démonstration rapide : tester avec le ligament rompu
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau récapitulatif exact du cours (cliquable) -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          Tableau récapitulatif — Physiologie selon la position du genou
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Cliquez sur une ligne pour charger immédiatement la position et la sollicitation dans le simulateur.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-3.5 px-5 font-bold">Position</th>
+              <th class="py-3.5 px-5 font-bold">Ce qui s'oppose à la subluxation</th>
+              <th class="py-3.5 px-5 font-bold">Conséquence</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr data-case="ext_ant" class="recap-row cursor-pointer transition-colors hover:bg-teal-50/70 dark:hover:bg-teal-950/30">
+              <td class="py-4 px-5 font-bold text-teal-700 dark:text-teal-400 whitespace-nowrap">Extension</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">LCA seul s'oppose à la subluxation antérieure du tibia</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">C'est dans cette position que le LCA est lésé ; laxité maximale après rupture</td>
+            </tr>
+            <tr data-case="flex_ant" class="recap-row cursor-pointer transition-colors hover:bg-emerald-50/70 dark:hover:bg-emerald-950/30">
+              <td class="py-4 px-5 font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">Flexion</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">PAPI et PAPE contrôlent la subluxation antérieure</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Pas de tiroir antérieur en flexion dans une rupture isolée du LCA</td>
+            </tr>
+            <tr data-case="flex_post" class="recap-row cursor-pointer transition-colors hover:bg-indigo-50/70 dark:hover:bg-indigo-950/30">
+              <td class="py-4 px-5 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Flexion à 90°</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">LCP seul s'oppose à la subluxation postérieure</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Vulnérabilité maximale du LCP</td>
+            </tr>
+            <tr data-case="ext_post" class="recap-row cursor-pointer transition-colors hover:bg-amber-50/70 dark:hover:bg-amber-950/30">
+              <td class="py-4 px-5 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">Extension (côté postérieur)</td>
+              <td class="py-4 px-5 font-semibold text-slate-900 dark:text-white">Les points d'angle s'opposent en premier à la subluxation postérieure</td>
+              <td class="py-4 px-5 text-slate-600 dark:text-slate-300">Masquent une éventuelle rupture du LCP</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Configuration des 4 situations physiologiques du cours
+     */
+    const CASES = {
+      ext_ant: {
+        stepTag: 'Situation 1 / 4 • Extension',
+        dotClass: 'bg-teal-500',
+        headerTitle: 'Vue sagittale — Extension (Subluxation antérieure)',
+        title: 'Extension — Subluxation antérieure',
+        restraint: "LCA seul s'oppose à la subluxation antérieure du tibia.",
+        consequence: "C'est dans cette position que le LCA est lésé ; laxité maximale après rupture (test de Lachman positif).",
+        targetAngle: 0,
+        angleText: 'Angle : Extension (0°)',
+        dir: 'ant',
+        demoLig: 'lca_rompu',
+        demoLabel: '⚡ Démonstration : voir la laxité maximale avec LCA rompu'
+      },
+      flex_ant: {
+        stepTag: 'Situation 2 / 4 • Flexion',
+        dotClass: 'bg-emerald-500',
+        headerTitle: 'Vue sagittale — Flexion (Subluxation antérieure)',
+        title: 'Flexion — Subluxation antérieure',
+        restraint: 'PAPI et PAPE contrôlent la subluxation antérieure.',
+        consequence: 'Pas de tiroir antérieur en flexion (70–90°) dans une rupture isolée du LCA car PAPI et PAPE intacts verrouillent le tibia.',
+        targetAngle: -80,
+        angleText: 'Angle : Flexion (80–90°)',
+        dir: 'ant',
+        demoLig: 'lca_rompu',
+        demoLabel: '⚡ Démonstration : voir PAPI/PAPE bloquer malgré le LCA rompu'
+      },
+      flex_post: {
+        stepTag: 'Situation 3 / 4 • Flexion à 90°',
+        dotClass: 'bg-indigo-500',
+        headerTitle: 'Vue sagittale — Flexion à 90° (Subluxation postérieure)',
+        title: 'Flexion à 90° — Subluxation postérieure',
+        restraint: "LCP seul s'oppose à la subluxation postérieure.",
+        consequence: 'Vulnérabilité maximale du LCP (traumatisme du tableau de bord) et tiroir postérieur franc en cas de rupture.',
+        targetAngle: -85,
+        angleText: 'Angle : Flexion à 90°',
+        dir: 'post',
+        demoLig: 'lcp_rompu',
+        demoLabel: '⚡ Démonstration : voir le tiroir postérieur avec LCP rompu'
+      },
+      ext_post: {
+        stepTag: 'Situation 4 / 4 • Extension (côté postérieur)',
+        dotClass: 'bg-amber-500',
+        headerTitle: 'Vue sagittale — Extension, côté postérieur',
+        title: 'Extension (côté postérieur) — Subluxation postérieure',
+        restraint: "Les points d'angle (PAPI & PAPE) s'opposent en premier à la subluxation postérieure.",
+        consequence: "Ils masquent une éventuelle rupture du LCP lorsque l'examen est effectué genou en extension.",
+        targetAngle: 0,
+        angleText: 'Angle : Extension (0°)',
+        dir: 'post',
+        demoLig: 'lcp_rompu',
+        demoLabel: "⚡ Démonstration : voir les points d'angle masquer le LCP rompu"
+      }
+    };
+
+    // État courant
+    let currentCase = 'ext_ant';
+    let currentLigState = 'sain'; // 'sain' | 'lca_rompu' | 'lcp_rompu'
+    let currentAngle = 0; // Angle visuel courant du tibia (0° -> -85°)
+    let currentForce = 0; // 0 -> 100
+    let angleAnimId = null;
+    let forceAnimId = null;
+
+    // Références DOM
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const caseTabs = document.querySelectorAll('.case-tab');
+    const recapRows = document.querySelectorAll('.recap-row');
+    const ligBtns = document.querySelectorAll('.lig-btn');
+
+    const simDot = document.getElementById('simDot');
+    const simHeaderTitle = document.getElementById('simHeaderTitle');
+    const liveStatusBadge = document.getElementById('liveStatusBadge');
+    const angleLabelText = document.getElementById('angleLabelText');
+
+    const infoStepTag = document.getElementById('infoStepTag');
+    const infoTitle = document.getElementById('infoTitle');
+    const infoRestraint = document.getElementById('infoRestraint');
+    const infoConsequence = document.getElementById('infoConsequence');
+    const liveResultBox = document.getElementById('liveResultBox');
+    const liveResultPill = document.getElementById('liveResultPill');
+    const liveResultDesc = document.getElementById('liveResultDesc');
+    const quickDemoBtn = document.getElementById('quickDemoBtn');
+
+    const forceSlider = document.getElementById('forceSlider');
+    const forceValText = document.getElementById('forceValText');
+    const simulateBtn = document.getElementById('simulateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Références SVG
+    const tibiaPivotGroup = document.getElementById('tibiaPivotGroup');
+    const tibiaSlideGroup = document.getElementById('tibiaSlideGroup');
+    const arrowAntGroup = document.getElementById('arrowAntGroup');
+    const arrowPostGroup = document.getElementById('arrowPostGroup');
+
+    const lcaLine = document.getElementById('lcaLine');
+    const lcaStump1 = document.getElementById('lcaStump1');
+    const lcaStump2 = document.getElementById('lcaStump2');
+    const lcaTibDot = document.getElementById('lcaTibDot');
+
+    const lcpLine = document.getElementById('lcpLine');
+    const lcpStump1 = document.getElementById('lcpStump1');
+    const lcpStump2 = document.getElementById('lcpStump2');
+    const lcpTibDot = document.getElementById('lcpTibDot');
+
+    const papLine = document.getElementById('papLine');
+    const papTibDot = document.getElementById('papTibDot');
+    const svgBannerText = document.getElementById('svgBannerText');
+
+    // Coordonnées fixes des insertions fémorales (pivot autour de (240, 175))
+    const PIVOT_X = 240;
+    const PIVOT_Y = 175;
+    const LCA_FEM = { x: 278, y: 166 };
+    const LCP_FEM = { x: 248, y: 160 };
+    const PAP_FEM = { x: 304, y: 166 };
+
+    // Coordonnées locales des insertions tibiales (avant rotation & glissement)
+    const LCA_TIB_LOCAL = { x: 212, y: 212 };
+    const LCP_TIB_LOCAL = { x: 286, y: 216 };
+    const PAP_TIB_LOCAL = { x: 292, y: 222 };
+
+    /**
+     * Convertit un point local du tibia (après glissement dx et rotation angleDeg) en coordonnées monde SVG
+     */
+    function tibiaToWorld(pt, dx, angleDeg) {
+      const sx = pt.x + dx;
+      const sy = pt.y;
+      const rad = (angleDeg * Math.PI) / 180;
+      const rx = sx - PIVOT_X;
+      const ry = sy - PIVOT_Y;
+      return {
+        x: PIVOT_X + rx * Math.cos(rad) - ry * Math.sin(rad),
+        y: PIVOT_Y + rx * Math.sin(rad) + ry * Math.cos(rad)
+      };
+    }
+
+    /**
+     * Calcule la géométrie complète du genou et met à jour les éléments visuels & messages cliniques
+     */
+    function renderScene() {
+      const data = CASES[currentCase];
+      const t = currentForce / 100; // 0.0 -> 1.0
+      const lcaIntact = currentLigState !== 'lca_rompu';
+      const lcpIntact = currentLigState !== 'lcp_rompu';
+
+      forceSlider.value = Math.round(currentForce);
+      forceValText.textContent = `${Math.round(currentForce)} %`;
+
+      // Déterminer s'il y a subluxation franche ou blocage par un élément stabilisateur
+      let maxSlide = 0; // Négatif = antérieur, Positif = postérieur
+      let blockingElement = null; // 'lca' | 'lcp' | 'pap' | null
+      let isSubluxated = false;
+
+      if (currentCase === 'ext_ant') {
+        if (lcaIntact) {
+          maxSlide = -4;
+          blockingElement = 'lca';
+        } else {
+          maxSlide = -30;
+          isSubluxated = t > 0.35;
+        }
+      } else if (currentCase === 'flex_ant') {
+        // PAPI et PAPE contrôlent la subluxation antérieure en flexion (même si LCA rompu isolément)
+        maxSlide = -4;
+        blockingElement = 'pap';
+      } else if (currentCase === 'flex_post') {
+        if (lcpIntact) {
+          maxSlide = 4;
+          blockingElement = 'lcp';
+        } else {
+          maxSlide = 30;
+          isSubluxated = t > 0.35;
+        }
+      } else if (currentCase === 'ext_post') {
+        // En extension, les points d'angle s'opposent en premier (masquent une rupture du LCP)
+        maxSlide = 4;
+        blockingElement = 'pap';
+      }
+
+      const dx = maxSlide * t;
+
+      // Appliquer rotation et glissement du tibia
+      tibiaPivotGroup.setAttribute('transform', `rotate(${currentAngle.toFixed(1)} ${PIVOT_X} ${PIVOT_Y})`);
+      tibiaSlideGroup.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+
+      // Afficher uniquement la flèche de la direction testée lorsque force > 5 %
+      arrowAntGroup.style.display = data.dir === 'ant' && currentForce > 5 ? 'block' : 'none';
+      arrowPostGroup.style.display = data.dir === 'post' && currentForce > 5 ? 'block' : 'none';
+
+      // Recalculer les insertions tibiales en coordonnées monde
+      const lcaTib = tibiaToWorld(LCA_TIB_LOCAL, dx, currentAngle);
+      const lcpTib = tibiaToWorld(LCP_TIB_LOCAL, dx, currentAngle);
+      const papTib = tibiaToWorld(PAP_TIB_LOCAL, dx, currentAngle);
+
+      // Mise à jour LCA
+      lcaTibDot.setAttribute('cx', lcaTib.x.toFixed(1));
+      lcaTibDot.setAttribute('cy', lcaTib.y.toFixed(1));
+      if (lcaIntact) {
+        lcaLine.style.display = 'block';
+        lcaStump1.style.display = 'none';
+        lcaStump2.style.display = 'none';
+        lcaLine.setAttribute('x2', lcaTib.x.toFixed(1));
+        lcaLine.setAttribute('y2', lcaTib.y.toFixed(1));
+      } else {
+        lcaLine.style.display = 'none';
+        lcaStump1.style.display = 'block';
+        lcaStump2.style.display = 'block';
+        // Moignon fémoral et moignon tibial séparés
+        const m1x = LCA_FEM.x + (lcaTib.x - LCA_FEM.x) * 0.28;
+        const m1y = LCA_FEM.y + (lcaTib.y - LCA_FEM.y) * 0.28;
+        const m2x = lcaTib.x + (LCA_FEM.x - lcaTib.x) * 0.28;
+        const m2y = lcaTib.y + (LCA_FEM.y - lcaTib.y) * 0.28;
+        lcaStump1.setAttribute('x2', m1x.toFixed(1));
+        lcaStump1.setAttribute('y2', m1y.toFixed(1));
+        lcaStump2.setAttribute('x1', lcaTib.x.toFixed(1));
+        lcaStump2.setAttribute('y1', lcaTib.y.toFixed(1));
+        lcaStump2.setAttribute('x2', m2x.toFixed(1));
+        lcaStump2.setAttribute('y2', m2y.toFixed(1));
+      }
+
+      // Mise à jour LCP
+      lcpTibDot.setAttribute('cx', lcpTib.x.toFixed(1));
+      lcpTibDot.setAttribute('cy', lcpTib.y.toFixed(1));
+      if (lcpIntact) {
+        lcpLine.style.display = 'block';
+        lcpStump1.style.display = 'none';
+        lcpStump2.style.display = 'none';
+        lcpLine.setAttribute('x2', lcpTib.x.toFixed(1));
+        lcpLine.setAttribute('y2', lcpTib.y.toFixed(1));
+      } else {
+        lcpLine.style.display = 'none';
+        lcpStump1.style.display = 'block';
+        lcpStump2.style.display = 'block';
+        const m1x = LCP_FEM.x + (lcpTib.x - LCP_FEM.x) * 0.28;
+        const m1y = LCP_FEM.y + (lcpTib.y - LCP_FEM.y) * 0.28;
+        const m2x = lcpTib.x + (LCP_FEM.x - lcpTib.x) * 0.28;
+        const m2y = lcpTib.y + (LCP_FEM.y - lcpTib.y) * 0.28;
+        lcpStump1.setAttribute('x2', m1x.toFixed(1));
+        lcpStump1.setAttribute('y2', m1y.toFixed(1));
+        lcpStump2.setAttribute('x1', lcpTib.x.toFixed(1));
+        lcpStump2.setAttribute('y1', lcpTib.y.toFixed(1));
+        lcpStump2.setAttribute('x2', m2x.toFixed(1));
+        lcpStump2.setAttribute('y2', m2y.toFixed(1));
+      }
+
+      // Mise à jour PAPI / PAPE (courbe quadratique souple entre PAP_FEM et papTib)
+      papTibDot.setAttribute('cx', papTib.x.toFixed(1));
+      papTibDot.setAttribute('cy', papTib.y.toFixed(1));
+      const ctrlX = (PAP_FEM.x + papTib.x) / 2 + 16;
+      const ctrlY = (PAP_FEM.y + papTib.y) / 2 + 4;
+      papLine.setAttribute('d', `M ${PAP_FEM.x} ${PAP_FEM.y} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${papTib.x.toFixed(1)} ${papTib.y.toFixed(1)}`);
+
+      // Mise en évidence lumineuse de l'élément qui s'oppose activement à la subluxation
+      const activeStress = t > 0.25;
+      [lcaLine, lcpLine, papLine].forEach((el) => el.classList.remove('ligament-blocking'));
+
+      lcaLine.setAttribute('stroke', activeStress && blockingElement === 'lca' ? '#ef4444' : '#0d9488');
+      lcaLine.setAttribute('opacity', activeStress && blockingElement === 'lca' ? '1' : '0.85');
+      if (activeStress && blockingElement === 'lca') lcaLine.classList.add('ligament-blocking');
+
+      lcpLine.setAttribute('stroke', activeStress && blockingElement === 'lcp' ? '#ef4444' : '#4f46e5');
+      lcpLine.setAttribute('opacity', activeStress && blockingElement === 'lcp' ? '1' : '0.85');
+      if (activeStress && blockingElement === 'lcp') lcpLine.classList.add('ligament-blocking');
+
+      papLine.setAttribute('stroke', activeStress && blockingElement === 'pap' ? '#ef4444' : '#10b981');
+      papLine.setAttribute('opacity', activeStress && blockingElement === 'pap' ? '1' : '0.45');
+      if (activeStress && blockingElement === 'pap') papLine.classList.add('ligament-blocking');
+
+      // Mise à jour des textes cliniques dynamiques
+      updateClinicalFeedback(activeStress, isSubluxated, lcaIntact, lcpIntact);
+    }
+
+    /**
+     * Met à jour les badges et messages d'interprétation clinique en direct
+     */
+    function updateClinicalFeedback(activeStress, isSubluxated, lcaIntact, lcpIntact) {
+      if (!activeStress) {
+        svgBannerText.textContent = 'Cliquez sur « Simuler la subluxation » ou déplacez le curseur de force.';
+        liveStatusBadge.textContent = 'Au repos';
+        liveStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+        liveResultPill.textContent = 'En attente';
+        liveResultPill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200';
+        liveResultBox.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-2 border-slate-200 dark:border-slate-700 space-y-1.5 transition-colors';
+        liveResultDesc.textContent = "Appliquez une force de subluxation pour voir comment le genou réagit dans cette position.";
+        return;
+      }
+
+      if (isSubluxated) {
+        liveStatusBadge.textContent = '⚠ Subluxation franche !';
+        liveStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300';
+        liveResultPill.textContent = 'Laxité positive';
+        liveResultPill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 dark:bg-red-900/70 dark:text-red-300';
+        liveResultBox.className = 'p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border-2 border-red-300 dark:border-red-800 space-y-1.5 transition-colors';
+
+        if (currentCase === 'ext_ant') {
+          svgBannerText.textContent = 'LAXITÉ MAXIMALE : LCA rompu en extension → subluxation antérieure !';
+          liveResultDesc.textContent = "Comme seul le LCA s'oppose à la translation antérieure en extension, sa rupture entraîne une subluxation antérieure maximale (signe de Lachman positif).";
+        } else {
+          svgBannerText.textContent = 'TIROIR POSTÉRIEUR FRANC : LCP rompu à 90° → subluxation postérieure !';
+          liveResultDesc.textContent = "À 90° de flexion, seul le LCP retient le tibia en arrière. Sa rupture provoque une subluxation postérieure franche (vulnérabilité maximale du LCP).";
+        }
+      } else {
+        liveStatusBadge.textContent = '✅ Genou retenu (Stable)';
+        liveStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300';
+        liveResultPill.textContent = 'Subluxation bloquée';
+        liveResultPill.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300';
+        liveResultBox.className = 'p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/35 border-2 border-emerald-300 dark:border-emerald-800 space-y-1.5 transition-colors';
+
+        if (currentCase === 'ext_ant') {
+          svgBannerText.textContent = 'BLOCAGE PAR LE LCA : le LCA intact arrête net la subluxation antérieure.';
+          liveResultDesc.textContent = "Le LCA est mis en tension (rouge) et assure seul la stabilité antérieure du genou en extension.";
+        } else if (currentCase === 'flex_ant') {
+          if (!lcaIntact) {
+            svgBannerText.textContent = 'PAS DE TIROIR ANTÉRIEUR : PAPI & PAPE bloquent malgré le LCA rompu !';
+            liveResultDesc.textContent = "Point clé du cours : même avec une rupture isolée du LCA, les points d'angle (PAPI et PAPE) contrôlent la subluxation antérieure en flexion → pas de tiroir antérieur direct.";
+          } else {
+            svgBannerText.textContent = 'STABLE : en flexion, PAPI & PAPE contrôlent la subluxation antérieure.';
+            liveResultDesc.textContent = "Les formations périphériques (PAPI et PAPE) se tendent et verrouillent la translation antérieure en flexion.";
+          }
+        } else if (currentCase === 'flex_post') {
+          svgBannerText.textContent = 'BLOCAGE PAR LE LCP : à 90°, le LCP intact retient seul le tibia.';
+          liveResultDesc.textContent = "À 90° de flexion, le LCP est le seul rempart contre la subluxation postérieure du tibia.";
+        } else if (currentCase === 'ext_post') {
+          if (!lcpIntact) {
+            svgBannerText.textContent = "RUPTURE DU LCP MASQUÉE : les points d'angle bloquent en extension !";
+            liveResultDesc.textContent = "Point clé du cours : en extension, les points d'angle (PAPI & PAPE) s'opposent en premier à la subluxation postérieure et masquent la rupture du LCP.";
+          } else {
+            svgBannerText.textContent = "STABLE : en extension, les points d'angle s'opposent en premier.";
+            liveResultDesc.textContent = "En extension, la coque et les points d'angle postérieurs bloquent la subluxation postérieure avant même le LCP.";
+          }
+        }
+      }
+    }
+
+    /**
+     * Anime en douceur la flexion ou l'extension du tibia vers l'angle cible
+     */
+    function animateAngleTo(targetAngle) {
+      if (angleAnimId !== null) cancelAnimationFrame(angleAnimId);
+      const startAngle = currentAngle;
+      const startTime = performance.now();
+      const duration = 420;
+
+      function step(now) {
+        const ratio = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * eased;
+        renderScene();
+        if (ratio < 1) {
+          angleAnimId = requestAnimationFrame(step);
+        } else {
+          angleAnimId = null;
+        }
+      }
+
+      angleAnimId = requestAnimationFrame(step);
+    }
+
+    /**
+     * Anime la montée en charge de la force (0 % -> 100 %)
+     */
+    function animateForceTo(targetForce) {
+      if (forceAnimId !== null) cancelAnimationFrame(forceAnimId);
+      const startForce = currentForce >= 96 && targetForce === 100 ? 0 : currentForce;
+      const startTime = performance.now();
+      const duration = 700;
+
+      function step(now) {
+        const ratio = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        currentForce = startForce + (targetForce - startForce) * eased;
+        renderScene();
+        if (ratio < 1) {
+          forceAnimId = requestAnimationFrame(step);
+        } else {
+          forceAnimId = null;
+        }
+      }
+
+      forceAnimId = requestAnimationFrame(step);
+    }
+
+    /**
+     * Met à jour le style des boutons d'état ligamentaire
+     */
+    function updateLigButtons() {
+      ligBtns.forEach((btn) => {
+        const active = btn.dataset.lig === currentLigState;
+        btn.classList.toggle('bg-rose-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-rose-600', active);
+        btn.classList.toggle('shadow-sm', active);
+
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('dark:bg-slate-900', !active);
+        btn.classList.toggle('text-slate-700', !active);
+        btn.classList.toggle('dark:text-slate-300', !active);
+        btn.classList.toggle('border-slate-200', !active);
+        btn.classList.toggle('dark:border-slate-700', !active);
+      });
+    }
+
+    /**
+     * Sélectionne l'une des 4 situations physiologiques du cours
+     */
+    function selectCase(caseKey, autoSimulate = false) {
+      const data = CASES[caseKey];
+      if (!data) return;
+      currentCase = caseKey;
+
+      // Onglets supérieurs
+      caseTabs.forEach((tab) => {
+        const active = tab.dataset.case === caseKey;
+        tab.classList.toggle('border-rose-600', active);
+        tab.classList.toggle('dark:border-rose-400', active);
+        tab.classList.toggle('bg-rose-50', active);
+        tab.classList.toggle('dark:bg-rose-950/40', active);
+        tab.classList.toggle('ring-2', active);
+        tab.classList.toggle('ring-rose-500/20', active);
+
+        tab.classList.toggle('border-slate-200', !active);
+        tab.classList.toggle('dark:border-slate-800', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('dark:bg-slate-900', !active);
+      });
+
+      // Lignes du tableau récapitulatif
+      recapRows.forEach((row) => {
+        const active = row.dataset.case === caseKey;
+        row.classList.toggle('bg-rose-50/90', active);
+        row.classList.toggle('dark:bg-rose-950/40', active);
+      });
+
+      // En-tête et fiche droite
+      simDot.className = `w-2.5 h-2.5 rounded-full ${data.dotClass}`;
+      simHeaderTitle.textContent = data.headerTitle;
+      angleLabelText.textContent = data.angleText;
+
+      infoStepTag.textContent = data.stepTag;
+      infoTitle.textContent = data.title;
+      infoRestraint.textContent = data.restraint;
+      infoConsequence.textContent = data.consequence;
+      quickDemoBtn.textContent = data.demoLabel;
+
+      animateAngleTo(data.targetAngle);
+      if (autoSimulate) {
+        animateForceTo(100);
+      } else {
+        currentForce = 0;
+        renderScene();
+      }
+    }
+
+    // Écouteurs d'événements
+    caseTabs.forEach((t) => t.addEventListener('click', () => selectCase(t.dataset.case, false)));
+    recapRows.forEach((r) =>
+      r.addEventListener('click', () => {
+        selectCase(r.dataset.case, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+    );
+
+    ligBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLigState = btn.dataset.lig;
+        updateLigButtons();
+        renderScene();
+      });
+    });
+
+    forceSlider.addEventListener('input', (e) => {
+      if (forceAnimId !== null) cancelAnimationFrame(forceAnimId);
+      currentForce = Number(e.target.value);
+      renderScene();
+    });
+
+    simulateBtn.addEventListener('click', () => animateForceTo(100));
+    resetBtn.addEventListener('click', () => animateForceTo(0));
+
+    // Bouton de démonstration rapide (rompt le ligament concerné et applique la force)
+    quickDemoBtn.addEventListener('click', () => {
+      const data = CASES[currentCase];
+      currentLigState = data.demoLig;
+      updateLigButtons();
+      animateForceTo(100);
+    });
+
+    // Basculer Mode Clair / Sombre
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+    });
+
+    // Initialisation
+    updateLigButtons();
+    selectCase('ext_ant', false);
+  </script>
+</body>
+</html>

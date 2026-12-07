@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tests Cliniques de Laxité du Genou — Schémas Interactifs</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Curseur interactif personnalisé */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 55%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #0f172a;
+      border-color: #38bdf8;
+    }
+    @keyframes snapFlash {
+      0% { transform: scale(0.8); opacity: 0.95; }
+      50% { transform: scale(1.25); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .snap-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: snapFlash 0.8s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+  <!-- En-tête fixe -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-600 dark:bg-sky-500 text-white flex items-center justify-center shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Tests Cliniques de Laxité du Genou
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Visualisation interactive des manœuvres diagnostiques et de leur interprétation
+          </p>
+        </div>
+      </div>
+
+      <!-- Bouton Mode Sombre / Clair -->
+      <button id="themeToggle" type="button"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all shadow-sm"
+        aria-label="Basculer entre le mode clair et le mode sombre">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Mode Sombre</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Sélecteur des 7 tests cliniques & instrumentaux -->
+    <section aria-label="Sélection du test clinique">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5" id="testTabs">
+        <button data-test="lachman" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-600 dark:text-teal-400 block">1. LCA (20°)</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Lachman</span>
+        </button>
+
+        <button data-test="frontal" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400 block">2. Varus/Valgus</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Laxité frontale</span>
+        </button>
+
+        <button data-test="tiroir_ant" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block">3. 70–90°</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Tiroir antérieur</span>
+        </button>
+
+        <button data-test="tiroir_post" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 block">4. 70–90° (LCP)</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Tiroir postérieur</span>
+        </button>
+
+        <button data-test="recurvatum" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400 block">5. Hyperext.</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Récurvatum</span>
+        </button>
+
+        <button data-test="ressaut" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 block">6. LCA (30°)</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Mac Intosh / Jerk</span>
+        </button>
+
+        <button data-test="kt1000" type="button" class="test-tab text-left p-3 rounded-2xl border-2 transition-all shadow-sm col-span-2 sm:col-span-1">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block">7. Instrumental</span>
+          <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">KT-1000</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Zone principale : Schéma Simulateur (Gauche) + Fiche Technique & Interprétation (Droite) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Visualisation Interactive SVG -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <!-- Barre d'en-tête du simulateur -->
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="simDot" class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+            <span id="simTitle" class="text-sm font-bold text-slate-700 dark:text-slate-200">
+              Test de Lachman — Tiroir antérieur à 20° de flexion
+            </span>
+          </div>
+          <span id="simStatusBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+            Arrêt dur immédiat
+          </span>
+        </div>
+
+        <!-- Barre dynamique des variantes / scénarios cliniques -->
+        <div id="variantBar" class="px-5 py-3 bg-slate-50/90 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+          <!-- Rempli dynamiquement en JS -->
+        </div>
+
+        <!-- Zone SVG (3 vues dédiées : Sagittale, Frontale, KT-1000) -->
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-slate-900 dark:to-slate-950 p-3 sm:p-5 flex justify-center">
+
+          <!-- ===============================================================
+               SVG A : VUE SAGITTALE (Lachman, Tiroirs, Récurvatum, Ressauts)
+               =============================================================== -->
+          <svg id="svgSagittal" viewBox="0 0 520 410" class="w-full max-w-[520px] h-auto select-none" role="img" aria-label="Schéma sagittal interactif des tests de laxité du genou">
+            <defs>
+              <linearGradient id="boneSagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrRedSag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <marker id="arrAmberSag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+              <filter id="shSag" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <!-- Repères d'orientation -->
+            <rect x="14" y="10" width="118" height="22" rx="7" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="73" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-sky-800 dark:fill-sky-300">AVANT (Antérieur)</text>
+            <rect x="388" y="10" width="118" height="22" rx="7" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="447" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-indigo-800 dark:fill-indigo-300">ARRIÈRE (Postérieur)</text>
+
+            <!-- Badge Angle & Rotation en haut à gauche -->
+            <rect x="14" y="40" width="156" height="44" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.2" />
+            <text id="sagAngleBadge" x="92" y="57" text-anchor="middle" class="text-[10.5px] font-extrabold fill-slate-700 dark:fill-slate-200">Flexion : 20°</text>
+            <text id="sagRotBadge" x="92" y="74" text-anchor="middle" class="text-[9.5px] font-semibold fill-slate-500 dark:fill-slate-400">Position neutre</text>
+
+            <!-- FÉMUR (fixe en haut) -->
+            <g filter="url(#shSag)">
+              <path d="M 204 22 L 274 22 L 278 96 C 304 108, 320 132, 312 166 C 304 194, 272 202, 238 200 C 202 198, 180 182, 186 152 C 190 132, 200 116, 204 96 Z"
+                fill="url(#boneSagGrad)" stroke="#475569" stroke-width="2.2" />
+              <path d="M 192 178 C 214 202, 282 204, 308 176" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" opacity="0.7" />
+              <text x="239" y="64" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- Main stabilisatrice sur la cuisse (Lachman) -->
+            <g id="handFemur" opacity="0.9">
+              <rect x="150" y="66" width="52" height="22" rx="10" fill="#0284c7" opacity="0.18" stroke="#0284c7" stroke-width="1.5" />
+              <text x="176" y="81" text-anchor="middle" class="text-[9px] font-bold fill-sky-700 dark:fill-sky-300">Main 1 (fixe)</text>
+            </g>
+
+            <!-- ROTULE -->
+            <path d="M 136 116 C 152 110, 162 130, 158 156 C 154 176, 140 184, 130 172 C 122 160, 122 126, 136 116 Z"
+              fill="url(#boneSagGrad)" stroke="#64748b" stroke-width="2" />
+
+            <!-- TIBIA (pivote autour de (240, 175) et translate en tiroir) -->
+            <g id="sagTibiaPivot" filter="url(#shSag)">
+              <g id="sagTibiaSlide">
+                <path d="M 186 212 C 212 206, 268 206, 296 216 C 300 232, 286 254, 278 276 L 276 364 L 210 364 L 208 278 C 194 264, 180 248, 180 230 C 180 220, 182 214, 186 212 Z"
+                  fill="url(#boneSagGrad)" stroke="#475569" stroke-width="2.2" />
+                <ellipse cx="190" cy="252" rx="6" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.4" />
+                <text x="243" y="328" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">TIBIA</text>
+
+                <!-- Flèche traction antérieure -->
+                <g id="sagArrowAnt" style="display: none;">
+                  <line x1="176" y1="256" x2="106" y2="256" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedSag)" />
+                  <text id="sagArrowAntLbl" x="138" y="241" text-anchor="middle" class="text-[10px] font-extrabold fill-red-600">Traction ant.</text>
+                </g>
+
+                <!-- Flèche poussée postérieure -->
+                <g id="sagArrowPost" style="display: none;">
+                  <line x1="106" y1="256" x2="176" y2="256" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedSag)" />
+                  <text x="138" y="241" text-anchor="middle" class="text-[10px] font-extrabold fill-red-600">Poussée post.</text>
+                </g>
+
+                <!-- Flèche hyperextension (Récurvatum) -->
+                <g id="sagArrowRec" style="display: none;">
+                  <line x1="210" y1="336" x2="136" y2="314" stroke="#d97706" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrAmberSag)" />
+                  <text x="148" y="346" text-anchor="middle" class="text-[10px] font-extrabold fill-amber-600">Soulèvement (Hyperext.)</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Ligaments dynamiques recalculés -->
+            <!-- PAPI / PAPE -->
+            <path id="sagPapLine" d="M 304 166 Q 318 192 292 222" fill="none" stroke="#10b981" stroke-width="8.5" stroke-linecap="round" opacity="0.55" />
+            <!-- LCP -->
+            <line id="sagLcpLine" x1="248" y1="160" x2="286" y2="216" stroke="#4f46e5" stroke-width="9.5" stroke-linecap="round" />
+            <!-- LCA -->
+            <line id="sagLcaLine" x1="278" y1="166" x2="212" y2="212" stroke="#0d9488" stroke-width="9" stroke-linecap="round" />
+
+            <!-- Effet visuel "CLAC / RESSAUT" à 30° pour Mac Intosh / Jerk test -->
+            <g id="snapEffectGroup" style="display: none;">
+              <circle cx="226" cy="204" r="22" fill="none" stroke="#e11d48" stroke-width="3.5" class="snap-ring" />
+              <rect x="330" y="96" width="174" height="44" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8" />
+              <text x="417" y="114" text-anchor="middle" class="text-[11px] font-extrabold fill-rose-700">💥 RESSAUT À ~30° !</text>
+              <text id="snapSubText" x="417" y="129" text-anchor="middle" class="text-[9.5px] font-semibold fill-rose-600">Réduction brutale condyle ext.</text>
+            </g>
+
+            <!-- Légende couleur compacte -->
+            <g class="pointer-events-none">
+              <rect x="378" y="40" width="128" height="48" rx="9" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.1" />
+              <circle cx="390" cy="53" r="3.8" fill="#0d9488" />
+              <text x="399" y="56" class="text-[9px] font-bold fill-slate-700 dark:fill-slate-200">LCA</text>
+              <circle cx="436" cy="53" r="3.8" fill="#4f46e5" />
+              <text x="445" y="56" class="text-[9px] font-bold fill-slate-700 dark:fill-slate-200">LCP</text>
+              <circle cx="390" cy="73" r="3.8" fill="#10b981" />
+              <text x="399" y="76" class="text-[9px] font-bold fill-slate-700 dark:fill-slate-200">Points d'angle (PAPI/E)</text>
+            </g>
+
+            <!-- Bandeau de résultat en bas du SVG -->
+            <rect x="16" y="368" width="488" height="32" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.3" />
+            <text id="sagBannerText" x="260" y="388" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-800 dark:fill-slate-100">
+              Lachman à 20° : Arrêt dur immédiat = LCA intact.
+            </text>
+          </svg>
+
+          <!-- ===============================================================
+               SVG B : VUE FRONTALE (Test 2 : Laxité frontale Varus / Valgus)
+               =============================================================== -->
+          <svg id="svgFrontal" viewBox="0 0 520 410" class="w-full max-w-[520px] h-auto select-none hidden" role="img" aria-label="Schéma frontal de la laxité en varus et valgus">
+            <defs>
+              <linearGradient id="boneFrontGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <marker id="arrRedFront" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+            </defs>
+
+            <!-- Orientation -->
+            <rect x="14" y="10" width="132" height="22" rx="7" class="fill-sky-100 dark:fill-sky-900/50" />
+            <text x="80" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-sky-800 dark:fill-sky-300">EXTERNE (Latéral)</text>
+            <rect x="374" y="10" width="132" height="22" rx="7" class="fill-indigo-100 dark:fill-indigo-900/50" />
+            <text x="440" y="25" text-anchor="middle" class="text-[10.5px] font-bold fill-indigo-800 dark:fill-indigo-300">INTERNE (Médial)</text>
+
+            <!-- Badge Position frontale -->
+            <rect x="172" y="10" width="176" height="22" rx="7" class="fill-amber-100 dark:fill-amber-900/50" />
+            <text id="frontAngleBadge" x="260" y="25" text-anchor="middle" class="text-[10.5px] font-extrabold fill-amber-900 dark:fill-amber-300">Extension complète (0°)</text>
+
+            <!-- Fibula -->
+            <path d="M 130 232 C 118 232, 114 246, 118 262 L 126 278 L 124 360 L 146 360 L 148 274 C 152 260, 152 240, 142 234 Z"
+              fill="url(#boneFrontGrad)" stroke="#64748b" stroke-width="2" />
+
+            <!-- Tibia -->
+            <path d="M 164 214 C 164 204, 190 202, 230 204 L 250 204 L 260 194 L 270 204 C 310 202, 356 204, 356 214 C 360 232, 344 256, 324 270 C 310 282, 304 298, 302 326 L 300 360 L 220 360 L 218 326 C 216 298, 210 282, 196 270 C 176 256, 160 232, 164 214 Z"
+              fill="url(#boneFrontGrad)" stroke="#475569" stroke-width="2.2" />
+
+            <!-- Croisés au centre -->
+            <path id="frontLca" d="M 240 176 L 268 202" stroke="#0d9488" stroke-width="5.5" stroke-linecap="round" />
+            <path id="frontLcp" d="M 280 176 L 252 202" stroke="#4f46e5" stroke-width="5.5" stroke-linecap="round" />
+
+            <!-- Fémur (bascule selon baillement articulaire) -->
+            <g id="frontFemurTilt">
+              <path d="M 216 44 L 304 44 L 306 104 C 310 126, 336 140, 342 164 C 348 186, 326 196, 300 195 C 282 194, 270 182, 260 182 C 250 182, 238 194, 220 195 C 194 196, 172 186, 178 164 C 184 140, 210 126, 214 104 Z"
+                fill="url(#boneFrontGrad)" stroke="#475569" stroke-width="2.2" />
+              <text x="260" y="78" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">FÉMUR</text>
+            </g>
+
+            <!-- LLE & LLI -->
+            <path id="frontLleLine" d="M 178 166 Q 152 200 136 238" fill="none" stroke="#0284c7" stroke-width="7.5" stroke-linecap="round" />
+            <path id="frontLliLine" d="M 342 166 Q 366 222 322 288" fill="none" stroke="#4f46e5" stroke-width="8.5" stroke-linecap="round" />
+
+            <!-- Zone de bâillement articulaire (mise en évidence rouge) -->
+            <path id="frontGapZone" d="M 280 195 L 350 185 L 350 206 L 280 204 Z" fill="#ef4444" opacity="0" />
+
+            <!-- Flèches de manœuvre Valgus / Varus -->
+            <g id="frontArrValgus" style="display: none;">
+              <line x1="28" y1="180" x2="122" y2="180" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedFront)" />
+              <text x="74" y="165" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VALGUS</text>
+            </g>
+            <g id="frontArrVarus" style="display: none;">
+              <line x1="492" y1="180" x2="398" y2="180" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrRedFront)" />
+              <text x="446" y="165" text-anchor="middle" class="text-[11px] font-extrabold fill-red-600">VARUS</text>
+            </g>
+
+            <!-- Étiquettes LLE / LLI -->
+            <text x="118" y="205" text-anchor="end" class="text-[11px] font-extrabold fill-sky-700 dark:fill-sky-400">LLE</text>
+            <text x="372" y="205" text-anchor="start" class="text-[11px] font-extrabold fill-indigo-700 dark:fill-indigo-400">LLI</text>
+
+            <!-- Bandeau résultat frontal -->
+            <rect x="16" y="368" width="488" height="32" rx="10" class="fill-white/95 dark:fill-slate-800/95 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.3" />
+            <text id="frontBannerText" x="260" y="388" text-anchor="middle" class="text-[11px] font-extrabold fill-slate-800 dark:fill-slate-100">
+              Bâillement en extension complète = Points d'angle ou Pivot central + Périphérie.
+            </text>
+          </svg>
+
+          <!-- ===============================================================
+               SVG C : ARTHROMÈTRE KT-1000 (Test 7 : Mesure instrumentale mm)
+               =============================================================== -->
+          <svg id="svgKt1000" viewBox="0 0 520 410" class="w-full max-w-[520px] h-auto select-none hidden" role="img" aria-label="Schéma de l'arthromètre KT-1000 mesurant la différentielle de Lachman en millimètres">
+            <!-- Support de cuisse (flexion 20°) -->
+            <path d="M 70 230 L 175 186 L 238 192 L 150 262 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
+            <text x="128" y="246" text-anchor="middle" class="text-[9.5px] font-bold fill-slate-600">Cale (Flexion 20°)</text>
+
+            <!-- Membre inférieur allongé en flexion 20° -->
+            <!-- Cuisse -->
+            <path d="M 30 202 L 195 162 C 218 158, 232 174, 224 196 L 70 238 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.2" />
+            <text x="118" y="198" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">CUISSE</text>
+
+            <!-- Jambe (bouge légèrement vers le haut lors de la traction antérieure KT-1000) -->
+            <g id="ktLegGroup">
+              <path d="M 218 164 L 462 214 L 456 258 L 210 206 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2.2" />
+              <text x="358" y="226" text-anchor="middle" class="text-[11px] font-bold fill-slate-600">JAMBE (TIBIA)</text>
+
+              <!-- Appareil KT-1000 sanglé sur la face antérieure de la jambe -->
+              <rect x="242" y="142" width="164" height="36" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2" transform="rotate(11 324 160)" />
+              <text x="326" y="164" text-anchor="middle" class="text-[10.5px] font-extrabold fill-sky-300" transform="rotate(11 324 160)">ARTHROMÈTRE KT-1000</text>
+              <!-- Sangles -->
+              <line x1="274" y1="170" x2="262" y2="218" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+              <line x1="382" y1="192" x2="372" y2="240" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+              <!-- Poignée de traction vers le haut (antérieur) -->
+              <path d="M 326 144 L 332 106 M 310 106 L 354 106" stroke="#ef4444" stroke-width="5" stroke-linecap="round" />
+              <text x="332" y="94" text-anchor="middle" class="text-[10px] font-extrabold fill-red-600">↑ Traction antérieure</text>
+            </g>
+
+            <!-- Capteur fixe sur la rotule -->
+            <rect x="194" y="136" width="28" height="18" rx="4" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5" />
+            <text x="208" y="128" text-anchor="middle" class="text-[9px] font-bold fill-sky-700 dark:fill-sky-400">Capteur rotule</text>
+
+            <!-- Cadran comparatif en millimètres (Genou sain vs Genou lésé) -->
+            <g>
+              <rect x="26" y="280" width="468" height="114" rx="14" class="fill-white dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" stroke-width="1.5" />
+              <text x="44" y="302" class="text-[11px] font-extrabold fill-slate-700 dark:fill-slate-200 uppercase">Comparaison bilatérale (mm)</text>
+
+              <!-- Barre Genou Sain -->
+              <text x="44" y="328" class="text-[11px] font-bold fill-emerald-700 dark:fill-emerald-400">Genou sain</text>
+              <rect x="140" y="316" width="210" height="16" rx="6" fill="#e2e8f0" />
+              <rect id="ktBarHealthy" x="140" y="316" width="42" height="16" rx="6" fill="#10b981" />
+              <text id="ktValHealthy" x="360" y="328" class="text-[11px] font-extrabold fill-emerald-700 dark:fill-emerald-400">3.0 mm</text>
+
+              <!-- Barre Genou Lésé -->
+              <text x="44" y="358" class="text-[11px] font-bold fill-rose-700 dark:fill-rose-400">Genou examiné</text>
+              <rect x="140" y="346" width="210" height="16" rx="6" fill="#e2e8f0" />
+              <rect id="ktBarInjured" x="140" y="346" width="140" height="16" rx="6" fill="#ef4444" />
+              <text id="ktValInjured" x="360" y="358" class="text-[11px] font-extrabold fill-rose-700 dark:fill-rose-400">10.0 mm</text>
+
+              <!-- Boîte Différentielle Δ -->
+              <rect id="ktDiffBox" x="414" y="302" width="68" height="74" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8" />
+              <text x="448" y="322" text-anchor="middle" class="text-[9.5px] font-bold fill-slate-500">Diff. (Δ)</text>
+              <text id="ktDiffVal" x="448" y="348" text-anchor="middle" class="text-[15px] font-extrabold fill-red-700">+7 mm</text>
+              <text id="ktDiffTag" x="448" y="366" text-anchor="middle" class="text-[9px] font-bold fill-red-600">LCA rompu</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Contrôles de manœuvre (Curseur + Animer / Réinitialiser) -->
+        <div class="p-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="playBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white shadow-md shadow-sky-600/20 transition-all">
+                <span>▶</span>
+                <span id="playBtnText">Exécuter le test</span>
+              </button>
+              <button id="resetBtn" type="button"
+                class="px-3.5 py-2.5 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Réinitialiser
+              </button>
+            </div>
+            <div class="text-right">
+              <span id="sliderUnitLabel" class="text-[11px] uppercase tracking-wider text-slate-400 font-bold block">Progression du test</span>
+              <span id="sliderValText" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">0 %</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <input id="mainSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="Curseur de progression du test clinique" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400">
+              <span id="sliderMinLbl">0 % — Repos</span>
+              <span id="sliderMidLbl">50 % — Mise en charge</span>
+              <span id="sliderMaxLbl">100 % — Manœuvre complète</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Fiche Technique, Interprétation & Conduite à tenir -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-4">
+          <div>
+            <span id="cardCategory" class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              Test 1 / 7 • Pivot central
+            </span>
+            <h2 id="cardTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+              Signe de Lachman
+            </h2>
+          </div>
+
+          <!-- Technique -->
+          <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-900/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400 mb-1">
+              Technique de réalisation
+            </div>
+            <p id="cardTechnique" class="text-sm text-sky-950 dark:text-sky-100 leading-relaxed"></p>
+          </div>
+
+          <!-- Interprétation de la variante active -->
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/60">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 mb-1">
+              Interprétation (variante sélectionnée)
+            </div>
+            <div id="cardVariantTitle" class="text-sm font-extrabold text-amber-950 dark:text-amber-100"></div>
+            <p id="cardVariantDesc" class="text-xs sm:text-sm text-amber-900/90 dark:text-amber-200/90 mt-1 leading-relaxed"></p>
+          </div>
+
+          <!-- Points complets d'interprétation du cours -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              Interprétation complète à retenir
+            </h3>
+            <ul id="cardBullets" class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <!-- Rempli dynamiquement -->
+            </ul>
+          </div>
+
+          <!-- Note de synthèse clinique du cours -->
+          <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong class="text-slate-900 dark:text-white">Conduite au terme de l'examen :</strong>
+            on doit pouvoir évaluer la gravité. Si le diagnostic reste incertain (épanchement, contracture) : <strong>examen sous anesthésie générale</strong> ou <strong>examens complémentaires</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau récapitulatif complet et cliquable -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          Tableau récapitulatif des tests de laxité du genou
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          Cliquez sur une ligne pour lancer directement le schéma interactif du test correspondant.
+        </p>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-3.5 px-5 font-bold">Test</th>
+              <th class="py-3.5 px-5 font-bold">Technique</th>
+              <th class="py-3.5 px-5 font-bold">Interprétation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            <tr data-test="lachman" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-teal-700 dark:text-teal-400 whitespace-nowrap">Lachman</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Tiroir antérieur à 20° de flexion ; test le plus fiable pour le LCA, réalisable en urgence</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300"><strong>Arrêt dur immédiat</strong> = LCA intact ; <strong>arrêt mou</strong> = rupture complète du LCA (pathognomonique) ; <strong>arrêt dur retardé</strong> = rupture partielle du LCA ou réduction d'un tiroir postérieur (rupture du LCP)</td>
+            </tr>
+            <tr data-test="frontal" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-sky-700 dark:text-sky-400 whitespace-nowrap">Laxité frontale<span class="block text-xs font-normal">(varus / valgus)</span></td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300"><strong>Extension complète</strong><br /><strong>10–20° de flexion</strong></td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300"><strong>Extension :</strong> lésion des points d'angle ou d'un élément du pivot central associé à des lésions périphériques.<br /><strong>10–20° :</strong> lésion du LLE ou du LLI. Une laxité importante ne se conçoit pas sans rupture associée d'un croisé</td>
+            </tr>
+            <tr data-test="tiroir_ant" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-indigo-700 dark:text-indigo-400 whitespace-nowrap">Tiroir antérieur</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">70–90° de flexion : sans rotation (TAD), en rotation interne (TARI), en rotation externe (TARE)</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Les rotations testent les formations périphériques, surtout les points d'angle. Une rupture isolée du LCA ne donne pas de TAD</td>
+            </tr>
+            <tr data-test="tiroir_post" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-violet-700 dark:text-violet-400 whitespace-nowrap">Tiroir postérieur</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">70–90° de flexion, position neutre, RE et RI</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Rupture du LCP, mais pas toujours présent</td>
+            </tr>
+            <tr data-test="recurvatum" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-amber-700 dark:text-amber-400 whitespace-nowrap">Récurvatum</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Hyperextension</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Rupture du LCP + lésions postérieures. <strong>Récurvatum-varus-hyperrotation externe (test de Hughston)</strong> = LCP + PAPE, très grave fonctionnellement</td>
+            </tr>
+            <tr data-test="ressaut" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-rose-700 dark:text-rose-400 whitespace-nowrap">Ressauts rotatoires<span class="block text-xs font-normal">(Mac Intosh &amp; jerk test)</span></td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Mac Intosh : décubitus dorsal, faible RI du pied + valgus forcé, flexion progressive (réduction brutale à ~30°). Jerk test : de la flexion vers l'extension</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300"><strong>Pathognomoniques d'une rupture du LCA</strong> (ressaut condylien externe caractéristique)</td>
+            </tr>
+            <tr data-test="kt1000" class="recap-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-3.5 px-5 font-bold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">Arthromètre KT-1000</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Mesure instrumentale comparative à 20° de flexion</td>
+              <td class="py-3.5 px-5 text-slate-600 dark:text-slate-300">Confirme le Lachman et en apprécie l'importance par la <strong>différentielle en mm</strong> entre les deux genoux</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Configuration complète des 7 tests cliniques & instrumentaux
+     */
+    const TESTS = {
+      lachman: {
+        view: 'sagittal',
+        dotClass: 'bg-teal-500',
+        category: 'Test 1 / 7 • Pivot central (Urgence)',
+        title: 'Signe de Lachman',
+        simTitle: 'Test de Lachman — Tiroir antérieur à 20° de flexion',
+        technique: 'Tiroir antérieur recherché à 20° de flexion du genou (une main fixe la cuisse, l’autre tire l’extrémité supérieure du tibia en avant). C’est le test le plus fiable pour le LCA et réalisable en urgence.',
+        bullets: [
+          '<strong>Arrêt dur immédiat :</strong> LCA intact.',
+          '<strong>Arrêt mou :</strong> rupture complète du LCA (signe pathognomonique).',
+          '<strong>Arrêt dur retardé :</strong> rupture partielle du LCA, OU réduction d’un tiroir postérieur (rupture du LCP).'
+        ],
+        sliderLabels: ['0 % — Repos', '50 % — Translation', '100 % — Fin de course'],
+        playLabel: 'Tirer le tibia en avant',
+        variants: [
+          {
+            id: 'dur',
+            label: 'Arrêt dur immédiat',
+            title: 'Arrêt dur immédiat = LCA intact',
+            desc: 'Le LCA intact bloque immédiatement la translation antérieure du tibia avec une sensation franche.',
+            badge: 'LCA intact',
+            badgeType: 'ok'
+          },
+          {
+            id: 'mou',
+            label: 'Arrêt mou (LCA rompu)',
+            title: 'Arrêt mou = Rupture complète du LCA',
+            desc: 'Translation antérieure franche sans butée nette : signe pathognomonique d’une rupture complète du LCA.',
+            badge: 'Pathognomonique LCA',
+            badgeType: 'danger'
+          },
+          {
+            id: 'retarde_lca',
+            label: 'Arrêt dur retardé (partiel)',
+            title: 'Arrêt dur retardé = Rupture partielle du LCA',
+            desc: 'Le tibia avance de quelques millimètres avant d’être finalement freiné par les fibres restantes du LCA.',
+            badge: 'Rupture partielle',
+            badgeType: 'warn'
+          },
+          {
+            id: 'retarde_lcp',
+            label: 'Arrêt dur retardé (LCP)',
+            title: 'Faux Lachman = Réduction d’un tiroir postérieur (LCP)',
+            desc: 'Le tibia part d’une position déjà subluxée en arrière (LCP rompu) et revient en avant jusqu’à l’arrêt dur du LCA intact.',
+            badge: 'Piège : LCP rompu !',
+            badgeType: 'warn'
+          }
+        ]
+      },
+
+      frontal: {
+        view: 'frontal',
+        dotClass: 'bg-sky-500',
+        category: 'Test 2 / 7 • Plan frontal',
+        title: 'Laxité frontale (Varus / Valgus)',
+        simTitle: 'Testing en Valgus / Varus — 0° vs 10–20° de flexion',
+        technique: 'Application d’une contrainte en valgus ou en varus successivement en extension complète (0°) puis en légère flexion (10–20°).',
+        bullets: [
+          '<strong>En extension complète (0°) :</strong> un bâillement signe une lésion des <strong>points d’angle</strong> ou d’un élément du <strong>pivot central</strong> associé à des lésions périphériques.',
+          '<strong>À 10–20° de flexion :</strong> met en évidence une lésion du <strong>LLI</strong> (valgus) ou du <strong>LLE</strong> (varus).',
+          'Une <strong>laxité importante</strong> ne se conçoit pas sans rupture associée d’un ligament croisé.'
+        ],
+        sliderLabels: ['0 % — Neutre', '50 % — Contrainte', '100 % — Bâillement maximal'],
+        playLabel: 'Appliquer la contrainte',
+        variants: [
+          {
+            id: 'ext_valgus',
+            label: '0° Extension (Valgus)',
+            title: 'Laxité en extension complète (Valgus)',
+            desc: 'Bâillement interne en extension complète = atteinte grave (points d’angle / PAPI ou pivot central + plan interne).',
+            badge: 'Grave : Pivot / PAPI',
+            badgeType: 'danger'
+          },
+          {
+            id: 'flex_valgus',
+            label: '10–20° Flexion (Valgus)',
+            title: 'Laxité à 10–20° en Valgus = Lésion du LLI',
+            desc: 'En légère flexion, les coques postérieures sont détendues : le bâillement interne isole une lésion du LLI.',
+            badge: 'Lésion LLI',
+            badgeType: 'warn'
+          },
+          {
+            id: 'ext_varus',
+            label: '0° Extension (Varus)',
+            title: 'Laxité en extension complète (Varus)',
+            desc: 'Bâillement externe en extension complète = lésion du PAPE ou d’un ligament croisé associée au plan externe.',
+            badge: 'Grave : Pivot / PAPE',
+            badgeType: 'danger'
+          },
+          {
+            id: 'flex_varus',
+            label: '10–20° Flexion (Varus)',
+            title: 'Laxité à 10–20° en Varus = Lésion du LLE',
+            desc: 'En légère flexion, le bâillement externe teste le LLE (et la capsule externe). Si majeur : croisé rompu associé.',
+            badge: 'Lésion LLE',
+            badgeType: 'warn'
+          }
+        ]
+      },
+
+      tiroir_ant: {
+        view: 'sagittal',
+        dotClass: 'bg-indigo-500',
+        category: 'Test 3 / 7 • Flexion 70–90°',
+        title: 'Tiroir antérieur (70–90°)',
+        simTitle: 'Tiroir antérieur à 70–90° (TAD, TARI, TARE)',
+        technique: 'Genou fléchi à 70–90°, pied calé sur la table : traction antérieure réalisée sans rotation (TAD), en rotation interne (TARI) et en rotation externe (TARE).',
+        bullets: [
+          '<strong>Rupture isolée du LCA :</strong> ne donne <strong>pas de TAD</strong> (les points d’angle PAPI et PAPE verrouillent le tibia en flexion).',
+          '<strong>TARI (rotation interne) / TARE (rotation externe) :</strong> les rotations testent les <strong>formations périphériques</strong>, surtout les points d’angle (PAPE / PAPI).'
+        ],
+        sliderLabels: ['0 % — Repos', '50 % — Traction', '100 % — Traction maximale'],
+        playLabel: 'Tirer en avant (80°)',
+        variants: [
+          {
+            id: 'tad_isole',
+            label: 'TAD (LCA isolé)',
+            title: 'TAD négatif dans une rupture isolée du LCA',
+            desc: 'Même avec le LCA rompu, les points d’angle (PAPI et PAPE) intacts empêchent le tiroir antérieur direct à 70–90°.',
+            badge: 'TAD négatif (PAPI/E intacts)',
+            badgeType: 'ok'
+          },
+          {
+            id: 'tare_papi',
+            label: 'TARE (LCA + PAPI)',
+            title: 'TARE positif = Atteinte du PAPI associée',
+            desc: 'En rotation externe, l’avancée du plateau tibial interne traduit une lésion du point d’angle postéro-interne (triade antéro-interne).',
+            badge: 'TARE + (PAPI lésé)',
+            badgeType: 'danger'
+          },
+          {
+            id: 'tari_pape',
+            label: 'TARI (LCA + PAPE)',
+            title: 'TARI positif = Atteinte du PAPE associée',
+            desc: 'En rotation interne, le tiroir antérieur externe révèle une atteinte des formations périphériques externes (PAPE).',
+            badge: 'TARI + (PAPE lésé)',
+            badgeType: 'danger'
+          }
+        ]
+      },
+
+      tiroir_post: {
+        view: 'sagittal',
+        dotClass: 'bg-violet-500',
+        category: 'Test 4 / 7 • Flexion 70–90°',
+        title: 'Tiroir postérieur (70–90°)',
+        simTitle: 'Tiroir postérieur à 70–90° (Neutre, RE, RI)',
+        technique: 'Recherché genou fléchi à 70–90° par une poussée vers l’arrière sur l’extrémité supérieure du tibia, en position neutre, en rotation externe (RE) et en rotation interne (RI).',
+        bullets: [
+          'Traduit une <strong>rupture du LCP</strong>.',
+          '<strong>Attention :</strong> il n’est pas toujours présent (peut être masqué ou difficile à percevoir en phase aiguë).',
+          'Toujours comparer l’alignement de la TTA avec le côté sain (effacement spontané de la TTA).'
+        ],
+        sliderLabels: ['0 % — Repos', '50 % — Poussée', '100 % — Recul tibial maximal'],
+        playLabel: 'Pousser en arrière (80°)',
+        variants: [
+          {
+            id: 'lcp_sain',
+            label: 'LCP intact (Neutre)',
+            title: 'Tiroir postérieur négatif = LCP intact',
+            desc: 'À 90° de flexion, le très puissant LCP s’oppose seul au recul postérieur du tibia.',
+            badge: 'LCP intact',
+            badgeType: 'ok'
+          },
+          {
+            id: 'lcp_rompu',
+            label: 'LCP rompu (Neutre/RE/RI)',
+            title: 'Tiroir postérieur positif = Rupture du LCP',
+            desc: 'Le tibia recule nettement sous le fémur lors de la poussée postérieure (effacement de la TTA).',
+            badge: 'Rupture LCP',
+            badgeType: 'danger'
+          }
+        ]
+      },
+
+      recurvatum: {
+        view: 'sagittal',
+        dotClass: 'bg-amber-500',
+        category: 'Test 5 / 7 • Hyperextension',
+        title: 'Récurvatum & Test de Hughston',
+        simTitle: 'Test en hyperextension — Récurvatum & Hughston',
+        technique: 'Soulèvement du membre inférieur par le gros orteil ou le talon en extension pour rechercher une hyperextension anormale (récurvatum) comparée au côté sain.',
+        bullets: [
+          '<strong>Récurvatum simple :</strong> traduit une <strong>rupture du LCP + lésions postérieures</strong> (coques condyliennes).',
+          '<strong>Récurvatum-varus-hyperrotation externe (test de Hughston) :</strong> traduit l’association lésionnelle <strong>LCP + PAPE</strong>, très grave fonctionnellement.'
+        ],
+        sliderLabels: ['0 % — Extension 0°', '50 % — Soulèvement', '100 % — Hyperextension'],
+        playLabel: 'Tester le récurvatum',
+        variants: [
+          {
+            id: 'rec_simple',
+            label: 'Récurvatum (LCP + post.)',
+            title: 'Récurvatum = Rupture du LCP + lésions postérieures',
+            desc: 'Le genou bascule anormalement en hyperextension par faillite du LCP et des coques postérieures.',
+            badge: 'LCP + Postérieur',
+            badgeType: 'warn'
+          },
+          {
+            id: 'hughston',
+            label: 'Test de Hughston (LCP + PAPE)',
+            title: 'Récurvatum-varus-hyperrotation externe (Hughston)',
+            desc: 'Le genou part en hyperextension + varus + rotation externe du tibia : association LCP + PAPE, très grave fonctionnellement.',
+            badge: 'LCP + PAPE (Très grave)',
+            badgeType: 'danger'
+          }
+        ]
+      },
+
+      ressaut: {
+        view: 'sagittal',
+        dotClass: 'bg-rose-500',
+        category: 'Test 6 / 7 • Pathognomoniques LCA',
+        title: 'Ressauts rotatoires (Mac Intosh & Jerk test)',
+        simTitle: 'Ressaut rotatoire — Subluxation & réduction brutale à ~30°',
+        technique: '<strong>Mac Intosh :</strong> patient en décubitus dorsal, examinateur du côté examiné. Une main saisit le pied avec une très faible rotation interne ; l’autre applique un valgus forcé sur la face externe de l’extrémité supérieure de la jambe. On fléchit progressivement : le plateau tibial externe est subluxé en avant puis se réduit brutalement vers 30° de flexion.<br /><strong class="block mt-1.5">Jerk test :</strong> même principe en allant de la flexion vers l’extension.',
+        bullets: [
+          'Les ressauts rotatoires sont <strong>pathognomoniques d’une rupture du LCA</strong>.',
+          '<strong>Mac Intosh (Extension → Flexion) :</strong> subluxation antérieure du plateau externe dans les premiers degrés → <strong>réduction brutale à ~30°</strong> (ressaut condylien externe).',
+          '<strong>Jerk test (Flexion → Extension) :</strong> le plateau tibial externe se subluxe brutalement vers ~30° en revenant vers l’extension.'
+        ],
+        sliderLabels: ['0° — Extension', '30° — 💥 Ressaut !', '60° — Flexion'],
+        playLabel: 'Animer le ressaut (0° ↔ 60°)',
+        variants: [
+          {
+            id: 'macintosh',
+            label: 'Mac Intosh (Ext → Flex)',
+            title: 'Test de Mac Intosh : Extension → Flexion',
+            desc: 'Subluxation antérieure du plateau externe dans les premiers degrés, suivie d’une réduction brutale avec ressaut vers 30° de flexion.',
+            badge: 'Pathognomonique LCA',
+            badgeType: 'danger'
+          },
+          {
+            id: 'jerk',
+            label: 'Jerk test (Flex → Ext)',
+            title: 'Jerk test : Flexion → Extension',
+            desc: 'Mouvement inverse du Mac Intosh : en passant de la flexion vers l’extension, le plateau externe se subluxe brutalement vers 30°.',
+            badge: 'Pathognomonique LCA',
+            badgeType: 'danger'
+          }
+        ]
+      },
+
+      kt1000: {
+        view: 'kt1000',
+        dotClass: 'bg-emerald-500',
+        category: 'Test 7 / 7 • Mesure instrumentale',
+        title: 'Arthromètre KT-1000',
+        simTitle: 'Arthromètre KT-1000 — Mesure différentielle du Lachman (mm)',
+        technique: 'Appareil sanglé sur la face antérieure de la jambe, genou fléchi à 20°, mesurant précisément la translation antérieure du tibia par rapport à la rotule lors d’une traction calibrée.',
+        bullets: [
+          '<strong>Confirme objectivement</strong> l’existence du signe de Lachman.',
+          'En apprécie l’importance grâce à la <strong>différentielle en millimètres (Δ)</strong> entre le genou traumatisé et le genou sain controlatéral.'
+        ],
+        sliderLabels: ['0 N — Repos', 'Traction modérée', 'Traction maximale calibrée'],
+        playLabel: 'Effectuer la mesure KT-1000',
+        variants: [
+          {
+            id: 'kt_normal',
+            label: 'Genou sain (Δ < 2 mm)',
+            title: 'Différentielle normale (Δ = +0.5 mm)',
+            desc: 'Translation antérieure symétrique entre les deux genoux : confirme l’intégrité du LCA.',
+            badge: 'Symétrique (Normal)',
+            badgeType: 'ok'
+          },
+          {
+            id: 'kt_rupture',
+            label: 'Rupture LCA (Δ = +7 mm)',
+            title: 'Différentielle pathologique (Δ = +7.0 mm)',
+            desc: 'Translation antérieure nettement augmentée par rapport au côté sain : confirme objectivement la rupture du LCA et quantifie la laxité.',
+            badge: 'Lachman confirmé (+7 mm)',
+            badgeType: 'danger'
+          }
+        ]
+      }
+    };
+
+    // État global
+    let currentTest = 'lachman';
+    let currentVariant = 'dur';
+    let currentVal = 0; // 0..100
+    let animId = null;
+
+    // Références DOM
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const testTabs = document.querySelectorAll('.test-tab');
+    const recapRows = document.querySelectorAll('.recap-row');
+    const variantBar = document.getElementById('variantBar');
+    const simDot = document.getElementById('simDot');
+    const simTitle = document.getElementById('simTitle');
+    const simStatusBadge = document.getElementById('simStatusBadge');
+
+    const svgSagittal = document.getElementById('svgSagittal');
+    const svgFrontal = document.getElementById('svgFrontal');
+    const svgKt1000 = document.getElementById('svgKt1000');
+
+    const mainSlider = document.getElementById('mainSlider');
+    const sliderValText = document.getElementById('sliderValText');
+    const sliderMinLbl = document.getElementById('sliderMinLbl');
+    const sliderMidLbl = document.getElementById('sliderMidLbl');
+    const sliderMaxLbl = document.getElementById('sliderMaxLbl');
+    const playBtn = document.getElementById('playBtn');
+    const playBtnText = document.getElementById('playBtnText');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Fiche droite
+    const cardCategory = document.getElementById('cardCategory');
+    const cardTitle = document.getElementById('cardTitle');
+    const cardTechnique = document.getElementById('cardTechnique');
+    const cardVariantTitle = document.getElementById('cardVariantTitle');
+    const cardVariantDesc = document.getElementById('cardVariantDesc');
+    const cardBullets = document.getElementById('cardBullets');
+
+    // Éléments SVG Sagittal
+    const sagTibiaPivot = document.getElementById('sagTibiaPivot');
+    const sagTibiaSlide = document.getElementById('sagTibiaSlide');
+    const sagAngleBadge = document.getElementById('sagAngleBadge');
+    const sagRotBadge = document.getElementById('sagRotBadge');
+    const handFemur = document.getElementById('handFemur');
+    const sagArrowAnt = document.getElementById('sagArrowAnt');
+    const sagArrowAntLbl = document.getElementById('sagArrowAntLbl');
+    const sagArrowPost = document.getElementById('sagArrowPost');
+    const sagArrowRec = document.getElementById('sagArrowRec');
+    const sagLcaLine = document.getElementById('sagLcaLine');
+    const sagLcpLine = document.getElementById('sagLcpLine');
+    const sagPapLine = document.getElementById('sagPapLine');
+    const snapEffectGroup = document.getElementById('snapEffectGroup');
+    const snapSubText = document.getElementById('snapSubText');
+    const sagBannerText = document.getElementById('sagBannerText');
+
+    // Éléments SVG Frontal
+    const frontAngleBadge = document.getElementById('frontAngleBadge');
+    const frontFemurTilt = document.getElementById('frontFemurTilt');
+    const frontLleLine = document.getElementById('frontLleLine');
+    const frontLliLine = document.getElementById('frontLliLine');
+    const frontLca = document.getElementById('frontLca');
+    const frontLcp = document.getElementById('frontLcp');
+    const frontGapZone = document.getElementById('frontGapZone');
+    const frontArrValgus = document.getElementById('frontArrValgus');
+    const frontArrVarus = document.getElementById('frontArrVarus');
+    const frontBannerText = document.getElementById('frontBannerText');
+
+    // Éléments SVG KT-1000
+    const ktLegGroup = document.getElementById('ktLegGroup');
+    const ktBarHealthy = document.getElementById('ktBarHealthy');
+    const ktValHealthy = document.getElementById('ktValHealthy');
+    const ktBarInjured = document.getElementById('ktBarInjured');
+    const ktValInjured = document.getElementById('ktValInjured');
+    const ktDiffBox = document.getElementById('ktDiffBox');
+    const ktDiffVal = document.getElementById('ktDiffVal');
+    const ktDiffTag = document.getElementById('ktDiffTag');
+
+    // Coordonnées pivot sagittal
+    const PX = 240;
+    const PY = 175;
+    function rotTib(pt, dx, angleDeg) {
+      const sx = pt.x + dx;
+      const sy = pt.y;
+      const rad = (angleDeg * Math.PI) / 180;
+      const rx = sx - PX;
+      const ry = sy - PY;
+      return {
+        x: PX + rx * Math.cos(rad) - ry * Math.sin(rad),
+        y: PY + rx * Math.sin(rad) + ry * Math.cos(rad)
+      };
+    }
+
+    function stopAnim() {
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    }
+
+    /**
+     * Met à jour le rendu SVG actif selon le test, la variante et la progression (0..100)
+     */
+    function renderCurrentTest(val) {
+      currentVal = Math.max(0, Math.min(100, Number(val) || 0));
+      const t = currentVal / 100;
+      mainSlider.value = Math.round(currentVal);
+
+      const testObj = TESTS[currentTest];
+
+      // =====================================================================
+      // 1. VUE SAGITTALE (Lachman, Tiroirs, Récurvatum, Ressauts)
+      // =====================================================================
+      if (testObj.view === 'sagittal') {
+        let angleDeg = -20; // Négatif = flexion en SVG
+        let dx = 0; // Négatif = antérieur, Positif = postérieur
+        let lcaBroken = false;
+        let lcpBroken = false;
+        let papBroken = false;
+
+        handFemur.style.display = currentTest === 'lachman' ? 'block' : 'none';
+        sagArrowAnt.style.display = 'none';
+        sagArrowPost.style.display = 'none';
+        sagArrowRec.style.display = 'none';
+        snapEffectGroup.style.display = 'none';
+        sagArrowAntLbl.textContent = 'Traction ant.';
+
+        if (currentTest === 'lachman') {
+          sliderValText.textContent = `${Math.round(currentVal)} %`;
+          angleDeg = -20;
+          sagAngleBadge.textContent = 'Flexion : 20° (Lachman)';
+          sagRotBadge.textContent = 'Urgence • Test le plus fiable';
+          sagArrowAnt.style.display = currentVal > 5 ? 'block' : 'none';
+
+          if (currentVariant === 'dur') {
+            dx = -3 * t;
+            sagBannerText.textContent = 'ARRÊT DUR IMMÉDIAT : le LCA intact bloque instantanément la translation.';
+          } else if (currentVariant === 'mou') {
+            lcaBroken = true;
+            dx = -28 * t;
+            sagBannerText.textContent = 'ARRÊT MOU : translation antérieure franche → Rupture complète du LCA !';
+          } else if (currentVariant === 'retarde_lca') {
+            dx = -13 * t;
+            sagBannerText.textContent = 'ARRÊT DUR RETARDÉ : quelques mm de jeu avant butée → Rupture partielle du LCA.';
+          } else if (currentVariant === 'retarde_lcp') {
+            lcpBroken = true;
+            // Part d'une subluxation postérieure (+20) et revient à 0
+            dx = 20 * (1 - t) - 2 * t;
+            sagBannerText.textContent = 'PIÈGE (Arrêt dur retardé) : réduction d’un tiroir postérieur (LCP rompu) !';
+          }
+        } else if (currentTest === 'tiroir_ant') {
+          sliderValText.textContent = `${Math.round(currentVal)} %`;
+          angleDeg = -80;
+          sagAngleBadge.textContent = 'Flexion : 70–90°';
+          sagArrowAnt.style.display = currentVal > 5 ? 'block' : 'none';
+          lcaBroken = true;
+
+          if (currentVariant === 'tad_isole') {
+            sagRotBadge.textContent = 'Sans rotation (TAD)';
+            dx = -3 * t;
+            sagBannerText.textContent = 'TAD NÉGATIF : PAPI & PAPE intacts bloquent le tiroir malgré la rupture isolée du LCA.';
+          } else if (currentVariant === 'tare_papi') {
+            sagRotBadge.textContent = 'Rotation Externe (TARE)';
+            papBroken = true;
+            dx = -26 * t;
+            sagBannerText.textContent = 'TARE POSITIF : avancée interne → Atteinte du PAPI associée au LCA.';
+          } else {
+            sagRotBadge.textContent = 'Rotation Interne (TARI)';
+            papBroken = true;
+            dx = -26 * t;
+            sagBannerText.textContent = 'TARI POSITIF : avancée externe → Atteinte du PAPE associée au LCA.';
+          }
+        } else if (currentTest === 'tiroir_post') {
+          sliderValText.textContent = `${Math.round(currentVal)} %`;
+          angleDeg = -80;
+          sagAngleBadge.textContent = 'Flexion : 70–90°';
+          sagRotBadge.textContent = 'Neutre / RE / RI';
+          sagArrowPost.style.display = currentVal > 5 ? 'block' : 'none';
+
+          if (currentVariant === 'lcp_sain') {
+            dx = 3 * t;
+            sagBannerText.textContent = 'TIROIR POSTÉRIEUR NÉGATIF : le LCP intact retient fermement le tibia.';
+          } else {
+            lcpBroken = true;
+            dx = 28 * t;
+            sagBannerText.textContent = 'TIROIR POSTÉRIEUR POSITIF : recul tibial → Rupture du LCP (inconstant).';
+          }
+        } else if (currentTest === 'recurvatum') {
+          sliderValText.textContent = `${Math.round(currentVal)} %`;
+          lcpBroken = true;
+          papBroken = true;
+          // Hyperextension = angle positif en SVG (+18° max)
+          const maxHyper = currentVariant === 'hughston' ? 22 : 16;
+          angleDeg = maxHyper * t;
+          sagAngleBadge.textContent = `Hyperextension : +${Math.round(angleDeg)}°`;
+          sagRotBadge.textContent = currentVariant === 'hughston' ? 'Varus + Hyper-RE (Hughston)' : 'LCP + Lésions postérieures';
+          sagArrowRec.style.display = currentVal > 5 ? 'block' : 'none';
+
+          if (currentVariant === 'hughston') {
+            sagBannerText.textContent = 'TEST DE HUGHSTON + : Récurvatum-varus-hyperRE = LCP + PAPE (très grave) !';
+          } else {
+            sagBannerText.textContent = 'RÉCURVATUM : hyperextension anormale = Rupture du LCP + lésions postérieures.';
+          }
+        } else if (currentTest === 'ressaut') {
+          lcaBroken = true;
+          // Mac Intosh : 0° -> 60° ; Jerk test : 60° -> 0°
+          const flexDeg = currentVariant === 'macintosh' ? 60 * t : 60 * (1 - t);
+          angleDeg = -flexDeg;
+          sliderValText.textContent = `${Math.round(flexDeg)}°`;
+          sagAngleBadge.textContent = `Flexion : ${Math.round(flexDeg)}°`;
+          sagRotBadge.textContent = currentVariant === 'macintosh' ? 'Faible RI + Valgus forcé' : 'Jerk : Flexion → Extension';
+
+          // Subluxation antérieure dans les premiers degrés (< 30°), réduction brutale à ~30° !
+          if (flexDeg < 28) {
+            dx = -24;
+            sagBannerText.textContent = '0°–28° : Plateau tibial externe SUBLUXÉ en avant (LCA rompu).';
+          } else if (flexDeg >= 28 && flexDeg <= 36) {
+            dx = -4;
+            snapEffectGroup.style.display = 'block';
+            snapSubText.textContent = currentVariant === 'macintosh'
+              ? 'Réduction brutale à ~30° (Mac Intosh)'
+              : 'Subluxation brutale à ~30° (Jerk test)';
+            sagBannerText.textContent = '💥 RESSAUT CONDYLIEN EXTERNE À ~30° : pathognomonique d’une rupture du LCA !';
+          } else {
+            dx = 0;
+            sagBannerText.textContent = '> 35° : Plateau tibial externe RÉDUIT sous le condyle fémoral.';
+          }
+        }
+
+        // Appliquer les transformations du tibia
+        sagTibiaPivot.setAttribute('transform', `rotate(${angleDeg.toFixed(1)} ${PX} ${PY})`);
+        sagTibiaSlide.setAttribute('transform', `translate(${dx.toFixed(1)}, 0)`);
+
+        // Recalculer les attaches ligamentaires
+        const lcaTib = rotTib({ x: 212, y: 212 }, dx, angleDeg);
+        const lcpTib = rotTib({ x: 286, y: 216 }, dx, angleDeg);
+        const papTib = rotTib({ x: 292, y: 222 }, dx, angleDeg);
+
+        sagLcaLine.setAttribute('x2', lcaTib.x.toFixed(1));
+        sagLcaLine.setAttribute('y2', lcaTib.y.toFixed(1));
+        sagLcaLine.setAttribute('stroke-dasharray', lcaBroken ? '5 7' : '');
+        sagLcaLine.setAttribute('stroke', lcaBroken ? '#ef4444' : '#0d9488');
+        sagLcaLine.setAttribute('opacity', lcaBroken ? '0.45' : '0.95');
+
+        sagLcpLine.setAttribute('x2', lcpTib.x.toFixed(1));
+        sagLcpLine.setAttribute('y2', lcpTib.y.toFixed(1));
+        sagLcpLine.setAttribute('stroke-dasharray', lcpBroken ? '5 7' : '');
+        sagLcpLine.setAttribute('stroke', lcpBroken ? '#ef4444' : '#4f46e5');
+        sagLcpLine.setAttribute('opacity', lcpBroken ? '0.45' : '0.95');
+
+        const cx = (304 + papTib.x) / 2 + 14;
+        const cy = (166 + papTib.y) / 2 + 4;
+        sagPapLine.setAttribute('d', `M 304 166 Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${papTib.x.toFixed(1)} ${papTib.y.toFixed(1)}`);
+        sagPapLine.setAttribute('stroke-dasharray', papBroken ? '5 7' : '');
+        sagPapLine.setAttribute('stroke', papBroken ? '#ef4444' : '#10b981');
+        sagPapLine.setAttribute('opacity', papBroken ? '0.45' : '0.8');
+
+        return;
+      }
+
+      // =====================================================================
+      // 2. VUE FRONTALE (Laxité frontale Varus / Valgus)
+      // =====================================================================
+      if (testObj.view === 'frontal') {
+        sliderValText.textContent = `${Math.round(currentVal)} %`;
+        const isValgus = currentVariant.includes('valgus');
+        const isExt = currentVariant.includes('ext');
+
+        frontAngleBadge.textContent = isExt ? 'Extension complète (0°)' : 'Légère flexion (10–20°)';
+        frontArrValgus.style.display = isValgus && currentVal > 5 ? 'block' : 'none';
+        frontArrVarus.style.display = !isValgus && currentVal > 5 ? 'block' : 'none';
+
+        const tiltAngle = (isValgus ? -11 : 11) * t;
+        const pivotX = isValgus ? 196 : 324;
+        frontFemurTilt.setAttribute('transform', `rotate(${tiltAngle.toFixed(1)} ${pivotX} 195)`);
+
+        // Bâillement articulaire rouge
+        frontGapZone.setAttribute('opacity', (0.45 * t).toFixed(2));
+        frontGapZone.setAttribute(
+          'd',
+          isValgus
+            ? 'M 275 196 L 348 178 L 348 206 L 275 204 Z'
+            : 'M 245 196 L 172 178 L 172 206 L 245 204 Z'
+        );
+
+        // Ligaments rompus / étirés
+        frontLliLine.setAttribute('stroke', isValgus && t > 0.25 ? '#ef4444' : '#4f46e5');
+        frontLliLine.setAttribute('stroke-dasharray', isValgus && t > 0.35 ? '6 5' : '');
+        frontLleLine.setAttribute('stroke', !isValgus && t > 0.25 ? '#ef4444' : '#0284c7');
+        frontLleLine.setAttribute('stroke-dasharray', !isValgus && t > 0.35 ? '6 5' : '');
+
+        // En extension complète : atteinte associée du pivot central / points d'angle
+        frontLca.setAttribute('stroke-dasharray', isExt && t > 0.35 ? '4 5' : '');
+        frontLca.setAttribute('stroke', isExt && t > 0.35 ? '#ef4444' : '#0d9488');
+        frontLcp.setAttribute('stroke-dasharray', isExt && t > 0.35 ? '4 5' : '');
+        frontLcp.setAttribute('stroke', isExt && t > 0.35 ? '#ef4444' : '#4f46e5');
+
+        if (isExt) {
+          frontBannerText.textContent = isValgus
+            ? 'VALGUS À 0° : Bâillement interne = Points d’angle / Pivot central + LLI.'
+            : 'VARUS À 0° : Bâillement externe = Points d’angle / Pivot central + LLE.';
+        } else {
+          frontBannerText.textContent = isValgus
+            ? 'VALGUS À 10–20° : Lésion du LLI (si laxité importante : croisé rompu associé).'
+            : 'VARUS À 10–20° : Lésion du LLE (si laxité importante : croisé rompu associé).';
+        }
+        return;
+      }
+
+      // =====================================================================
+      // 3. VUE KT-1000 (Mesure instrumentale en millimètres)
+      // =====================================================================
+      if (testObj.view === 'kt1000') {
+        sliderValText.textContent = `${Math.round(currentVal)} %`;
+        const healthyMm = 3.0 * t;
+        const injuredMm = (currentVariant === 'kt_rupture' ? 10.0 : 3.5) * t;
+        const diffMm = Math.max(0, injuredMm - healthyMm);
+
+        // Translation visuelle de la jambe sous traction
+        const dy = -(currentVariant === 'kt_rupture' ? 12 : 3) * t;
+        ktLegGroup.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
+
+        // Barres proportionnelles (15 mm max = 210 px)
+        const pxPerMm = 210 / 15;
+        ktBarHealthy.setAttribute('width', Math.max(4, healthyMm * pxPerMm).toFixed(1));
+        ktValHealthy.textContent = `${healthyMm.toFixed(1)} mm`;
+
+        ktBarInjured.setAttribute('width', Math.max(4, injuredMm * pxPerMm).toFixed(1));
+        ktBarInjured.setAttribute('fill', currentVariant === 'kt_rupture' ? '#ef4444' : '#10b981');
+        ktValInjured.textContent = `${injuredMm.toFixed(1)} mm`;
+
+        ktDiffVal.textContent = `+${diffMm.toFixed(1)} mm`;
+        const isPatho = currentVariant === 'kt_rupture' && t > 0.35;
+        ktDiffBox.setAttribute('fill', isPatho ? '#fef2f2' : '#ecfdf5');
+        ktDiffBox.setAttribute('stroke', isPatho ? '#ef4444' : '#10b981');
+        ktDiffVal.setAttribute('fill', isPatho ? '#b91c1c' : '#047857');
+        ktDiffTag.setAttribute('fill', isPatho ? '#dc2626' : '#059669');
+        ktDiffTag.textContent = isPatho ? 'LCA rompu' : 'Normal';
+      }
+    }
+
+    /**
+     * Met à jour la barre des variantes cliniques et la carte d'interprétation
+     */
+    function renderVariantControls(testObj) {
+      variantBar.innerHTML = '';
+      const prefix = document.createElement('span');
+      prefix.className = 'text-xs font-bold uppercase tracking-wider text-slate-400 mr-1';
+      prefix.textContent = 'Scénario :';
+      variantBar.appendChild(prefix);
+
+      testObj.variants.forEach((v) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const active = v.id === currentVariant;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white shadow-sm transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-sky-400 transition';
+        btn.textContent = v.label;
+        btn.addEventListener('click', () => {
+          stopAnim();
+          currentVariant = v.id;
+          renderVariantControls(testObj);
+          updateVariantInfo(testObj);
+          runAnimation();
+        });
+        variantBar.appendChild(btn);
+      });
+    }
+
+    function updateVariantInfo(testObj) {
+      const v = testObj.variants.find((item) => item.id === currentVariant) || testObj.variants[0];
+      cardVariantTitle.textContent = v.title;
+      cardVariantDesc.textContent = v.desc;
+      simStatusBadge.textContent = v.badge;
+
+      if (v.badgeType === 'ok') {
+        simStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300';
+      } else if (v.badgeType === 'warn') {
+        simStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300';
+      } else {
+        simStatusBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-red-100 text-red-800 dark:bg-red-900/60 dark:text-red-300';
+      }
+    }
+
+    /**
+     * Sélectionne l'un des 7 tests cliniques
+     */
+    function selectTest(testKey, autoPlay = false) {
+      const testObj = TESTS[testKey];
+      if (!testObj) return;
+      stopAnim();
+      currentTest = testKey;
+      currentVariant = testObj.variants[0].id;
+
+      // Onglets supérieurs
+      testTabs.forEach((tab) => {
+        const active = tab.dataset.test === testKey;
+        tab.classList.toggle('border-sky-600', active);
+        tab.classList.toggle('dark:border-sky-400', active);
+        tab.classList.toggle('bg-sky-50', active);
+        tab.classList.toggle('dark:bg-sky-950/50', active);
+        tab.classList.toggle('ring-2', active);
+        tab.classList.toggle('ring-sky-500/20', active);
+
+        tab.classList.toggle('border-slate-200', !active);
+        tab.classList.toggle('dark:border-slate-800', !active);
+        tab.classList.toggle('bg-white', !active);
+        tab.classList.toggle('dark:bg-slate-900', !active);
+      });
+
+      // Lignes du tableau
+      recapRows.forEach((row) => {
+        const active = row.dataset.test === testKey;
+        row.classList.toggle('bg-sky-50/90', active);
+        row.classList.toggle('dark:bg-sky-950/50', active);
+      });
+
+      // Basculer le bon SVG
+      svgSagittal.classList.toggle('hidden', testObj.view !== 'sagittal');
+      svgFrontal.classList.toggle('hidden', testObj.view !== 'frontal');
+      svgKt1000.classList.toggle('hidden', testObj.view !== 'kt1000');
+
+      // En-tête et libellés du simulateur
+      simDot.className = `w-2.5 h-2.5 rounded-full ${testObj.dotClass}`;
+      simTitle.textContent = testObj.simTitle;
+      playBtnText.textContent = testObj.playLabel;
+      sliderMinLbl.textContent = testObj.sliderLabels[0];
+      sliderMidLbl.textContent = testObj.sliderLabels[1];
+      sliderMaxLbl.textContent = testObj.sliderLabels[2];
+
+      // Fiche droite
+      cardCategory.textContent = testObj.category;
+      cardTitle.textContent = testObj.title;
+      cardTechnique.innerHTML = testObj.technique;
+      cardBullets.innerHTML = testObj.bullets
+        .map(
+          (b) => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
+            <span>${b}</span>
+          </li>`
+        )
+        .join('');
+
+      renderVariantControls(testObj);
+      updateVariantInfo(testObj);
+
+      if (autoPlay) {
+        currentVal = 0;
+        runAnimation();
+      } else {
+        renderCurrentTest(testKey === 'ressaut' ? 52 : 80);
+      }
+    }
+
+    /**
+     * Anime progressivement la manœuvre de 0 à 100 %
+     */
+    function runAnimation() {
+      stopAnim();
+      const startVal = currentVal >= 95 ? 0 : 0;
+      const duration = currentTest === 'ressaut' ? 1800 : 950;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const ratio = Math.min(1, (now - startTime) / duration);
+        const eased = currentTest === 'ressaut' ? ratio : 1 - Math.pow(1 - ratio, 3);
+        renderCurrentTest(startVal + 100 * eased);
+        if (ratio < 1) {
+          animId = requestAnimationFrame(tick);
+        } else {
+          animId = null;
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    }
+
+    // Écouteurs d'événements
+    testTabs.forEach((t) => t.addEventListener('click', () => selectTest(t.dataset.test, false)));
+    recapRows.forEach((r) =>
+      r.addEventListener('click', () => {
+        selectTest(r.dataset.test, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+    );
+
+    mainSlider.addEventListener('input', (e) => {
+      stopAnim();
+      renderCurrentTest(e.target.value);
+    });
+
+    playBtn.addEventListener('click', runAnimation);
+    resetBtn.addEventListener('click', () => {
+      stopAnim();
+      renderCurrentTest(0);
+    });
+
+    // Basculer le thème Clair / Sombre
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+    });
+
+    // Initialisation sur le signe de Lachman
+    selectTest('lachman', false);
+  </script>
+</body>
+</html>
