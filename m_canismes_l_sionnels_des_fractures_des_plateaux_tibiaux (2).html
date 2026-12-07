@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mécanismes Lésionnels — Fractures des Plateaux Tibiaux</title>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Styles complémentaires pour le curseur et les transitions SVG */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #0284c7 0%, #ef4444 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid #0284c7;
+      margin-top: -6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    .dark input[type="range"]::-webkit-slider-thumb {
+      background: #0f172a;
+      border-color: #38bdf8;
+    }
+    .svg-label {
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+    @keyframes pulseArrow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .arrow-pulse {
+      animation: pulseArrow 1.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen">
+
+  <!-- En-tête principal -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-600 dark:bg-sky-500 text-white flex items-center justify-center shadow-md">
+          <!-- Icône médicale -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Fractures des Plateaux Tibiaux
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            Schéma biomécanique interactif des mécanismes lésionnels (Genou droit — Vue de face)
+          </p>
+        </div>
+      </div>
+
+      <!-- Boutons d'action de l'en-tête -->
+      <div class="flex items-center gap-2.5">
+        <!-- Bouton d'ouverture de la fenêtre des lésions élémentaires -->
+        <button id="openLesionsBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-all"
+          aria-label="Ouvrir la fenêtre des lésions anatomiques élémentaires">
+          <span>🦴</span>
+          <span>Lésions élémentaires</span>
+        </button>
+
+        <!-- Bouton Mode Sombre / Clair -->
+        <button id="themeToggle" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all shadow-sm"
+          aria-label="Basculer le thème sombre ou clair">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Mode Sombre</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Sélecteur des 4 mécanismes lésionnels -->
+    <section aria-label="Sélection du mécanisme lésionnel">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="mechanismTabs">
+        <!-- Bouton 1 : Valgus forcé -->
+        <button data-mech="valgus" type="button"
+          class="mech-btn group text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-base">1. Valgus forcé</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              Le plus fréquent
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Loi de Bistolfi-Hulten (« Casse-noisette »)
+          </p>
+        </button>
+
+        <!-- Bouton 2 : Axial pur -->
+        <button data-mech="axial" type="button"
+          class="mech-btn group text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-base">2. Axial pur</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300">
+              ~30 %
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Impaction symétrique des 2 plateaux
+          </p>
+        </button>
+
+        <!-- Bouton 3 : Axial latéralisé -->
+        <button data-mech="lateralise" type="button"
+          class="mech-btn group text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-base">3. Axial latéralisé</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">
+              ~5 %
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Traumatisme axial décalé d'un côté
+          </p>
+        </button>
+
+        <!-- Bouton 4 : Choc direct -->
+        <button data-mech="direct" type="button"
+          class="mech-btn group text-left p-4 rounded-2xl border-2 transition-all duration-200 shadow-sm focus:outline-none">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-bold text-base">4. Choc direct</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300">
+              Rare
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Impact direct sur l'épiphyse tibiale
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Zone principale : Schéma SVG + Panneau explicatif -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Colonne Gauche : Schéma Biomécanique SVG & Contrôles -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+        <!-- Barre supérieure du schéma -->
+        <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+            <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Genou droit — Vue antérieure (de face)
+            </span>
+          </div>
+          <button id="toggleLabelsBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition">
+            <span>🏷️</span>
+            <span id="toggleLabelsText">Masquer les légendes</span>
+          </button>
+        </div>
+
+        <!-- Conteneur SVG -->
+        <div class="relative bg-gradient-to-b from-slate-50 to-slate-100/80 dark:from-slate-900 dark:to-slate-950 p-3 sm:p-5 flex justify-center">
+          <svg id="kneeSvg" viewBox="0 0 500 470" class="w-full max-w-[520px] h-auto select-none" role="img" aria-label="Schéma biomécanique interactif du genou droit">
+            <defs>
+              <!-- Dégradé osseux clair -->
+              <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="35%" stop-color="#f8fafc" />
+                <stop offset="70%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <!-- Dégradé osseux fragment déplacé -->
+              <linearGradient id="fragGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef2f2" />
+                <stop offset="100%" stop-color="#fecaca" />
+              </linearGradient>
+              <!-- Marqueur de flèche rouge -->
+              <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+              </marker>
+              <!-- Marqueur de flèche orange -->
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+              </marker>
+              <!-- Ombre douce -->
+              <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.15" />
+              </filter>
+            </defs>
+
+            <!-- Repères d'orientation anatomique -->
+            <g class="text-[11px] font-bold tracking-wider">
+              <rect x="14" y="12" width="136" height="24" rx="8" class="fill-sky-100 dark:fill-sky-900/50" />
+              <text x="82" y="28" text-anchor="middle" class="fill-sky-800 dark:fill-sky-300">EXTERNE (Latéral)</text>
+
+              <rect x="350" y="12" width="136" height="24" rx="8" class="fill-indigo-100 dark:fill-indigo-900/50" />
+              <text x="418" y="28" text-anchor="middle" class="fill-indigo-800 dark:fill-indigo-300">INTERNE (Médial)</text>
+            </g>
+
+            <!-- Ligaments croisés en arrière-plan (LCA / LCP) -->
+            <g id="cruciatesGroup" opacity="0.65">
+              <path id="lcaPath" d="M 225 182 L 260 212" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
+              <path id="lcpPath" d="M 275 182 L 240 212" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+            </g>
+
+            <!-- FIBULA (Péroné — côté EXTERNE / gauche) -->
+            <g id="fibulaGroup" filter="url(#softShadow)">
+              <path d="M 122 238 C 110 238, 104 252, 108 268 L 116 285 L 114 420 L 136 420 L 138 282 C 144 268, 144 246, 134 240 Z"
+                fill="url(#boneGrad)" stroke="#64748b" stroke-width="2" />
+            </g>
+
+            <!-- TIBIA (Corps principal) -->
+            <g id="tibiaMainGroup" filter="url(#softShadow)">
+              <!-- Épiphyse supérieure + Diaphyse tibiale -->
+              <path id="tibiaBasePath"
+                d="M 155 215
+                   C 155 206, 175 204, 215 206
+                   L 236 206 L 244 196 L 250 202 L 256 196 L 264 206
+                   C 305 204, 345 206, 345 215
+                   C 348 232, 336 254, 316 270
+                   C 302 282, 294 300, 292 330
+                   L 290 420 L 210 420 L 208 330
+                   C 206 300, 198 282, 184 270
+                   C 164 254, 152 232, 155 215 Z"
+                fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" />
+            </g>
+
+            <!-- FRAGMENTS & TRAITS DE FRACTURE PAR MÉCANISME -->
+
+            <!-- 1. Fracture Valgus forcé : Unitubérositaire externe (séparation + enfoncement) -->
+            <g id="fracValgus" style="display: none;" opacity="0">
+              <!-- Zone d'enfoncement (tassement) du plateau externe -->
+              <path id="valgusDepressed"
+                d="M 184 206 L 222 206 L 216 236 L 182 232 Z"
+                fill="url(#fragGrad)" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" />
+              <!-- Fragment de séparation externe -->
+              <path id="valgusSeparated"
+                d="M 155 215 C 155 208, 168 206, 184 206 L 182 232 L 194 278 C 170 262, 152 235, 155 215 Z"
+                fill="url(#fragGrad)" stroke="#dc2626" stroke-width="2.4" stroke-linejoin="round" />
+              <!-- Trait de fracture vif -->
+              <path d="M 222 206 L 214 238 L 194 278" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 2" />
+            </g>
+
+            <!-- 2. Fracture Axial pur : Bitubérositaire (trait en V, T ou Y) -->
+            <g id="fracAxial" style="display: none;" opacity="0">
+              <!-- Fragment tubérositaire externe -->
+              <path id="axialFragLeft"
+                d="M 155 215 C 155 206, 178 204, 245 206 L 250 258 L 195 292 C 172 270, 152 238, 155 215 Z"
+                fill="url(#fragGrad)" stroke="#dc2626" stroke-width="2.2" />
+              <!-- Fragment tubérositaire interne -->
+              <path id="axialFragRight"
+                d="M 255 206 C 322 204, 345 206, 345 215 C 348 238, 328 270, 305 292 L 250 258 Z"
+                fill="url(#fragGrad)" stroke="#dc2626" stroke-width="2.2" />
+              <!-- Trait en Y / T central -->
+              <path d="M 250 202 L 250 258 M 250 258 L 195 292 M 250 258 L 305 292"
+                fill="none" stroke="#b91c1c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- 3. Fracture Axial latéralisé : Spino-tubérositaire -->
+            <g id="fracLateralise" style="display: none;" opacity="0">
+              <!-- Fragment spino-tubérositaire (tubérosité interne + massif des épines) solidaire du fémur -->
+              <path id="spinoFrag"
+                d="M 228 206 L 244 196 L 250 202 L 256 196 L 264 206 C 305 204, 345 206, 345 215 C 348 232, 336 254, 316 270 L 298 286 L 228 206 Z"
+                fill="#fef3c7" stroke="#d97706" stroke-width="2.5" stroke-linejoin="round" />
+              <!-- Trait oblique de séparation -->
+              <path d="M 226 206 L 298 286" fill="none" stroke="#b45309" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+
+            <!-- 4. Fracture Choc direct : Foyer localisé variable -->
+            <g id="fracDirect" style="display: none;" opacity="0">
+              <path d="M 164 242 L 196 250 L 188 268 L 210 278 M 196 250 L 214 238"
+                fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="178" cy="252" r="14" fill="#ef4444" opacity="0.22" />
+            </g>
+
+            <!-- FÉMUR (Extrémité inférieure : Condyle externe + Condyle interne) -->
+            <g id="femurGroup" filter="url(#softShadow)">
+              <path
+                d="M 206 38 L 294 38 L 296 105
+                   C 300 128, 326 142, 332 165
+                   C 338 188, 316 198, 290 197
+                   C 272 196, 262 184, 250 184
+                   C 238 184, 228 196, 210 197
+                   C 184 198, 162 188, 168 165
+                   C 174 142, 200 128, 204 105 Z"
+                fill="url(#boneGrad)" stroke="#475569" stroke-width="2.2" />
+              <!-- Cartilage articulaire fémoral -->
+              <path d="M 171 182 C 180 197, 216 199, 232 188 M 268 188 C 284 199, 320 197, 329 182"
+                fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" opacity="0.75" />
+            </g>
+
+            <!-- LIGAMENTS LATÉRAUX -->
+            <!-- LLE (Ligament Latéral Externe — côté gauche) -->
+            <path id="llePath" d="M 167 166 Q 138 202 124 242"
+              fill="none" stroke="#0ea5e9" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+
+            <!-- LLI (Ligament Latéral Interne — côté droit) -->
+            <path id="lliPath" d="M 332 166 Q 344 218 318 274"
+              fill="none" stroke="#0ea5e9" stroke-width="8" stroke-linecap="round" opacity="0.85" />
+
+            <!-- Indicateur visuel "Charnière" (uniquement pour Valgus forcé) -->
+            <g id="hingeIndicator" style="display: none;" opacity="0">
+              <circle cx="334" cy="218" r="14" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="3 3" />
+              <text x="354" y="222" class="text-[11px] font-bold fill-red-600 dark:fill-red-400">Charnière (LLI étiré)</text>
+            </g>
+
+            <!-- VECTEURS DE FORCE (GROUPES STRICTEMENT ISOLÉS PAR MÉCANISME) -->
+
+            <!-- 1. Flèches Valgus forcé uniquement -->
+            <g id="arrows-valgus" style="display: none;" opacity="0" class="arrow-pulse">
+              <!-- Choc latéral externe -->
+              <line x1="24" y1="186" x2="138" y2="186" stroke="#ef4444" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="78" y="172" text-anchor="middle" class="text-[11px] font-bold fill-red-600 dark:fill-red-400">Choc latéral</text>
+              <text x="78" y="204" text-anchor="middle" class="text-[10px] font-semibold fill-red-500 dark:fill-red-400">(Valgus forcé)</text>
+              <!-- Compression verticale du condyle externe sur le plateau externe -->
+              <line x1="196" y1="150" x2="196" y2="202" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="196" y="142" text-anchor="middle" class="text-[9.5px] font-bold fill-red-600 dark:fill-red-400">Compression</text>
+              <!-- Flèches d'étirement / tension sur le LLI -->
+              <line x1="352" y1="198" x2="352" y2="174" stroke="#ef4444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <line x1="352" y1="238" x2="352" y2="262" stroke="#ef4444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="364" y="246" text-anchor="start" class="text-[9.5px] font-semibold fill-red-600 dark:fill-red-400">Tension LLI</text>
+            </g>
+
+            <!-- 2. Flèches Axial pur uniquement -->
+            <g id="arrows-axial" style="display: none;" opacity="0" class="arrow-pulse">
+              <!-- Deux flèches verticales descendantes symétriques -->
+              <line x1="212" y1="12" x2="212" y2="82" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <line x1="288" y1="12" x2="288" y2="82" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="250" y="102" text-anchor="middle" class="text-[11px] font-bold fill-red-600 dark:fill-red-400">Impaction axiale symétrique</text>
+              <!-- Contre-force axiale ascendante depuis la diaphyse tibiale -->
+              <line x1="250" y1="414" x2="250" y2="346" stroke="#ef4444" stroke-width="5" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="250" y="336" text-anchor="middle" class="text-[10px] font-bold fill-red-600 dark:fill-red-400">Contre-force axiale</text>
+            </g>
+
+            <!-- 3. Flèches Axial latéralisé uniquement -->
+            <g id="arrows-axial-lat" style="display: none;" opacity="0" class="arrow-pulse">
+              <!-- Flèche oblique/axiale décalée vers le compartiment interne -->
+              <line x1="322" y1="14" x2="292" y2="90" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowAmber)" />
+              <text x="372" y="52" text-anchor="middle" class="text-[11px] font-bold fill-amber-600 dark:fill-amber-400">Force axiale</text>
+              <text x="372" y="66" text-anchor="middle" class="text-[11px] font-bold fill-amber-600 dark:fill-amber-400">décalée</text>
+              <!-- Vecteur de cisaillement-séparation -->
+              <line x1="234" y1="216" x2="286" y2="274" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" marker-end="url(#arrowAmber)" />
+              <text x="358" y="294" text-anchor="middle" class="text-[10px] font-bold fill-amber-600 dark:fill-amber-400">Cisaillement-séparation</text>
+            </g>
+
+            <!-- 4. Flèche Choc direct uniquement -->
+            <g id="arrows-direct" style="display: none;" opacity="0" class="arrow-pulse">
+              <line x1="30" y1="252" x2="144" y2="252" stroke="#ef4444" stroke-width="6" stroke-linecap="round" marker-end="url(#arrowRed)" />
+              <text x="82" y="236" text-anchor="middle" class="text-[11px] font-bold fill-red-600 dark:fill-red-400">Impact direct</text>
+              <text x="82" y="270" text-anchor="middle" class="text-[10px] font-semibold fill-red-500 dark:fill-red-400">(Épiphyse tibiale)</text>
+            </g>
+
+            <!-- Repère « Pied bloqué au sol » (uniquement pour Valgus forcé) -->
+            <g id="footFixedIndicator" style="display: none;">
+              <rect x="148" y="432" width="204" height="26" rx="8" class="fill-slate-200 dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" stroke-width="1.2" />
+              <text x="250" y="449" text-anchor="middle" class="text-[11px] font-bold fill-slate-700 dark:fill-slate-300">
+                ⚓ Pied bloqué au sol (contre-appui)
+              </text>
+            </g>
+
+            <!-- LÉGENDES ANATOMIQUES (affichables / masquables) -->
+            <g id="anatomicalLabels" class="svg-label text-[10.5px] font-medium">
+              <!-- Fémur -->
+              <text x="250" y="64" text-anchor="middle" class="fill-slate-600 dark:fill-slate-700 font-bold">FÉMUR</text>
+              <!-- Condyles -->
+              <line x1="186" y1="158" x2="132" y2="122" stroke="#64748b" stroke-width="1" />
+              <text x="128" y="118" text-anchor="end" class="fill-slate-700 dark:fill-slate-300 font-semibold">Condyle externe</text>
+
+              <line x1="314" y1="158" x2="368" y2="122" stroke="#64748b" stroke-width="1" />
+              <text x="372" y="118" text-anchor="start" class="fill-slate-700 dark:fill-slate-300 font-semibold">Condyle interne</text>
+
+              <!-- Massif des épines -->
+              <line x1="250" y1="196" x2="250" y2="150" stroke="#64748b" stroke-width="1" stroke-dasharray="2 2" />
+              <text x="250" y="144" text-anchor="middle" class="fill-slate-700 dark:fill-slate-700 font-semibold text-[9.5px]">Épines tibiales</text>
+
+              <!-- Plateaux tibiaux -->
+              <text x="195" y="226" text-anchor="middle" class="fill-slate-700 font-semibold text-[9.5px]">Plateau ext.</text>
+              <text x="305" y="226" text-anchor="middle" class="fill-slate-700 font-semibold text-[9.5px]">Plateau int.</text>
+
+              <!-- Ligaments -->
+              <text x="114" y="205" text-anchor="end" class="fill-sky-700 dark:fill-sky-400 font-bold">LLE</text>
+              <text x="352" y="202" text-anchor="start" class="fill-sky-700 dark:fill-sky-400 font-bold">LLI</text>
+
+              <!-- Tête de la fibula -->
+              <line x1="114" y1="268" x2="82" y2="294" stroke="#64748b" stroke-width="1" />
+              <text x="78" y="306" text-anchor="end" class="fill-slate-700 dark:fill-slate-300 font-semibold">Tête fibula</text>
+
+              <!-- Tibia -->
+              <text x="250" y="370" text-anchor="middle" class="fill-slate-600 dark:fill-slate-700 font-bold">TIBIA</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Barre de contrôles de simulation -->
+        <div class="p-5 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button id="simulateBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white shadow-md shadow-sky-600/20 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+                <span>Simuler l'impact</span>
+              </button>
+              <button id="resetBtn" type="button"
+                class="px-3.5 py-2.5 rounded-xl font-medium text-sm bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                Réinitialiser
+              </button>
+            </div>
+
+            <div class="text-right">
+              <span class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold block">
+                Intensité de la contrainte
+              </span>
+              <span id="forcePercent" class="text-lg font-extrabold text-sky-600 dark:text-sky-400">0 %</span>
+            </div>
+          </div>
+
+          <!-- Curseur interactif (0% à 100%) -->
+          <div class="space-y-1.5">
+            <input id="forceSlider" type="range" min="0" max="100" value="0" class="w-full" aria-label="Curseur d'évolution de la force d'impact" />
+            <div class="flex justify-between text-[11px] font-medium text-slate-400 dark:text-slate-500">
+              <span>0 % — État initial</span>
+              <span>50 % — Mise en tension</span>
+              <span>100 % — Fracture constituée</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne Droite : Panneau explicatif dynamique -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 space-y-5">
+          <!-- Titre & Badge -->
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Mécanisme sélectionné</span>
+              <h2 id="panelTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">Valgus forcé</h2>
+            </div>
+            <span id="panelBadge" class="shrink-0 text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">
+              Le plus fréquent
+            </span>
+          </div>
+
+          <!-- Fracture produite (mise en évidence) -->
+          <div class="p-4 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60">
+            <div class="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400 mb-1">
+              Fracture produite
+            </div>
+            <div id="panelFracture" class="text-lg font-extrabold text-red-800 dark:text-red-200">
+              Unitubérositaire (surtout externe)
+            </div>
+          </div>
+
+          <!-- Description biomécanique -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1.5">Description biomécanique</h3>
+            <p id="panelDescription" class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <!-- Rempli dynamiquement -->
+            </p>
+          </div>
+
+          <!-- Encadré spécial Casse-noisette (affiché uniquement pour Valgus forcé) -->
+          <div id="nutcrackerBox" class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-amber-900 dark:text-amber-300">
+              <span>🌰</span>
+              <span>Loi de Bistolfi-Hulten : Analogie du « Casse-noisette »</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-amber-200/70 dark:border-amber-800/50">
+                <span class="font-bold text-amber-700 dark:text-amber-400 block">Mâchoires</span>
+                <span class="text-slate-700 dark:text-slate-300">Condyle fémoral externe</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-amber-200/70 dark:border-amber-800/50">
+                <span class="font-bold text-red-600 dark:text-red-400 block">Charnière</span>
+                <span class="text-slate-700 dark:text-slate-300">Ligament latéral interne (LLI)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés cliniques -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100 mb-2">Points clés à retenir</h3>
+            <ul id="panelPoints" class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <!-- Rempli dynamiquement -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau récapitulatif comparatif interactif -->
+    <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Tableau récapitulatif des mécanismes lésionnels
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Cliquez sur une ligne pour charger directement le mécanisme dans le schéma interactif.
+          </p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <th class="py-3.5 px-6 font-bold">Mécanisme</th>
+              <th class="py-3.5 px-6 font-bold">Description</th>
+              <th class="py-3.5 px-6 font-bold">Fracture produite</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+            <tr data-mech="valgus" class="summary-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-4 px-6 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                Valgus forcé <span class="block text-xs font-normal text-emerald-600 dark:text-emerald-400">(le plus fréquent)</span>
+              </td>
+              <td class="py-4 px-6 text-slate-600 dark:text-slate-300">
+                Le condyle fémoral enfonce le plateau tibial externe pendant que le ligament latéral interne est étiré. <strong>Loi de Bistolfi-Hulten</strong> : le genou se comporte comme un casse-noisette (mâchoires = condyle fémoral, charnière = ligament latéral). Typiquement : choc latéral, pied bloqué au sol.
+              </td>
+              <td class="py-4 px-6 font-semibold text-red-700 dark:text-red-400 whitespace-nowrap">
+                Unitubérositaire (surtout externe)
+              </td>
+            </tr>
+            <tr data-mech="axial" class="summary-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-4 px-6 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                Axial pur
+              </td>
+              <td class="py-4 px-6 text-slate-600 dark:text-slate-300">
+                Impaction symétrique des plateaux tibiaux par les condyles fémoraux lors d'une compression verticale dans l'axe du membre.
+              </td>
+              <td class="py-4 px-6 font-semibold text-red-700 dark:text-red-400 whitespace-nowrap">
+                Bitubérositaire
+              </td>
+            </tr>
+            <tr data-mech="lateralise" class="summary-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-4 px-6 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                Axial latéralisé
+              </td>
+              <td class="py-4 px-6 text-slate-600 dark:text-slate-300">
+                Traumatisme axial décalé d'un côté isolant un fragment spino-tubérositaire qui conserve ses rapports normaux avec le fémur grâce aux connexions latéro-croisées respectées.
+              </td>
+              <td class="py-4 px-6 font-semibold text-red-700 dark:text-red-400 whitespace-nowrap">
+                Spino-tubérositaire
+              </td>
+            </tr>
+            <tr data-mech="direct" class="summary-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+              <td class="py-4 px-6 font-bold text-slate-900 dark:text-white whitespace-nowrap">
+                Choc direct <span class="block text-xs font-normal text-slate-500">(rare)</span>
+              </td>
+              <td class="py-4 px-6 text-slate-600 dark:text-slate-300">
+                Impact direct sur l'épiphyse tibiale supérieure sans bras de levier indirect. Mécanisme rare produisant un foyer localisé variable.
+              </td>
+              <td class="py-4 px-6 font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                — (Variable)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fenêtre modale interactive : Lésions anatomiques élémentaires -->
+  <div id="lesionsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lesionsModalTitle">
+    <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl">
+      <!-- En-tête de la fenêtre -->
+      <div class="sticky top-0 z-10 px-6 py-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Anatomie pathologique</span>
+          <h2 id="lesionsModalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            Lésions anatomiques élémentaires des plateaux tibiaux
+          </h2>
+        </div>
+        <button id="closeLesionsBtn" type="button"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition"
+          aria-label="Fermer la fenêtre">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Sélecteur des 3 lésions -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <button data-lesion="separation" type="button"
+            class="lesion-tab text-left p-3.5 rounded-2xl border-2 transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">1. Fracture-séparation</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Trait vertical ou oblique</p>
+          </button>
+          <button data-lesion="tassement" type="button"
+            class="lesion-tab text-left p-3.5 rounded-2xl border-2 transition-all">
+            <div class="font-bold text-sm text-slate-900 dark:text-white">2. Fracture-tassement</div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enfoncement articulaire</p>
+          </button>
+          <button data-lesion="mixte" type="button"
+            class="lesion-tab text-left p-3.5 rounded-2xl border-2 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-slate-900 dark:text-white">3. Fracture mixte</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300">Fréquente</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Séparation + enfoncement</p>
+          </button>
+        </div>
+
+        <!-- Zone Schéma SVG + Détails -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Schéma zoomé du plateau tibial -->
+          <div class="md:col-span-7 rounded-2xl bg-gradient-to-b from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 border border-slate-200 dark:border-slate-800 p-4">
+            <svg id="lesionSvg" viewBox="0 0 420 290" class="w-full h-auto select-none" role="img" aria-label="Schéma des lésions élémentaires du plateau tibial">
+              <defs>
+                <linearGradient id="modalBoneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e2e8f0" />
+                  <stop offset="50%" stop-color="#f8fafc" />
+                  <stop offset="100%" stop-color="#cbd5e1" />
+                </linearGradient>
+                <linearGradient id="modalFragGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef2f2" />
+                  <stop offset="100%" stop-color="#fca5a5" />
+                </linearGradient>
+                <marker id="modalArrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                </marker>
+              </defs>
+
+              <!-- Ligne de référence de la surface articulaire normale -->
+              <line x1="65" y1="74" x2="355" y2="74" stroke="#0ea5e9" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7" />
+              <text x="355" y="65" text-anchor="end" class="text-[10px] font-semibold fill-sky-600 dark:fill-sky-400">Niveau articulaire normal</text>
+
+              <!-- Tibia proximal de base -->
+              <path d="M 88 86
+                       C 88 74, 118 72, 175 74
+                       L 196 74 L 204 62 L 210 69 L 216 62 L 224 74
+                       C 282 72, 332 74, 332 86
+                       C 336 112, 318 142, 290 164
+                       C 272 178, 264 200, 262 240
+                       L 260 278 L 160 278 L 158 240
+                       C 156 200, 148 178, 130 164
+                       C 102 142, 84 112, 88 86 Z"
+                fill="url(#modalBoneGrad)" stroke="#475569" stroke-width="2.4" />
+
+              <!-- Repère Épines tibiales -->
+              <text x="210" y="52" text-anchor="middle" class="text-[10px] font-bold fill-slate-600 dark:fill-slate-400">Épines tibiales</text>
+
+              <!-- 1. Groupe Fracture-séparation -->
+              <g id="lesionSepGroup" style="display: none;">
+                <!-- Cavité de séparation -->
+                <path d="M 164 74 L 146 174 L 166 174 L 176 74 Z" fill="#fee2e2" opacity="0.6" />
+                <!-- Fragment détaché -->
+                <g id="lesionSepFrag">
+                  <path d="M 88 86 C 88 75, 114 73, 166 74 L 146 174 C 110 150, 84 116, 88 86 Z"
+                    fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+                <!-- Trait vertical / oblique -->
+                <path d="M 168 73 L 148 175" fill="none" stroke="#991b1b" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round" />
+                <!-- Flèche de déplacement latéral -->
+                <line x1="125" y1="120" x2="62" y2="128" stroke="#ef4444" stroke-width="4" stroke-linecap="round" marker-end="url(#modalArrowRed)" />
+                <text x="48" y="114" text-anchor="middle" class="text-[10px] font-bold fill-red-600 dark:fill-red-400">Séparation</text>
+              </g>
+
+              <!-- 2. Groupe Fracture-tassement (Enfoncement) -->
+              <g id="lesionTassGroup" style="display: none;">
+                <!-- Zone vide laissée par l'enfoncement -->
+                <path d="M 118 74 L 184 74 L 184 116 L 118 116 Z" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 3" />
+                <!-- Fragments enfoncés (mosaïque) -->
+                <g id="lesionTassFrag">
+                  <path d="M 118 74 L 142 74 L 138 104 L 116 102 Z" fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2" />
+                  <path d="M 142 74 L 164 74 L 162 108 L 138 104 Z" fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2" />
+                  <path d="M 164 74 L 184 74 L 182 104 L 162 108 Z" fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2" />
+                </g>
+                <!-- Flèche verticale d'enfoncement -->
+                <line x1="151" y1="22" x2="151" y2="70" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" marker-end="url(#modalArrowRed)" />
+                <text x="151" y="15" text-anchor="middle" class="text-[10px] font-bold fill-red-600 dark:fill-red-400">Enfoncement (mosaïque)</text>
+                <!-- Corticale externe respectée -->
+                <text x="72" y="148" text-anchor="middle" class="text-[9.5px] font-semibold fill-emerald-600 dark:fill-emerald-400">Corticale</text>
+                <text x="72" y="160" text-anchor="middle" class="text-[9.5px] font-semibold fill-emerald-600 dark:fill-emerald-400">intacte</text>
+              </g>
+
+              <!-- 3. Groupe Fracture mixte (Séparation + Enfoncement) -->
+              <g id="lesionMixteGroup" style="display: none;">
+                <!-- Zone d'enfoncement -->
+                <path d="M 134 74 L 184 74 L 180 116 L 134 116 Z" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 3" />
+                <!-- Fragment enfoncé -->
+                <g id="lesionMixteDep">
+                  <path d="M 134 74 L 160 74 L 158 106 L 134 104 Z" fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2.1" />
+                  <path d="M 160 74 L 184 74 L 180 105 L 158 106 Z" fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2.1" />
+                </g>
+                <!-- Fragment séparé externe -->
+                <g id="lesionMixteSep">
+                  <path d="M 88 86 C 88 76, 108 74, 134 74 L 134 104 L 146 174 C 110 150, 84 116, 88 86 Z"
+                    fill="url(#modalFragGrad)" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" />
+                </g>
+                <!-- Flèches combinées -->
+                <line x1="158" y1="22" x2="158" y2="70" stroke="#ef4444" stroke-width="4" stroke-linecap="round" marker-end="url(#modalArrowRed)" />
+                <text x="158" y="15" text-anchor="middle" class="text-[10px] font-bold fill-red-600 dark:fill-red-400">Enfoncement</text>
+                <line x1="112" y1="126" x2="54" y2="136" stroke="#ef4444" stroke-width="4" stroke-linecap="round" marker-end="url(#modalArrowRed)" />
+                <text x="48" y="118" text-anchor="middle" class="text-[10px] font-bold fill-red-600 dark:fill-red-400">Séparation</text>
+              </g>
+            </svg>
+
+            <!-- Curseur de déplacement dans la modale -->
+            <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-slate-600 dark:text-slate-300">Amplitude du déplacement</span>
+                <span id="lesionPercent" class="text-sky-600 dark:text-sky-400 font-bold">85 %</span>
+              </div>
+              <input id="lesionSlider" type="range" min="0" max="100" value="85" class="w-full" aria-label="Curseur d'amplitude de la lésion élémentaire" />
+            </div>
+          </div>
+
+          <!-- Description détaillée de la lésion active -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-900/60">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Lésion affichée</span>
+              <h3 id="lesionDetailTitle" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Fracture-séparation</h3>
+              <p id="lesionDetailDesc" class="text-sm text-slate-700 dark:text-slate-300 mt-2 leading-relaxed"></p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">À retenir</div>
+              <p id="lesionDetailNote" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau récapitulatif des 3 lésions -->
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                  <th class="py-3 px-4 font-bold">Lésion</th>
+                  <th class="py-3 px-4 font-bold">Description</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr data-lesion="separation" class="lesion-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Fracture-séparation</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Trait vertical ou un peu oblique, plus ou moins proche des épines tibiales, qui détache tout ou partie de la surface articulaire</td>
+                </tr>
+                <tr data-lesion="tassement" class="lesion-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Fracture-tassement</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Enfoncement : un fragment unique ou une mosaïque de fragments, sur tout ou (plus souvent) une partie de la surface articulaire</td>
+                </tr>
+                <tr data-lesion="mixte" class="lesion-row cursor-pointer transition-colors hover:bg-sky-50/70 dark:hover:bg-sky-950/30">
+                  <td class="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">Fracture mixte</td>
+                  <td class="py-3 px-4 text-slate-600 dark:text-slate-300">Séparation + enfoncement : les lésions les plus fréquentes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Données biomécaniques et cliniques des 4 mécanismes lésionnels
+     */
+    const MECHANISMS = {
+      valgus: {
+        title: 'Valgus forcé',
+        badge: 'Le plus fréquent (~60 %)',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300',
+        fracture: 'Unitubérositaire (surtout externe)',
+        description:
+          "Sous l'effet d'un choc latéral sur la face externe du genou avec le pied bloqué au sol, le genou bascule en valgus forcé. Le ligament latéral interne (LLI) se met en tension maximale et joue le rôle de charnière, tandis que le condyle fémoral externe vient s'enfoncer violemment dans le plateau tibial externe.",
+        showNutcracker: true,
+        showFootFixed: true,
+        points: [
+          'Lésion élémentaire la plus fréquente : fracture mixte (séparation + enfoncement).',
+          'Étiologie typique : accident de la circulation (pare-chocs / choc latéral).',
+          'Rechercher systématiquement une lésion associée du LLI (étirement ou rupture).'
+        ]
+      },
+      axial: {
+        title: 'Axial pur',
+        badge: 'Fréquent (~30 %)',
+        badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300',
+        fracture: 'Bitubérositaire (trait en V, T ou Y)',
+        description:
+          "Un traumatisme axial pur (chute d'un lieu élevé avec réception sur les pieds ou choc à haute énergie dans l'axe du membre) provoque une impaction symétrique des deux plateaux tibiaux par les deux condyles fémoraux.",
+        showNutcracker: false,
+        showFootFixed: true,
+        points: [
+          'Associe une fracture épiphysaire et une fracture métaphyso-diaphysaire.',
+          'Sépare les deux tubérosités l’une de l’autre et de la diaphyse tibiale (trait en V, T ou Y).',
+          'Le trait peut être simple, complexe ou comminutif.'
+        ]
+      },
+      lateralise: {
+        title: 'Axial latéralisé',
+        badge: 'Peu fréquent (~5 %)',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
+        fracture: 'Spino-tubérositaire',
+        description:
+          "Un traumatisme axial décalé d'un côté provoque une fracture-séparation oblique divisant l'épiphyse tibiale en deux fragments : un fragment spino-tubérositaire (tubérosité + massif des épines) et le reste de l'épiphyse solidaire de la diaphyse.",
+        showNutcracker: false,
+        showFootFixed: true,
+        points: [
+          'Fait capital : le fragment spino-tubérositaire conserve des rapports normaux avec le fémur grâce aux connexions latéro-croisées respectées.',
+          '3 stades selon l’importance du déplacement du fragment distal.',
+          'Le stade III s’associe à une atteinte ligamentaire et expose à une contusion du nerf fibulaire commun (SPE).'
+        ]
+      },
+      direct: {
+        title: 'Choc direct',
+        badge: 'Rare',
+        badgeClass: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
+        fracture: '— (Foyer localisé variable)',
+        description:
+          "L'impact s'applique directement sur l'épiphyse tibiale supérieure, sans mécanisme indirect de bras de levier en valgus ou de compression axiale majeure. Ce mécanisme reste rare par rapport aux traumatismes indirects.",
+        showNutcracker: false,
+        showFootFixed: false,
+        points: [
+          'Mécanisme rare dans les fractures des plateaux tibiaux.',
+          'Risque accru de lésions cutanées directes en regard du foyer (dermabrasion, ouverture cutanée).',
+          'Configuration fracturaire variable selon le point et l’énergie d’impact.'
+        ]
+      }
+    };
+
+    // État de l'application
+    let currentMech = 'valgus';
+    let currentProgress = 0; // 0 à 100
+    let animationId = null;
+    let labelsVisible = true;
+
+    // Références DOM
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    const mechButtons = document.querySelectorAll('.mech-btn');
+    const summaryRows = document.querySelectorAll('.summary-row');
+    const forceSlider = document.getElementById('forceSlider');
+    const forcePercent = document.getElementById('forcePercent');
+    const simulateBtn = document.getElementById('simulateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const toggleLabelsBtn = document.getElementById('toggleLabelsBtn');
+    const toggleLabelsText = document.getElementById('toggleLabelsText');
+    const anatomicalLabels = document.getElementById('anatomicalLabels');
+
+    // Références SVG
+    const femurGroup = document.getElementById('femurGroup');
+    const tibiaMainGroup = document.getElementById('tibiaMainGroup');
+    const lliPath = document.getElementById('lliPath');
+    const llePath = document.getElementById('llePath');
+    const hingeIndicator = document.getElementById('hingeIndicator');
+    const footFixedIndicator = document.getElementById('footFixedIndicator');
+
+    const arrows = {
+      valgus: document.getElementById('arrows-valgus'),
+      axial: document.getElementById('arrows-axial'),
+      lateralise: document.getElementById('arrows-axial-lat'),
+      direct: document.getElementById('arrows-direct')
+    };
+
+    const fractures = {
+      valgus: document.getElementById('fracValgus'),
+      axial: document.getElementById('fracAxial'),
+      lateralise: document.getElementById('fracLateralise'),
+      direct: document.getElementById('fracDirect')
+    };
+
+    // Sous-éléments SVG pour les animations biomécaniques fines
+    const valgusDepressed = document.getElementById('valgusDepressed');
+    const valgusSeparated = document.getElementById('valgusSeparated');
+    const axialFragLeft = document.getElementById('axialFragLeft');
+    const axialFragRight = document.getElementById('axialFragRight');
+    const spinoFrag = document.getElementById('spinoFrag');
+    const lcaPath = document.getElementById('lcaPath');
+    const lcpPath = document.getElementById('lcpPath');
+
+    // Références du panneau explicatif
+    const panelTitle = document.getElementById('panelTitle');
+    const panelBadge = document.getElementById('panelBadge');
+    const panelFracture = document.getElementById('panelFracture');
+    const panelDescription = document.getElementById('panelDescription');
+    const nutcrackerBox = document.getElementById('nutcrackerBox');
+    const panelPoints = document.getElementById('panelPoints');
+
+    /**
+     * Masque strictement (display: none) les flèches, fractures et annotations
+     * des 3 autres mécanismes, et n'affiche que celles du mécanisme actif.
+     */
+    function applyStrictMechanismVisibility(mechKey) {
+      Object.entries(arrows).forEach(([key, el]) => {
+        if (!el) return;
+        el.style.display = key === mechKey ? 'block' : 'none';
+        if (key !== mechKey) el.setAttribute('opacity', '0');
+      });
+
+      Object.entries(fractures).forEach(([key, el]) => {
+        if (!el) return;
+        el.style.display = key === mechKey ? 'block' : 'none';
+        if (key !== mechKey) el.setAttribute('opacity', '0');
+      });
+
+      // Annotations spécifiques au valgus forcé uniquement
+      const isValgus = mechKey === 'valgus';
+      if (hingeIndicator) {
+        hingeIndicator.style.display = isValgus ? 'block' : 'none';
+        if (!isValgus) hingeIndicator.setAttribute('opacity', '0');
+      }
+      if (footFixedIndicator) {
+        footFixedIndicator.style.display = isValgus ? 'block' : 'none';
+      }
+    }
+
+    /**
+     * Arrête toute animation en cours
+     */
+    function stopAnimation() {
+      if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+      }
+    }
+
+    /**
+     * Met à jour les transformées et opacités SVG en fonction du mécanisme et de la progression (0..100)
+     */
+    function renderSimulation(progress) {
+      currentProgress = Math.max(0, Math.min(100, Number(progress) || 0));
+      const t = currentProgress / 100; // 0.0 -> 1.0
+      const fracT = Math.max(0, (t - 0.35) / 0.65); // Apparition progressive de la fracture après 35%
+
+      forceSlider.value = Math.round(currentProgress);
+      forcePercent.textContent = `${Math.round(currentProgress)} %`;
+
+      // Garantie stricte de visibilité : seul le mécanisme actif est affiché
+      applyStrictMechanismVisibility(currentMech);
+
+      // Réinitialisation des transformations de base
+      femurGroup.setAttribute('transform', '');
+      tibiaMainGroup.setAttribute('transform', '');
+      valgusDepressed.setAttribute('transform', '');
+      valgusSeparated.setAttribute('transform', '');
+      axialFragLeft.setAttribute('transform', '');
+      axialFragRight.setAttribute('transform', '');
+      spinoFrag.setAttribute('transform', '');
+
+      lliPath.setAttribute('stroke', '#0ea5e9');
+      lliPath.setAttribute('stroke-width', '8');
+      lliPath.setAttribute('d', 'M 332 166 Q 344 218 318 274');
+      llePath.setAttribute('stroke', '#0ea5e9');
+      llePath.setAttribute('d', 'M 167 166 Q 138 202 124 242');
+      lcaPath.setAttribute('d', 'M 225 182 L 260 212');
+      lcpPath.setAttribute('d', 'M 275 182 L 240 212');
+      hingeIndicator.setAttribute('opacity', '0');
+
+      // Animer uniquement les flèches du mécanisme actif
+      const arrowOpacity = t > 0.02 ? Math.min(1, t * 2.2) : 0.35;
+      arrows[currentMech].setAttribute('opacity', arrowOpacity.toFixed(2));
+
+      if (currentMech === 'valgus') {
+        // Bascule en valgus autour de la charnière interne (LLI)
+        const angle = -11 * t;
+        const dy = 7 * t;
+        const dx = 4 * t;
+        femurGroup.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)}) rotate(${angle.toFixed(2)} 332 195)`);
+
+        // Mise en tension et coloration du LLI (charnière)
+        const lliStretchX = 344 + 8 * t;
+        lliPath.setAttribute('d', `M 332 ${166 - 2 * t} Q ${lliStretchX.toFixed(1)} 218 318 274`);
+        if (t > 0.25) {
+          lliPath.setAttribute('stroke', '#ef4444');
+          lliPath.setAttribute('stroke-width', (8 + 2 * t).toFixed(1));
+        }
+        hingeIndicator.setAttribute('opacity', Math.min(1, t * 1.6).toFixed(2));
+
+        // Relâchement du LLE
+        llePath.setAttribute('d', `M ${167 + 5 * t} ${166 + 10 * t} Q ${132 - 4 * t} 206 124 242`);
+
+        // Fracture unitubérositaire externe (enfoncement + séparation)
+        fractures.valgus.setAttribute('opacity', fracT.toFixed(2));
+        valgusDepressed.setAttribute('transform', `translate(0, ${(12 * fracT).toFixed(1)})`);
+        valgusSeparated.setAttribute('transform', `translate(${(-10 * fracT).toFixed(1)}, ${(5 * fracT).toFixed(1)}) rotate(${(-8 * fracT).toFixed(1)} 175 245)`);
+      } else if (currentMech === 'axial') {
+        // Compression verticale symétrique du fémur dans les plateaux
+        const dy = 16 * t;
+        femurGroup.setAttribute('transform', `translate(0, ${dy.toFixed(1)})`);
+
+        // Léger bombement bilatéral des ligaments latéraux sous l'écrasement
+        llePath.setAttribute('d', `M 167 ${(166 + dy).toFixed(1)} Q ${132 - 5 * t} 208 124 242`);
+        lliPath.setAttribute('d', `M 332 ${(166 + dy).toFixed(1)} Q ${350 + 5 * t} 222 318 274`);
+
+        // Écartement bilatéral des deux tubérosités (trait en V/T/Y)
+        fractures.axial.setAttribute('opacity', fracT.toFixed(2));
+        axialFragLeft.setAttribute('transform', `translate(${(-9 * fracT).toFixed(1)}, ${(7 * fracT).toFixed(1)}) rotate(${(-6 * fracT).toFixed(1)} 200 245)`);
+        axialFragRight.setAttribute('transform', `translate(${(9 * fracT).toFixed(1)}, ${(7 * fracT).toFixed(1)}) rotate(${(6 * fracT).toFixed(1)} 300 245)`);
+      } else if (currentMech === 'lateralise') {
+        // Impaction axiale décalée sur le compartiment interne
+        const dx = 6 * t;
+        const dy = 13 * t;
+        const angle = 4 * t;
+        femurGroup.setAttribute('transform', `translate(${dx.toFixed(1)}, ${dy.toFixed(1)}) rotate(${angle.toFixed(2)} 250 180)`);
+
+        // Le fragment spino-tubérositaire reste solidaire du fémur tandis que la diaphyse se déplace
+        fractures.lateralise.setAttribute('opacity', fracT.toFixed(2));
+        spinoFrag.setAttribute('transform', `translate(${(4 * fracT).toFixed(1)}, ${(8 * fracT).toFixed(1)})`);
+        tibiaMainGroup.setAttribute('transform', `translate(${(-6 * fracT).toFixed(1)}, 0)`);
+
+        // Les croisés accompagnent le massif des épines
+        lcaPath.setAttribute('d', `M ${(225 + dx).toFixed(1)} ${(182 + dy).toFixed(1)} L ${(260 + 4 * fracT).toFixed(1)} ${(212 + 8 * fracT).toFixed(1)}`);
+        lcpPath.setAttribute('d', `M ${(275 + dx).toFixed(1)} ${(182 + dy).toFixed(1)} L ${(240 + 4 * fracT).toFixed(1)} ${(212 + 8 * fracT).toFixed(1)}`);
+      } else if (currentMech === 'direct') {
+        // Choc direct localisé sur l'épiphyse tibiale externe
+        const tibiaShiftX = 5 * t;
+        tibiaMainGroup.setAttribute('transform', `translate(${tibiaShiftX.toFixed(1)}, 0)`);
+        fractures.direct.setAttribute('opacity', fracT.toFixed(2));
+      }
+    }
+
+    /**
+     * Sélectionne un mécanisme lésionnel et met à jour toute l'interface
+     */
+    function selectMechanism(mechKey, resetToZero = true) {
+      if (!MECHANISMS[mechKey]) return;
+      stopAnimation();
+      currentMech = mechKey;
+      const data = MECHANISMS[mechKey];
+
+      // Mise à jour visuelle des boutons d'onglets
+      mechButtons.forEach((btn) => {
+        const isActive = btn.dataset.mech === mechKey;
+        btn.classList.toggle('border-sky-600', isActive);
+        btn.classList.toggle('dark:border-sky-400', isActive);
+        btn.classList.toggle('bg-sky-50', isActive);
+        btn.classList.toggle('dark:bg-sky-950/50', isActive);
+        btn.classList.toggle('ring-2', isActive);
+        btn.classList.toggle('ring-sky-500/20', isActive);
+
+        btn.classList.toggle('border-slate-200', !isActive);
+        btn.classList.toggle('dark:border-slate-800', !isActive);
+        btn.classList.toggle('bg-white', !isActive);
+        btn.classList.toggle('dark:bg-slate-900', !isActive);
+      });
+
+      // Mise en surbrillance dans le tableau récapitulatif
+      summaryRows.forEach((row) => {
+        const isActive = row.dataset.mech === mechKey;
+        row.classList.toggle('bg-sky-50/90', isActive);
+        row.classList.toggle('dark:bg-sky-950/50', isActive);
+      });
+
+      // Mise à jour du panneau explicatif
+      panelTitle.textContent = data.title;
+      panelBadge.textContent = data.badge;
+      panelBadge.className = `shrink-0 text-xs font-bold px-3 py-1 rounded-full ${data.badgeClass}`;
+      panelFracture.textContent = data.fracture;
+      panelDescription.textContent = data.description;
+      nutcrackerBox.classList.toggle('hidden', !data.showNutcracker);
+
+      // Appliquer immédiatement le masquage strict des autres mécanismes
+      applyStrictMechanismVisibility(mechKey);
+
+      panelPoints.innerHTML = data.points
+        .map(
+          (pt) => `
+          <li class="flex items-start gap-2.5">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0"></span>
+            <span>${pt}</span>
+          </li>`
+        )
+        .join('');
+
+      renderSimulation(resetToZero ? 0 : currentProgress);
+    }
+
+    /**
+     * Lance l'animation progressive de l'impact (0 % -> 100 %)
+     */
+    function startSimulation() {
+      stopAnimation();
+      const startValue = currentProgress >= 98 ? 0 : currentProgress;
+      const duration = 1400 * ((100 - startValue) / 100);
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const ratio = duration > 0 ? Math.min(1, elapsed / duration) : 1;
+        // Courbe d'accélération douce (easeOutCubic)
+        const eased = 1 - Math.pow(1 - ratio, 3);
+        const value = startValue + (100 - startValue) * eased;
+        renderSimulation(value);
+
+        if (ratio < 1) {
+          animationId = requestAnimationFrame(step);
+        } else {
+          animationId = null;
+        }
+      }
+
+      animationId = requestAnimationFrame(step);
+    }
+
+    // Écouteurs d'événements : Onglets de mécanismes
+    mechButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectMechanism(btn.dataset.mech, true);
+      });
+    });
+
+    // Écouteurs d'événements : Lignes du tableau récapitulatif
+    summaryRows.forEach((row) => {
+      row.addEventListener('click', () => {
+        selectMechanism(row.dataset.mech, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Curseur interactif
+    forceSlider.addEventListener('input', (e) => {
+      stopAnimation();
+      renderSimulation(e.target.value);
+    });
+
+    // Boutons Simuler & Réinitialiser
+    simulateBtn.addEventListener('click', startSimulation);
+    resetBtn.addEventListener('click', () => {
+      stopAnimation();
+      renderSimulation(0);
+    });
+
+    // Afficher / masquer les légendes anatomiques
+    toggleLabelsBtn.addEventListener('click', () => {
+      labelsVisible = !labelsVisible;
+      anatomicalLabels.style.opacity = labelsVisible ? '1' : '0';
+      toggleLabelsText.textContent = labelsVisible ? 'Masquer les légendes' : 'Afficher les légendes';
+    });
+
+    // Basculer le thème Clair / Sombre
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      htmlEl.classList.toggle('light', !isDark);
+      themeIcon.textContent = isDark ? '☀️' : '🌙';
+      themeText.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+    });
+
+    // =========================================================================
+    // FENÊTRE MODALE : LÉSIONS ANATOMIQUES ÉLÉMENTAIRES
+    // =========================================================================
+    const LESIONS_DATA = {
+      separation: {
+        title: 'Fracture-séparation',
+        desc: 'Trait vertical ou un peu oblique, plus ou moins proche des épines tibiales, qui détache tout ou partie de la surface articulaire.',
+        note: 'Le fragment détaché reste globalement d’un seul tenant mais s’écarte vers l’extérieur, créant une incongruence articulaire par élargissement du plateau.'
+      },
+      tassement: {
+        title: 'Fracture-tassement',
+        desc: 'Enfoncement : un fragment unique ou une mosaïque de fragments, sur tout ou (plus souvent) une partie de la surface articulaire.',
+        note: 'La corticale périphérique reste continue, mais la surface cartilagineuse est impactée dans l’os spongieux sous-jacent (nécessitant souvent un relèvement + greffe osseuse).'
+      },
+      mixte: {
+        title: 'Fracture mixte',
+        desc: 'Séparation + enfoncement : les lésions les plus fréquentes.',
+        note: 'Elle associe l’écartement de la corticale périphérique et l’impaction centrale de la surface articulaire (type I des fractures unitubérositaires externes).'
+      }
+    };
+
+    const lesionsModal = document.getElementById('lesionsModal');
+    const openLesionsBtn = document.getElementById('openLesionsBtn');
+    const closeLesionsBtn = document.getElementById('closeLesionsBtn');
+    const lesionTabs = document.querySelectorAll('.lesion-tab');
+    const lesionRows = document.querySelectorAll('.lesion-row');
+    const lesionSlider = document.getElementById('lesionSlider');
+    const lesionPercent = document.getElementById('lesionPercent');
+    const lesionDetailTitle = document.getElementById('lesionDetailTitle');
+    const lesionDetailDesc = document.getElementById('lesionDetailDesc');
+    const lesionDetailNote = document.getElementById('lesionDetailNote');
+
+    const lesionGroups = {
+      separation: document.getElementById('lesionSepGroup'),
+      tassement: document.getElementById('lesionTassGroup'),
+      mixte: document.getElementById('lesionMixteGroup')
+    };
+
+    const lesionSepFrag = document.getElementById('lesionSepFrag');
+    const lesionTassFrag = document.getElementById('lesionTassFrag');
+    const lesionMixteDep = document.getElementById('lesionMixteDep');
+    const lesionMixteSep = document.getElementById('lesionMixteSep');
+
+    let activeLesion = 'separation';
+
+    /**
+     * Met à jour l'affichage SVG de la lésion élémentaire selon le curseur (0..100)
+     */
+    function renderLesionModal(value) {
+      const pct = Math.max(0, Math.min(100, Number(value) || 0));
+      const t = pct / 100;
+      lesionSlider.value = Math.round(pct);
+      lesionPercent.textContent = `${Math.round(pct)} %`;
+
+      // N'afficher que le groupe de la lésion sélectionnée
+      Object.entries(lesionGroups).forEach(([key, group]) => {
+        if (group) group.style.display = key === activeLesion ? 'block' : 'none';
+      });
+
+      if (activeLesion === 'separation') {
+        lesionSepFrag.setAttribute('transform', `translate(${(-18 * t).toFixed(1)}, ${(6 * t).toFixed(1)}) rotate(${(-7 * t).toFixed(1)} 130 140)`);
+      } else if (activeLesion === 'tassement') {
+        lesionTassFrag.setAttribute('transform', `translate(0, ${(20 * t).toFixed(1)})`);
+      } else if (activeLesion === 'mixte') {
+        lesionMixteDep.setAttribute('transform', `translate(0, ${(20 * t).toFixed(1)})`);
+        lesionMixteSep.setAttribute('transform', `translate(${(-16 * t).toFixed(1)}, ${(6 * t).toFixed(1)}) rotate(${(-8 * t).toFixed(1)} 120 145)`);
+      }
+    }
+
+    /**
+     * Sélectionne une lésion élémentaire dans la fenêtre modale
+     */
+    function selectLesion(key) {
+      if (!LESIONS_DATA[key]) return;
+      activeLesion = key;
+      const info = LESIONS_DATA[key];
+
+      lesionDetailTitle.textContent = info.title;
+      lesionDetailDesc.textContent = info.desc;
+      lesionDetailNote.textContent = info.note;
+
+      lesionTabs.forEach((tab) => {
+        const isSelected = tab.dataset.lesion === key;
+        tab.classList.toggle('border-sky-600', isSelected);
+        tab.classList.toggle('dark:border-sky-400', isSelected);
+        tab.classList.toggle('bg-sky-50', isSelected);
+        tab.classList.toggle('dark:bg-sky-950/50', isSelected);
+        tab.classList.toggle('border-slate-200', !isSelected);
+        tab.classList.toggle('dark:border-slate-800', !isSelected);
+        tab.classList.toggle('bg-white', !isSelected);
+        tab.classList.toggle('dark:bg-slate-900', !isSelected);
+      });
+
+      lesionRows.forEach((row) => {
+        const isSelected = row.dataset.lesion === key;
+        row.classList.toggle('bg-sky-50/90', isSelected);
+        row.classList.toggle('dark:bg-sky-950/50', isSelected);
+      });
+
+      renderLesionModal(lesionSlider.value);
+    }
+
+    function openLesionsModal() {
+      lesionsModal.classList.remove('hidden');
+      lesionsModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      selectLesion(activeLesion);
+    }
+
+    function closeLesionsModal() {
+      lesionsModal.classList.add('hidden');
+      lesionsModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    openLesionsBtn.addEventListener('click', openLesionsModal);
+    closeLesionsBtn.addEventListener('click', closeLesionsModal);
+    lesionsModal.addEventListener('click', (e) => {
+      if (e.target === lesionsModal) closeLesionsModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lesionsModal.classList.contains('hidden')) {
+        closeLesionsModal();
+      }
+    });
+
+    lesionTabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectLesion(tab.dataset.lesion));
+    });
+    lesionRows.forEach((row) => {
+      row.addEventListener('click', () => selectLesion(row.dataset.lesion));
+    });
+    lesionSlider.addEventListener('input', (e) => renderLesionModal(e.target.value));
+
+    // Initialisation au chargement
+    selectMechanism('valgus', true);
+  </script>
+</body>
+</html>
