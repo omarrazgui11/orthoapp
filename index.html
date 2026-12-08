@@ -601,7 +601,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="search-input" class="search-input" type="search" placeholder="Rechercher un os, une classification (Tile, Magerl, Garden, Duparc, Lachman, FEIR...)" />
+        <input id="search-input" class="search-input" type="search" placeholder="Rechercher un os, une classification (Tile, Magerl, Garden, Duparc, Alnot, Lachman, FEIR...)" />
       </div>
 
       <div class="filter-group" id="region-filters">
@@ -877,11 +877,18 @@
           {
             id: "jambe-cheville",
             name: "Jambe & Cheville",
-            subtitle: "Pince bimalléolaire, pilon tibial & arrière-pied",
+            subtitle: "Pince bimalléolaire, anatomie & fractures de la cheville",
             icon: "cheville",
-            status: "coming-soon",
-            plannedText: "Schémas à venir (Duparc & Alnot, Weber, pilon tibial...)",
-            modules: []
+            status: "ready",
+            modules: [
+              {
+                title: "Atlas Interactif — Traumatismes de la Cheville",
+                desc: "Anatomie & repères sains, fractures malléolaires & classification d'Alnot et Duparc",
+                tag: "Schémas",
+                tagType: "tag-schema",
+                file: "atlas_interactif_traumatismes_de_la_cheville.html"
+              }
+            ]
           }
         ]
       },
